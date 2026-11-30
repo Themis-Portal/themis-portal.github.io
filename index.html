@@ -801,6 +801,10 @@ body:has(#member-ui:not([hidden])) .brand-btns { display: none; }
 .contract-text .t { text-align: center; font-size: 16px; font-weight: 700; letter-spacing: .3em; margin-bottom: 10px; }
 .contract-text .in1 { padding-left: 1em; }
 .contract-text .who { font-weight: 700; border-bottom: 1px solid var(--ink); padding: 0 .3em; }
+#cv-text { max-height: 52vh; }
+.cv-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-btns .btn { flex: 1 1 240px; min-height: 44px; }
+.cv-btns .btn[hidden] { display: none; }
 /* a long press on the pad must keep drawing, not select text or open the copy / save-image menu */
 .sig-box { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* tall enough to write a name with a finger: about a third of the screen height, at least 220px */
@@ -1165,12 +1169,21 @@ button.pcal-c { cursor: pointer; }
 .hope-who b { font-size: 12px; }
 .hope-who.v-ok b { color: var(--hope-ok); } .hope-who.v-maybe b { color: var(--hope-maybe); }
 /* the PDF viewer fills the screen on a phone */
-.pdf-bg { padding: 8px; }
+/* the top and bottom keep clear of the iPhone's notch / status bar and home bar (the app runs full screen),
+   or the ダウンロード button sat under the status bar where it could not be tapped */
+.pdf-bg { padding: max(8px, calc(env(safe-area-inset-top, 0px) + 6px)) max(8px, env(safe-area-inset-right, 0px)) max(8px, calc(env(safe-area-inset-bottom, 0px) + 6px)) max(8px, env(safe-area-inset-left, 0px)); }
 .pdf-modal { width: min(920px, 100%); height: 100%; max-height: 100%; grid-template-rows: auto auto 1fr; gap: 8px; padding: 12px; }
 .pdf-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pdf-top h3 { margin: 0; font-size: 15px; min-width: 0; }
 .pdf-btns { display: flex; gap: 6px; flex: none; }
 .pdf-btns .btn { padding: 8px 12px; font-size: 13px; }
+/* on a phone the title has its own line and the two buttons share the full width below it, so neither is cut off */
+@media (max-width: 560px) {
+  .pdf-top { flex-wrap: wrap; gap: 8px; }
+  .pdf-top h3 { flex: 1 1 100%; }
+  .pdf-btns { flex: 1 1 100%; }
+  .pdf-btns .btn { flex: 1; min-height: 44px; font-size: 14px; }
+}
 .pdf-pages { overflow-y: auto; display: grid; gap: 10px; align-content: start; background: var(--paper); border-radius: 8px; padding: 6px; -webkit-overflow-scrolling: touch; }
 .pdf-pages canvas { display: block; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .2); }
 .no { font-family: var(--f-num); font-weight: 500; color: var(--ink-soft); font-size: .85em; margin-right: 8px; letter-spacing: .04em; }
@@ -3026,6 +3039,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <button type="button" class="menu-item" id="tab-inv"><b>請求書</b><small>毎月の請求書を作って提出</small></button>
       <button type="button" class="menu-item" id="m-tei" hidden><b>提案</b><small>お客さまに合うプランと副商材を出す</small></button>
       <button type="button" class="menu-item" id="m-push" hidden><b>通知を受け取る</b><small id="m-push-s">打刻忘れやありがとうを、スマホに知らせる</small></button>
+      <button type="button" class="menu-item" id="m-contract"><b>業務委託契約書</b><small>契約書を読む・PDFで保存する</small></button>
       <button type="button" class="menu-item" id="m-ask"><b>お問い合わせ</b><small>Themisに質問・連絡する</small></button>
     </div>
     <div class="menu-list">
@@ -3412,6 +3426,22 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div><button type="submit" class="btn primary" id="c-submit">署名して締結する</button></div>
     </div>
   </form>
+</div>
+<!-- メニュー › 業務委託契約書: the person's own contract to read again, and see and save as PDF -->
+<div class="modal-bg" id="cv-sheet" hidden>
+  <div class="modal contract" role="dialog" aria-modal="true" aria-labelledby="cv-h">
+    <h3 id="cv-h">業務委託契約書</h3>
+    <p class="hint" id="cv-state"></p>
+    <div class="contract-text" id="cv-text"></div>
+    <div class="cv-btns">
+      <button type="button" class="btn primary" id="cv-pdf">PDFを見る・保存する</button>
+      <button type="button" class="btn primary" id="cv-sign" hidden>署名して締結する</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="cv-close">閉じる</button>
+      <span></span>
+    </div>
+  </div>
 </div>
 <div id="pdf-host" aria-hidden="true"></div>
 
@@ -6681,6 +6711,29 @@ window.addEventListener("error", function (e) {
     } finally { $("c-submit").disabled = false; }
   });
 
+  // ---- メニュー › 業務委託契約書 (everyone, 社員 included): read it again, see and save the PDF ----
+  const contractName = () => { const c = doc("contract"); return c.party || c.rep || ""; };
+  function openContractView() {
+    const c = doc("contract"), signed = !!c.signedAt;
+    $("cv-text").innerHTML = $("c-text").innerHTML.replace(/ id="c-who"/, "");
+    $("cv-text").querySelector(".who").textContent = signed ? contractName() || "＿＿＿＿＿＿＿＿" : "＿＿＿＿＿＿＿＿";
+    $("cv-state").textContent = signed ? `締結済み（契約締結日 ${c.date ? c.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日") : "—"}）` : "まだ署名していません。";
+    $("cv-pdf").textContent = signed ? "署名した契約書PDFを見る・保存する" : "契約書PDFを見る・保存する";
+    $("cv-sign").hidden = signed || !contractDue();
+    $("cv-sheet").hidden = false; $("cv-text").scrollTop = 0;
+  }
+  $("m-contract").onclick = openContractView;
+  $("cv-close").onclick = () => { $("cv-sheet").hidden = true; };
+  $("cv-sheet").onclick = (e) => { if (e.target === $("cv-sheet")) $("cv-sheet").hidden = true; };
+  // the signed PDF (as Themis received it), or before signing the original; the viewer's ダウンロード saves it
+  $("cv-pdf").onclick = () => {
+    const signed = !!doc("contract").signedAt, who = window.TC_NAME || contractName();
+    $("cv-sheet").hidden = true;
+    viewPdf(signed ? "署名した業務委託契約書" : "業務委託契約書", async () => b64Bytes(await call(signed ? "api_myContractPdf" : "api_contractPdf")),
+      signed ? `業務委託契約書_${who}.pdf` : "業務委託契約書.pdf");
+  };
+  $("cv-sign").onclick = () => { $("cv-sheet").hidden = true; openContract(); };
+
   // ---- the same screen after a reload ----
   // a reload (pull to refresh or the browser's, or iPhone reopening the app after switching away)
   // comes back on the same screen, tab, month and scroll position:
@@ -6886,7 +6939,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.12.0", APP_DATE = "2026-11-25";
+  const APP_VER = "2.13.0", APP_DATE = "2026-11-30";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7870,6 +7923,9 @@ window.addEventListener("error", function (e) {
       catch (e) { window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js"; }
     }).catch((e) => { pdfReady = null; throw e; }));
   }
+  // the viewer sits in the page's scroller, under the bottom bar (which then covered its foot): it is moved to the
+  // body, so it covers the whole screen like the other sheets
+  document.body.appendChild($("pdf-view"));
   const closePdf = () => { $("pdf-view").hidden = true; allowZoom(false); $("pdf-view").dataset.turn = ""; $("pdf-pages").innerHTML = ""; pdfShown = null; };
   $("pdf-close").onclick = closePdf;
   // a tap outside the pages (the dark backdrop, or the grey space around a page) closes it too
