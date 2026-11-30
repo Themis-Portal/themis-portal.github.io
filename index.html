@@ -7651,6 +7651,46 @@ window.addEventListener("error", function (e) {
     ivPastBusy = true;
     call("api_adminInvPast").then((v) => { ivPast = !!v; paintIvPast(); }).catch(() => {}).finally(() => { ivPastBusy = false; });
   }
+  // 2026-12-01 the owner: those June–September invoices, made again in the app's layout, replace the ones brought in.
+  // Same way: a file from the owner's PC. The card goes away when all of it has been read
+  let ivFix = null, ivFixBusy = false;
+  function paintIvFix() {
+    const box = $("iv-fix");
+    if (!box) return;
+    box.innerHTML = ivFix === false ? `<div class="tp-card"><b>6〜9月の請求書を入れかえる</b><p class="hint">PCで、用意したファイル「アプリ入れかえ_6-9月請求書.json」を選びます。取り込んだ6〜9月の請求書を、今の形で作り直したPDFと金額に入れかえます。入金の記録はそのままです。本人に通知は届きません。</p><input type="file" id="iv-fix-file" accept=".json,application/json" hidden><button type="button" class="btn primary" id="iv-fix-go">ファイルを選ぶ</button></div>` : "";
+    if (ivFix !== false) return;
+    $("iv-fix-go").onclick = () => $("iv-fix-file").click();
+    $("iv-fix-file").onchange = async (e) => {
+      const f = e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      let list;
+      try { list = JSON.parse(await f.text()).invoices; if (!Array.isArray(list) || !list.length || !list.every((x) => x.fix)) throw 0; }
+      catch (err) { adMsg("このファイルは読めませんでした。「アプリ入れかえ_6-9月請求書.json」を選んでください。"); return; }
+      if (!await ask(`${list.length}件の請求書を入れかえますか？`, "アプリにある6〜9月の請求書を、新しいPDFと金額にします。アプリにない分は何もしません。", "入れかえる")) return;
+      busyOn("請求書を入れかえています", "PDFを送っています。しばらくお待ちください");
+      let done = 0, at = 0;
+      try {
+        for (const x of list) {
+          const r = await call("api_adminInvPastFix", x.name, x.ym, x.rec || null, x.pdf || "", !!x.drop);
+          if (r === "done") done++;
+          at++;
+        }
+        await call("api_adminInvPastFixed", true);
+        ivFix = true; paintIvFix();
+        Object.keys(adCache).forEach((k) => delete adCache[k]);   // the months around this one were read before
+        await adLoad(true).catch(() => {});
+        busyOff();
+        adMsg(`${done}件を入れかえました。`);
+      } catch (err) { busyOff(); adMsg(`${at}件目まで進んで止まりました。もう一度ファイルを選ぶと、続きから入れかえます。${errText(err)}`); }
+    };
+  }
+  function loadIvFix() {
+    if (ivFix !== null) { paintIvFix(); return; }
+    if (ivFixBusy || !adData.owner) return;
+    ivFixBusy = true;
+    call("api_adminInvPastFixed").then((v) => { ivFix = !!v; paintIvFix(); }).catch(() => {}).finally(() => { ivFixBusy = false; });
+  }
   function adInv() {
     const ym = adMonth.inv, byName = Object.fromEntries(adData.invs.map((r) => [r[0], r]));
     const pays = adData.pays || {};
@@ -7666,7 +7706,7 @@ window.addEventListener("error", function (e) {
     };
     const cnt = (k) => live.filter((m) => !m.test && stOf(m) === k).length;
     const label = { nobill: "請求なし", none: "未提出", sent: "提出済み", paid: "入金完了・本人の確認待ち", ok: "本人が入金を確認済み" };
-    $("ad-body").innerHTML = `<div id="iv-past"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
+    $("ad-body").innerHTML = `<div id="iv-past"></div><div id="iv-fix"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
       `<div class="ad-stats">` + [["未提出", "none"], ["提出済み", "sent"], ["確認待ち", "paid"], ["確認済み", "ok"]]
         .map(([t, k]) => `<div class="ad-stat${k === "sent" && cnt(k) ? " warn" : ""}"><span>${t}</span><b class="num">${cnt(k)}</b></div>`).join("") + `</div>` +
       byWork(live).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
@@ -7715,7 +7755,7 @@ window.addEventListener("error", function (e) {
         });
     };
     loadIvDays();
-    loadIvPast();
+    loadIvPast(); loadIvFix();
     for (const b of $("ad-body").querySelectorAll("[data-fix]")) b.onclick = () => {
       adAmtEdit.add(card(b).dataset.id); adInv();
       document.querySelector(`.ad-card[data-id="${CSS.escape(card(b).dataset.id)}"] .ad-amount input`)?.focus();
