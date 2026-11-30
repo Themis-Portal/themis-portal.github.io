@@ -3674,7 +3674,7 @@ window.addEventListener("error", function (e) {
   const LR_BASE = "https://themis-portal.github.io/kenshu/";
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
-    ["はじめに", "tax", "税金の納め方とやること", 408], ["はじめに", "shinkoku", "確定申告のやり方", 233],
+    ["はじめに", "app", "アプリの使い方", 349], ["はじめに", "tax", "税金の納め方とやること", 408], ["はじめに", "shinkoku", "確定申告のやり方", 233],
     ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 497], ["docomo", "docomo-dcard", "dカードのすすめ方", 451], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315],
     ["au", "au-plan", "auのプランとすすめ方", 514], ["au", "au-card", "au PAY カードのすすめ方", 341], ["au", "au-hikari", "auひかりのすすめ方", 637], ["au", "au-denki", "auでんきのすすめ方", 303], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 470], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 470], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312],
@@ -3682,8 +3682,8 @@ window.addEventListener("error", function (e) {
   ];
   let lrOpen = null;
   function renderLearn() {
-    // 社員 are not on 業務委託, so the tax videos under はじめに are not theirs
-    const list = LR_VIDEOS.filter(([g]) => !(g === "はじめに" && window.TC_WORK === "社員"));
+    // 社員 are not on 業務委託, so the tax videos under はじめに are not theirs (アプリの使い方 is for everyone)
+    const list = LR_VIDEOS.filter(([g, f]) => !(g === "はじめに" && f !== "app" && window.TC_WORK === "社員"));
     const groups = [...new Set(list.map(([g]) => g))];
     if (!groups.includes(lrSel)) lrSel = groups[0];
     // the groups (はじめに, docomo, …) are tabs side by side in each company's color; the picked one shows its videos as
@@ -6939,7 +6939,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.13.0", APP_DATE = "2026-11-30";
+  const APP_VER = "2.14.0", APP_DATE = "2026-11-30";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
