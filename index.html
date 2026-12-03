@@ -3512,9 +3512,19 @@ window.addEventListener("error", function (e) {
   const viaGas = !!window.google?.script?.run;
   const rawCall = (fn, ...args) => viaGas
     ? new Promise((res, rej) => { google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](CRED, ...args); })
-    : fetch(window.TC_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn, args: [CRED, ...args] }) })
-      .then((r) => r.json())
-      .then((d) => { if (!d.ok) throw new Error(d.error); return d.value; });
+    : postCall(fn, args, READ_ONLY.has(fn) ? 2 : 0);
+  // Apps Script sometimes drops a call (the phone's connection, or Google answering with an error page instead of
+  // the reply). Calls that only read are sent again, up to twice; calls that save are not, so nothing is done twice.
+  const READ_ONLY = new Set(["api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
+    "api_adminData", "api_adminPdf", "api_myInvPdf", "api_myInvList", "api_payStmt", "api_adminPayStmt", "api_adminInvPast",
+    "api_adminBills", "api_adminLedger", "api_adminGetPay", "api_inbox", "api_tp", "api_tpAdmin", "api_tpRank", "api_myStats",
+    "api_celebs", "api_trn", "api_adminAddr"]);
+  const postCall = (fn, args, again) =>
+    fetch(window.TC_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn, args: [CRED, ...args] }) })
+      .then((r) => r.text().then((t) => { try { return JSON.parse(t); } catch (e) { throw new Error(`bad reply (HTTP ${r.status})`); } }))
+      .then(
+        (d) => { if (!d.ok) throw new Error(d.error); return d.value; },
+        (e) => { if (again <= 0) throw e; return new Promise((r) => setTimeout(r, again === 2 ? 1000 : 2500)).then(() => postCall(fn, args, again - 1)); });
   // a call refused because the session ended (or the account was stopped) goes back to the login screen
   const isSignedOut = (e) => /ログインの有効期限|アカウントは使えなく/.test(String(e?.message || e || ""));
   const call = (fn, ...args) => rawCall(fn, ...args).catch((e) => {
@@ -6939,7 +6949,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.14.1", APP_DATE = "2026-12-04";
+  const APP_VER = "2.14.2", APP_DATE = "2026-12-04";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8833,7 +8843,7 @@ window.addEventListener("error", function (e) {
     catch (e) {
       if (isSignedOut(e)) { dropCache(); document.body.classList.remove("preview"); showLogin(errText(e)); }
       else if (cached) splashDone(), showMode(), msg(`つながりませんでした。前回までの記録を表示しています。通信状況を確認して、画面を開き直してください。${errDetail(e)}`);
-      else showLogin("つながりませんでした。通信状況を確認して、もう一度お試しください。");
+      else showLogin(`つながりませんでした。通信状況を確認して、もう一度お試しください。${errDetail(e)}`);
     }
   })();
   // one call when the server has api_boot; a server not yet updated (Code.gs not redeployed) is asked the older way
