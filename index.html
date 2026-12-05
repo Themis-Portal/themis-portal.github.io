@@ -6949,7 +6949,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.14.2", APP_DATE = "2026-12-04";
+  const APP_VER = "2.15.0", APP_DATE = "2026-12-05";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7235,7 +7235,7 @@ window.addEventListener("error", function (e) {
   const DH = { name: 0, date: 1, kind: 3, store: 4, pIn: 5, pOut: 6, in: 7, out: 8, work: 9, absWhy: 10, wake: 11, dep: 12,
     transport: 13, ride: 14, km: 15, imgs: 16, result: 17, memo: 18, early: 20, earlyWhy: 21 };
   let adTab = "today", adData = null, adKey = "";
-  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(0), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0) }; })();
+  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0) }; })();
   const adMsg = (t) => { $("ad-msg").textContent = t || ""; };
   const minOf = (hm) => { const m = /^(\d+):(\d{2})$/.exec(hm || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; };
   const ymLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return `${y}年${m}月`; };
@@ -7274,6 +7274,7 @@ window.addEventListener("error", function (e) {
   const adLastBillable = () => { const d = new Date(); return ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() - 1, 1))); };
   function adShift(n) {
     if (adTab === "inv" && n > 0 && adMonth.inv >= adLastBillable()) return;
+    if (adTab === "bills" && n > 0 && adMonth.bills >= blLastYm()) return;
     const [y, m] = adMonth[adTab].split("-").map(Number);
     adMonth[adTab] = ymOf(dayKey(new Date(y, m - 1 + n, 1)));
     adLoad();
@@ -7282,9 +7283,10 @@ window.addEventListener("error", function (e) {
     if (adTab === "got") { adTab = "work"; adPerson = null; }   // 2026-11-08 the 成果 tab was folded into 勤怠
     paintAdTabs();
     const monthly = adTab === "work" || adTab === "inv" || adTab === "hope";
-    $("ad-month").hidden = !monthly;
-    $("ad-label").textContent = ymLabel(adMonth[adTab]);
-    $("ad-next").disabled = adTab === "inv" && adMonth.inv >= adLastBillable();
+    // 2026-12-05 the owner asked for 他社請求 month by month: the same ‹ › as the other tabs, by the month of the work (「11月分」)
+    $("ad-month").hidden = !monthly && adTab !== "bills";
+    $("ad-label").textContent = ymLabel(adMonth[adTab]) + (adTab === "bills" ? "分" : "");
+    $("ad-next").disabled = (adTab === "inv" && adMonth.inv >= adLastBillable()) || (adTab === "bills" && adMonth.bills >= blLastYm());
     if (force) { blData = blPending = null; for (const k in gotCache) delete gotCache[k]; }
     // 他社請求 has its own read (not the month's members and records)
     if (adTab === "bills" || adTab === "sales") {
@@ -8569,14 +8571,20 @@ window.addEventListener("error", function (e) {
     if (mode !== "admin") return;
     if (adTab === "sales") { adSales(); return; }
     if (adTab !== "bills") return;
-    const c = blData.company, bills = blData.bills.slice().sort((a, b) => b.date.localeCompare(a.date) || b.no.localeCompare(a.no));
+    // only the month picked with ‹ › (the month of the work, as in the file names); unpaid ones of other months are named below the numbers
+    const ym = adMonth.bills;
+    $("ad-next").disabled = ym >= blLastYm();
+    const c = blData.company, bills = blData.bills.filter((b) => workYm(b.date) === ym).sort((a, b) => b.date.localeCompare(a.date) || b.no.localeCompare(a.no));
     const open = bills.filter((b) => !b.paidOn), cnt = (s) => bills.filter((b) => billState(b) === s).length;
+    const elsewhere = blData.bills.filter((b) => !b.paidOn && workYm(b.date) !== ym);
+    const otherMonths = [...new Set(elsewhere.map((b) => workYm(b.date)))].sort().map((m) => `${Number(m.slice(5))}月分`).join("・");
     $("ad-body").innerHTML =
       `<div class="bl-top"><button type="button" class="btn primary" id="bl-new">＋ 新しい請求書</button><button type="button" class="tool" id="bl-co">自社情報</button></div>` +
       (coReady(c) ? "" : `<p class="hint bl-warn">先に「自社情報」で会社名・住所・振込先を登録してください。請求書に載ります。</p>`) +
       (coReady(c) && !blData.seal ? `<p class="hint">「自社情報」で印鑑の画像を登録すると、請求書に押印されます。</p>` : "") +
-      `<div class="ad-stats bl-stats">` + [["未入金", `${open.length}件`], ["未入金の合計", yen(open.reduce((s, b) => s + b.total, 0))], ["期限切れ", `${cnt("late")}件`], ["入金済み", `${cnt("paid")}件`]]
+      `<div class="ad-stats bl-stats">` + [["請求の合計", yen(bills.reduce((s, b) => s + b.total, 0))], ["未入金", `${open.length}件`], ["期限切れ", `${cnt("late")}件`], ["入金済み", `${cnt("paid")}件`]]
         .map(([t, v], i) => `<div class="ad-stat${i === 2 && cnt("late") ? " warn" : ""}"><span>${t}</span><b class="num">${v}</b></div>`).join("") + `</div>` +
+      (elsewhere.length ? `<p class="hint bl-warn">ほかの月にも未入金が${elsewhere.length}件（${yen(elsewhere.reduce((s, b) => s + b.total, 0))}）あります：${otherMonths}</p>` : "") +
       `<p class="hint">他社に出す請求書を作ってPDFで保存し、メールなどで送ってください。入金されたら「入金済みにする」を押します。一覧はスプレッドシートの「他社請求書一覧」にも出ます。</p>` +
       (bills.length ? `<div class="ad-cards">` + bills.map((b) => {
         const [label, cls] = BILL_STATE[billState(b)];
@@ -8587,7 +8595,7 @@ window.addEventListener("error", function (e) {
           `<div class="ad-acts"><button type="button" class="tool" data-view>PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` +
           `<button type="button" class="tool" data-edit>編集</button><button type="button" class="tool" data-paid>${b.paidOn ? "未入金に戻す" : "入金済みにする"}</button>` +
           `<button type="button" class="tool danger" data-del>削除</button></div></div>`;
-      }).join("") + `</div>` : `<p class="hint">まだ請求書はありません。「＋ 新しい請求書」から作れます。</p>`);
+      }).join("") + `</div>` : `<p class="hint">${ymLabel(ym)}分の請求書はまだありません。「＋ 新しい請求書」から作れます。</p>`);
     const bill = (el) => blData.bills.find((b) => b.id === el.closest(".bl-card").dataset.id);
     const needCo = () => { if (coReady(blData.company)) return false; adMsg("先に「自社情報」を登録してください。"); openCompany(); return true; };
     $("bl-new").onclick = () => { if (!needCo()) openBill(null); };
@@ -8625,6 +8633,10 @@ window.addEventListener("error", function (e) {
   // the month the work was done: the one before the 請求日 (an invoice in October is for September)
   const workMonth = (iso) => { const [y, m] = String(iso || dayKey(new Date())).split("-").map(Number); return new Date(y, m - 2, 1).getMonth() + 1; };
   const workYm = (iso) => { const [y, m] = String(iso).split("-").map(Number); return ymOf(dayKey(new Date(y, m - 2, 1))); };
+  // ‹ › on 他社請求 goes no later than last month's work, or a later invoice already made
+  function blLastYm() {
+    return (blData?.bills || []).reduce((mx, b) => (workYm(b.date) > mx ? workYm(b.date) : mx), adLastBillable());
+  }
   function openBill(b) {
     const today = dayKey(new Date());
     blEdit = b ? JSON.parse(JSON.stringify(b))
@@ -8710,7 +8722,9 @@ window.addEventListener("error", function (e) {
       try {
         const saved = JSON.parse(await call("api_adminSaveBill", b));
         blData.bills = blData.bills.filter((x) => x.id !== saved.id).concat([saved]);
-        $("bl-sheet").hidden = true; adBills(); adMsg(`${saved.to} ${saved.honor}への請求書（${saved.no}）を保存しました。「PDFを見る」で確かめてから送ってください。`);
+        // the list moves to the month the saved invoice is for, so it is in sight
+        adMonth.bills = workYm(saved.date);
+        $("bl-sheet").hidden = true; adLoad(); adMsg(`${saved.to} ${saved.honor}への請求書（${saved.no}）を保存しました。「PDFを見る」で確かめてから送ってください。`);
       } catch (err) { $("bl-err").textContent = errText(err); }
     });
   };
