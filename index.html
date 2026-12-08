@@ -2983,8 +2983,8 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
         </div>
         <label class="f">登録番号（インボイス・任意）<input id="b-reg" type="text" maxlength="14" placeholder="T1234567890123" inputmode="latin"></label>
         <div class="f">支払期限<span class="fixed-to">翌月末</span><input id="b-due" type="hidden" value="next-end"></div>
-        <label class="check"><input id="b-wh" type="checkbox"> 源泉徴収税を差し引く</label>
-        <p class="hint">外交員報酬の計算です。税込の合計金額から12万円を引いた額に10.21%を掛けます。合計金額が12万円以下の月は、チェックが自動で外れます。</p>
+        <div class="f">源泉徴収税<span class="fixed-to">差し引く（12万円をこえる月）</span></div>
+        <p class="hint">外交員報酬の計算です。税込の合計金額から12万円を引いた額に10.21%を掛けます。合計金額が12万円以下の月は引きません。</p>
         <div class="grp">
           <div class="grp-h">振込先</div>
           <div class="f2">
@@ -5180,8 +5180,9 @@ window.addEventListener("error", function (e) {
     const taxRate = 10;
     const tax = Math.floor(gross * taxRate / (100 + taxRate));
     const subtotal = gross - tax;
-    // withholding is on unless the person unticked it, and never applies at or below ¥120,000
-    const whOn = b.wh !== false && gross > 120000;
+    // 2026-12-08 the owner: withholding is always taken above ¥120,000 (the person can no longer turn it off;
+    // an old billing.wh = false is ignored)
+    const whOn = gross > 120000;
     const wh = whOn ? withholding(gross) : 0;
     return {
       ym, no: inv.no || `${ym.replace("-", "")}-001`, issueDate: inv.date || (dayKey(new Date()) > lastDay(ym) ? dayKey(new Date()) : lastDay(ym)), dueDate: dueFrom(ym),
@@ -5321,7 +5322,7 @@ window.addEventListener("error", function (e) {
     $("set-body").hidden = on; $("set-sum").hidden = !on;
     const a = [b.zip ? "〒" + b.zip : "", b.address, b.building].filter(Boolean).join(" ");
     $("set-sum").innerHTML = on ? [["氏名・屋号", b.from], ["住所", a], ["電話番号", b.tel], ["登録番号", b.reg || "なし"], ["支払期限", "翌月末"],
-      ["源泉徴収税", b.wh !== false ? "差し引く（12万円をこえる月）" : "差し引かない"], ["振込先", String(b.bank || "").replace(/\n/g, " ")]]
+      ["源泉徴収税", "差し引く（12万円をこえる月）"], ["振込先", String(b.bank || "").replace(/\n/g, " ")]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || "未入力")}</dd></div>`).join("") : "";
   }
   $("b-same").addEventListener("click", () => { sameLast = !sameLast; setSummary(); });
@@ -5339,7 +5340,6 @@ window.addEventListener("error", function (e) {
   $("b-acctName").addEventListener("blur", () => { $("b-acctName").value = toKatakana($("b-acctName").value); billEdited("acctName"); });
   $("b-tel").addEventListener("blur", () => { $("b-tel").value = $("b-tel").value.normalize("NFKC").replace(/[^\d-]/g, ""); billEdited("tel"); });
   zipField($("b-zip"), $("b-address"), $("b-zipmsg"), () => billEdited("address"));
-  $("b-wh").addEventListener("change", () => { doc("billing").wh = $("b-wh").checked; saveSoon("billing"); renderInvoice(); });
 
   const invMsg = (t) => { $("inv-msg").textContent = t; };
   let lastInvKey = "";
@@ -5444,8 +5444,6 @@ window.addEventListener("error", function (e) {
     $("a-submit").disabled = inv.fixedAmount == null;
     const need = st === "draft" && !noAmt ? invNeed(ym) : "";
     $("inv-need").textContent = need; $("inv-need").hidden = !need;
-    $("b-wh").checked = v.whOn;
-    $("b-wh").disabled = v.gross <= 120000;
     const key = JSON.stringify([v, inv.fixedAmount == null]);
     if (key !== lastInvKey) { lastInvKey = key; $("inv-sum").innerHTML = invSumHTML(v, inv.fixedAmount != null); }
   }
@@ -6949,7 +6947,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.15.0", APP_DATE = "2026-12-05";
+  const APP_VER = "2.15.1", APP_DATE = "2026-12-08";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
