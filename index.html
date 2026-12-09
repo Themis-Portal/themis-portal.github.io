@@ -2777,7 +2777,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   <!-- タスク (admins): やること・期限・進捗; the ones not finished go to the LINE group every morning -->
   <section class="task" id="task" hidden aria-labelledby="task-h">
     <div class="task-top"><h2 id="task-h">タスク</h2><button type="button" class="btn primary" id="tk-add">＋ タスクを足す</button></div>
-    <p class="hint">毎朝9時ごろ、やることと終わったタスクをLINEのグループに送ります。前の日から進捗が変わっていないものは「進捗無し」と送ります。終わったタスクは1週間で消えます。</p>
+    <p class="hint">毎朝9時ごろ、やることと終わったタスクをLINEのグループに送ります。前の日から進捗が変わっていないものは「進捗無し」と送ります。終わったタスクは、次の朝のLINEで送ったあと消えます。</p>
     <div class="msg" id="tk-msg" role="status" aria-live="polite"></div>
     <form class="ad-card tk-form" id="tk-form" hidden>
       <div class="ad-card-h" id="tk-form-h">新しいタスク</div>
@@ -7027,7 +7027,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.18.0", APP_DATE = "2026-12-09";
+  const APP_VER = "2.18.1", APP_DATE = "2026-12-09";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7359,7 +7359,7 @@ window.addEventListener("error", function (e) {
           `<button type="button" class="tool" data-tk-done>${t.done ? "やることに戻す" : "終わった"}</button><button type="button" class="tool danger" data-tk-del>削除</button></div></details>`;
       }).join("")}</div>`
         : `<p class="hint">${taskView === "done" ? "終わったタスクはまだありません。" : "やることはありません。「＋ タスクを足す」から入れられます。"}</p>`) +
-      (taskView === "done" && list.length ? `<p class="hint">終わったタスクは、終わった日から1週間で消えます。</p>` : "");
+      (taskView === "done" && list.length ? `<p class="hint">終わったタスクは、次の朝のLINEで送ったあと消えます。</p>` : "");
     for (const d of $("tk-body").querySelectorAll(".tk-card")) d.ontoggle = () => { if (d.open) tkOpenIds.add(d.dataset.id); else tkOpenIds.delete(d.dataset.id); };
     const of = (el) => taskList.find((t) => t.id === el.closest("[data-id]").dataset.id);
     for (const el of $("tk-body").querySelectorAll("[data-tk-edit]")) el.onclick = () => taskForm(of(el));
