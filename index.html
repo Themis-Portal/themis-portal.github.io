@@ -2791,9 +2791,12 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   <!-- メニュー of 管理・運営・タスク (the bar at the foot): like the normal screen's メニュー -->
   <section class="panel menu" id="xmenu" hidden aria-label="メニュー">
     <div class="menu-list">
-      <button type="button" class="menu-item" id="xm-pick"><b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small></button>
       <button type="button" class="menu-item" id="xm-pass"><b>パスワード変更</b></button>
       <button type="button" class="menu-item danger" id="xm-logout"><b>ログアウト</b></button>
+    </div>
+    <!-- 画面を選ぶ in a box of its own at the foot, as 管理者画面 in the normal メニュー -->
+    <div class="menu-list">
+      <button type="button" class="menu-item danger" id="xm-pick"><b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small></button>
     </div>
   </section>
   <!-- how to add the app to the home screen, written for the phone and browser in use -->
@@ -3575,7 +3578,7 @@ window.addEventListener("error", function (e) {
   let CRED = null, mode = "login";   // login | member | admin
   try { CRED = localStorage.getItem(CRED_KEY); } catch (e) {}
   // signing out also forgets the copy of the records kept for a quick start
-  const setCred = (c) => { CRED = c; try { if (c) localStorage.setItem(CRED_KEY, c); else { localStorage.removeItem(CRED_KEY); localStorage.removeItem("tc_cache"); localStorage.removeItem("tc_inbox"); localStorage.removeItem("tc_tp"); localStorage.removeItem("tc_rank"); localStorage.removeItem("tc_invite"); localStorage.removeItem("tc_thx"); localStorage.removeItem("tc_stats"); dropView(); } } catch (e) {} };
+  const setCred = (c) => { CRED = c; try { if (c) localStorage.setItem(CRED_KEY, c); else { localStorage.removeItem(CRED_KEY); localStorage.removeItem("tc_cache"); localStorage.removeItem("tc_inbox"); localStorage.removeItem("tc_tp"); localStorage.removeItem("tc_rank"); localStorage.removeItem("tc_invite"); localStorage.removeItem("tc_thx"); localStorage.removeItem("tc_stats"); localStorage.removeItem("tc_tasks"); dropView(); } } catch (e) {} };
   const viaGas = !!window.google?.script?.run;
   const rawCall = (fn, ...args) => viaGas
     ? new Promise((res, rej) => { google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](CRED, ...args); })
@@ -6964,8 +6967,8 @@ window.addEventListener("error", function (e) {
     window.TC_ADMIN = !!me.admin; window.TC_OWNER = !!me.owner; window.TC_REP = !!me.rep; window.TC_CONTRACT = me.contractAsk !== false; window.TC_TEST = !!me.test; window.TC_NEED_NAME = !!me.needName;
     window.TC_TEI = !!me.tei; $("m-tei").hidden = !me.tei;
     window.TC_LEARN = !!me.learn; applyLearn();
-    // 2026-12-09 the owner: the screen picker, the bars at the foot and タスク for 代表 and テスト用 only, for now
-    window.TC_PICK = !!(me.rep || me.test); document.body.classList.toggle("pk", window.TC_PICK);
+    // 2026-12-09 the owner: the screen picker, the bars at the foot and タスク for every admin (代表 and テスト用 first, v193)
+    window.TC_PICK = !!me.admin; document.body.classList.toggle("pk", window.TC_PICK);
     $("ad-tabs").querySelector('[data-t="hope"]').textContent = window.TC_PICK ? "週末" : "シフト";
     $("m-admin").innerHTML = window.TC_PICK ? "<b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small>" : "<b>管理者画面</b><small>全員の勤怠・シフトを管理する</small>";
     adminLabel();
@@ -7024,7 +7027,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.17.2", APP_DATE = "2026-12-09";
+  const APP_VER = "2.18.0", APP_DATE = "2026-12-09";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7317,13 +7320,21 @@ window.addEventListener("error", function (e) {
   // ---- タスク (admins): やること・期限・進捗; the server sends them to the LINE group every morning ----
   let taskList = null, taskView = "open", taskEditId = "";
   const tkOpenIds = new Set();   // the cards opened, kept open when the list is drawn again
+  // the list shows at once from the copy kept on this device (and is read ahead when an admin signs in); the server's
+  // list then replaces it
+  const TASK_KEY = "tc_tasks";
+  let taskReq = null;
+  function taskFetch() {
+    taskReq ||= call("api_taskList").then((j) => { taskList = JSON.parse(j); if (pickOn === "task") paintTask(); else keepTasks(); return taskList; })
+      .finally(() => { taskReq = null; });
+    return taskReq;
+  }
+  const keepTasks = () => { try { localStorage.setItem(TASK_KEY, JSON.stringify(taskList)); } catch (e) {} };
   async function taskOpen() {
-    paintTask();
-    if (taskList) return;
-    $("tk-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
-    try { taskList = JSON.parse(await call("api_taskList")); }
-    catch (e) { $("tk-body").innerHTML = ""; $("tk-msg").textContent = errText(e); return; }
-    paintTask();
+    if (!taskList) try { taskList = JSON.parse(localStorage.getItem(TASK_KEY) || "null"); } catch (e) {}
+    if (taskList) paintTask(); else $("tk-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
+    try { await taskFetch(); }
+    catch (e) { if (!taskList) $("tk-body").innerHTML = ""; $("tk-msg").textContent = errText(e); }
   }
   const taskLeft = (d) => {
     const n = Math.round((new Date(d + "T00:00") - new Date(dayKey(new Date()) + "T00:00")) / 86400000);
@@ -7331,6 +7342,7 @@ window.addEventListener("error", function (e) {
   };
   function paintTask() {
     if (!taskList) return;
+    keepTasks();
     const open = taskList.filter((t) => !t.done), list = taskView === "done" ? taskList.filter((t) => t.done) : open;
     const late = open.filter((t) => taskLeft(t.due)[1] === "late").length, today = open.filter((t) => taskLeft(t.due)[1] === "wake").length;
     $("tk-body").innerHTML =
@@ -9085,7 +9097,7 @@ window.addEventListener("error", function (e) {
     }, 1500);
   }
   let cacheMe = null;
-  const dropCache = () => { try { localStorage.removeItem(CACHE_KEY); } catch (e) {} };
+  const dropCache = () => { try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(TASK_KEY); } catch (e) {} };
   // this month, last month (invoices), and next month when tomorrow is already in it
   function bootNames() {
     const d = new Date(), cur = ymOf(dayKey(d)), prev = ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() - 1, 1)));
@@ -9175,6 +9187,7 @@ window.addEventListener("error", function (e) {
       setTimeout(askAutoOut, 800);   // a day clocked out by itself since last time: asked about now
     }
     if (window.TC_ADMIN) adPrefetch();
+    if (window.TC_PICK) taskFetch().catch(() => {});
     cacheSoon();
     if (!inboxAt) loadInbox();   // the opening call brings it; asked separately only when it did not
     if (tp.bal == null) loadTp();
