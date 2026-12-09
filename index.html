@@ -592,7 +592,7 @@ body:has(#admin:not([hidden])) :is(#chpass, #logout) { display: none; }
 /* the bar at the foot, like a game's: three big buttons, the one on screen lifted and coloured */
 body:has(#member-ui:not([hidden])) #scroller { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 /* the bar and its messages are outside the member screens, so they are hidden with them */
-body:has(#member-ui[hidden]) :is(.bnav, .toast), body.gate :is(.bnav, .toast) { display: none !important; }
+body:has(#member-ui[hidden]) :is(.bnav:not(.xnav), .toast), body.gate :is(.bnav, .toast) { display: none !important; }
 body:has(#member-ui:not([hidden])) .brand-btns { display: none; }
 /* held at the foot of the screen: it is outside the scrolling area, sits on its own layer, and while the keyboard is up
    (when an iPhone lets fixed bars drift) it steps aside */
@@ -953,6 +953,22 @@ body.gate #scroller { overflow: hidden; }
 
 /* Admin: tabs + month, then cards and wide tables that scroll sideways on a phone */
 .admin { display: grid; gap: 14px; }
+/* 2026-12-09 the owner: an admin first picks the screen (one column: 通常アプリ・管理・タスク・運営); 管理・運営・タスク are
+   worked from the bar at the foot, so the tabs at the top are not shown */
+.pick, .task { display: grid; gap: 14px; }
+.pick h2, .task h2 { margin: 4px 0 0; font-size: 18px; }
+.pick-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 560px; }
+.pick-card { display: grid; gap: 4px; text-align: left; min-width: 0; padding: 16px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.pick-card:hover { border-color: var(--accent); }
+.pick-card b { font-size: 17px; }
+.pick-card span { font-size: 12px; color: var(--ink-soft); }
+body.pk :is(#ad-space, #ad-tabs) { display: none !important; }
+body:has(#xnav:not([hidden])) #scroller { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.task-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.task .msg:empty { display: none; }
+.mk-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tk-form .f { display: grid; gap: 4px; font-size: 13px; }
+.tk-form input[type="text"] { width: 100%; }
 .ad-tabs { flex-wrap: wrap; }
 .ad-body { display: grid; gap: 14px; }
 .ad-h { margin: 0; font-size: 18px; }
@@ -2731,6 +2747,26 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <div class="msg" id="ad-msg" role="status" aria-live="polite"></div>
     <div class="ad-body" id="ad-body"></div>
   </section>
+  <!-- an admin's first screen: which screen to use -->
+  <section class="pick" id="pick" hidden aria-labelledby="pick-h">
+    <h2 id="pick-h">どの画面を使いますか？</h2>
+    <div class="pick-grid" id="pick-grid"></div>
+  </section>
+  <!-- タスク (admins): やること・期限・進捗; the ones not finished go to the LINE group every morning -->
+  <section class="task" id="task" hidden aria-labelledby="task-h">
+    <div class="task-top"><h2 id="task-h">タスク</h2><button type="button" class="btn primary" id="tk-add">＋ タスクを足す</button></div>
+    <p class="hint">毎朝9時ごろ、終わっていないタスクをLINEのグループに送ります。</p>
+    <div class="msg" id="tk-msg" role="status" aria-live="polite"></div>
+    <form class="ad-card tk-form" id="tk-form" hidden>
+      <div class="ad-card-h" id="tk-form-h">新しいタスク</div>
+      <label class="f">やること<input id="tk-what" type="text" maxlength="100" placeholder="例：1月のシフトを決める" autocomplete="off"></label>
+      <div class="f">期限<span id="tk-due"></span></div>
+      <label class="f">進捗<input id="tk-prog" type="text" maxlength="100" placeholder="例：半分まで進んだ" autocomplete="off"></label>
+      <div class="mk-row" id="tk-chips"></div>
+      <div class="mk-row"><button type="submit" class="btn primary" id="tk-save">保存する</button><button type="button" class="btn" id="tk-cancel">やめる</button></div>
+    </form>
+    <div id="tk-body"></div>
+  </section>
   <!-- how to add the app to the home screen, written for the phone and browser in use -->
   <div class="modal-bg" id="install-sheet" hidden>
     <div class="modal install-modal" role="dialog" aria-modal="true" aria-labelledby="install-h">
@@ -3115,6 +3151,8 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 </div>
 <!-- the bar at the foot and its messages sit outside the scrolling area, so scrolling never moves them -->
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!-- the bar at the foot of 管理・運営・タスク (made by paintXnav) -->
+<nav class="bnav xnav" id="xnav" aria-label="画面の切り替え" hidden><div class="bnav-in"></div></nav>
 <nav class="bnav" aria-label="画面の切り替え">
   <div class="bnav-in">
     <button type="button" data-g="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
@@ -3515,7 +3553,7 @@ window.addEventListener("error", function (e) {
     : postCall(fn, args, READ_ONLY.has(fn) ? 2 : 0);
   // Apps Script sometimes drops a call (the phone's connection, or Google answering with an error page instead of
   // the reply). Calls that only read are sent again, up to twice; calls that save are not, so nothing is done twice.
-  const READ_ONLY = new Set(["api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
+  const READ_ONLY = new Set(["api_taskList", "api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
     "api_adminData", "api_adminPdf", "api_myInvPdf", "api_myInvList", "api_payStmt", "api_adminPayStmt", "api_adminInvPast",
     "api_adminBills", "api_adminLedger", "api_adminGetPay", "api_inbox", "api_tp", "api_tpAdmin", "api_tpRank", "api_myStats",
     "api_celebs", "api_trn", "api_adminAddr"]);
@@ -3779,7 +3817,7 @@ window.addEventListener("error", function (e) {
   };
   // the bar never moves with a finger: a swipe on it (or on the message above it) is stopped here, as an iPhone
   // ignores touch-action for the page's own bounce (taps still reach the buttons)
-  for (const el of [document.querySelector(".bnav"), $("toast")]) el.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+  for (const el of [document.querySelector(".bnav"), $("xnav"), $("toast")]) el.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
   // 戻る: from 請求書 / 給与明細 to メニュー; inside お知らせ back to its list, then to where it was opened from
   $("back-menu").onclick = () => {
     if (tab === "notice" && nt.view !== "list" && nt.fromList) showNotice("list");
@@ -6759,7 +6797,7 @@ window.addEventListener("error", function (e) {
     if (!CRED || !(viewReady && backend) && !viewPicked) return;
     const ym = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
     const months = Object.fromEntries(Object.entries({ ...tabView, [tab]: view }).map(([k, d]) => [k, ym(d)]));
-    const s = JSON.stringify({ at: Date.now(), mode, tab, months, y: SC.scrollTop, adTab, adMonth, adPerson, adListY });
+    const s = JSON.stringify({ at: Date.now(), mode, pk: pickOn, tab, months, y: SC.scrollTop, adTab, adMonth, adPerson, adListY });
     for (const st of [localStorage, sessionStorage]) try { st.setItem(VIEW_KEY, s); } catch (e) {}
   }
   addEventListener("pagehide", saveView);
@@ -6799,7 +6837,7 @@ window.addEventListener("error", function (e) {
   function showSavedAdmin(v) {
     if (!v || v.mode !== "admin" || !window.TC_ADMIN) return;
     adoptAdminView(v);
-    $("member-ui").hidden = true; $("admin").hidden = false; $("adminbtn").textContent = "‹ 通常画面に戻る";
+    $("member-ui").hidden = true; $("admin").hidden = false; adminLabel();
     paintAdTabs();
     adMsg("読み込んでいます…");
     adPrefetch();
@@ -6807,20 +6845,24 @@ window.addEventListener("error", function (e) {
   // the screen that `mode` says (the admin screen shown above is only a look until restoreView opens it)
   function showMode() {
     const ad = mode === "admin";
-    $("admin").hidden = !ad; $("member-ui").hidden = ad; $("adminbtn").textContent = ad ? "‹ 通常画面に戻る" : "管理者画面";
+    hidePick(); adminLabel();
+    setTimeout(paintXnav, 0);
+    $("admin").hidden = !ad; $("member-ui").hidden = ad;
   }
   function restoreView() {
     const v = savedView();
     viewReady = true;
     // nothing to put back, or a tab was picked while loading (not saved then): record what is on screen now
-    if (!v || viewPicked) { saveView(); return; }
+    if (!v || viewPicked) { saveView(); return false; }
     showSavedTab(v);
+    if (v.pk && window.TC_ADMIN && window.TC_PICK) { showPick(v.pk === "task" ? "task" : "pick"); return true; }
     if (v.mode === "admin" && window.TC_ADMIN) {
       adoptAdminView(v);
       adPerson = v.adPerson || null; adListY = v.adListY || 0;
       switchMode();
       adReady.then(() => scrollToY(v.y));
     } else if (!scrolledByHand) requestAnimationFrame(() => scrollToY(v.y));
+    return true;
   }
   // a page scrolled by hand while it was still loading stays where it was put (it used to jump back to the top)
   let scrolledByHand = false;
@@ -6843,6 +6885,7 @@ window.addEventListener("error", function (e) {
   function showLogin(note) {
     mode = "login";
     for (const m of document.querySelectorAll(".modal-bg")) m.hidden = true;
+    hidePick();
     $("member-ui").hidden = true; $("admin").hidden = true; $("logout").hidden = true; $("chpass").hidden = true; $("adminbtn").hidden = true;
     $("login").hidden = false; $("who").textContent = "";
     splashDone();
@@ -6892,6 +6935,11 @@ window.addEventListener("error", function (e) {
     window.TC_ADMIN = !!me.admin; window.TC_OWNER = !!me.owner; window.TC_REP = !!me.rep; window.TC_CONTRACT = me.contractAsk !== false; window.TC_TEST = !!me.test; window.TC_NEED_NAME = !!me.needName;
     window.TC_TEI = !!me.tei; $("m-tei").hidden = !me.tei;
     window.TC_LEARN = !!me.learn; applyLearn();
+    // 2026-12-09 the owner: the screen picker, the bars at the foot and タスク for 代表 and テスト用 only, for now
+    window.TC_PICK = !!(me.rep || me.test); document.body.classList.toggle("pk", window.TC_PICK);
+    $("ad-tabs").querySelector('[data-t="hope"]').textContent = window.TC_PICK ? "週末" : "シフト";
+    $("m-admin").innerHTML = window.TC_PICK ? "<b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small>" : "<b>管理者画面</b><small>全員の勤怠・シフトを管理する</small>";
+    adminLabel();
     // 通知 has no line in メニュー: it is asked for on every opening until it is on (pushAsk)
     if (me.push) { paintPush(); setTimeout(pushAsk, 2500); }
     window.TC_INVREADY = me.invReady || []; paintMenuDot();
@@ -6947,7 +6995,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.15.1", APP_DATE = "2026-12-08";
+  const APP_VER = "2.17.0", APP_DATE = "2026-12-09";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7140,13 +7188,162 @@ window.addEventListener("error", function (e) {
     try { localStorage.setItem(LATER, String(Date.now())); } catch (e) {}
   };
   let adStarted = false, adReady = Promise.resolve();   // adReady settles once the admin screen has drawn
-  // opening the admin screen asks first; going back to the normal screen (and a reload putting the admin screen back) does not
+  // 2026-12-09 the owner: the header button opens the screen picker (管理画面・タスク・普通のアプリ …)
+  const adminLabel = () => { $("adminbtn").textContent = window.TC_PICK ? "画面を選ぶ" : mode === "admin" ? "‹ 通常画面に戻る" : "管理者画面"; };
   $("adminbtn").onclick = async () => {
+    if (!window.TC_PICK) {
+      if (mode === "member" && !backend) { msg("サーバーから記録を読み込めていないため、管理者画面を開けません。通信状況を確認して、画面を更新してください。"); scrollToY(0); return; }
+      if (mode === "member" && backend && !needsSetup() &&
+        !await ask("管理者画面を開きますか？", "全員の勤怠・シフトを管理します。", "開く")) return;
+      switchMode(); return;
+    }
     // still showing last time's copy because the server could not be reached: say so instead of doing nothing
-    if (mode === "member" && !backend) { msg("サーバーから記録を読み込めていないため、管理者画面を開けません。通信状況を確認して、画面を更新してください。"); scrollToY(0); return; }
-    if (mode === "member" && backend && !needsSetup() &&
-      !await ask("管理者画面を開きますか？", "全員の勤怠・シフトを管理します。", "開く")) return;
-    switchMode();
+    if (!backend) { msg("サーバーから記録を読み込めていないため、画面を切り替えられません。通信状況を確認して、画面を更新してください。"); scrollToY(0); return; }
+    if (needsSetup()) return;
+    viewPicked = true;
+    showPick();
+  };
+  // ---- the screen picker (admins) ----
+  // 2026-12-09 the owner: one column, in this order; 管理・運営・タスク are worked from the bar at the foot. 運営 only for 運営
+  const PICKS = [["app", "通常アプリ", "打刻・シフト・請求書"], ["kanri", "管理", "今日・勤怠・週末・問い合わせ"],
+    ["task", "タスク", "やること・期限・進捗（毎朝LINEのグループに流れます）"], ["unei", "運営", "報酬・給与・他社請求・メンバー・ポイント・売上", 1]];
+  let pickOn = "";   // "" (the app or the admin screen), "pick" (the picker) or "task"
+  function showPick(kind = "pick") {
+    pickOn = kind;
+    $("member-ui").hidden = true; $("admin").hidden = true;
+    $("pick").hidden = kind !== "pick"; $("task").hidden = kind !== "task";
+    if (kind === "pick") paintPick(); else taskOpen();
+    paintXnav();
+    scrollToY(0); saveView();
+  }
+  function hidePick() { pickOn = ""; $("pick").hidden = true; $("task").hidden = true; }
+  function paintPick() {
+    $("pick-grid").innerHTML = PICKS.filter((x) => !x[3] || window.TC_OWNER)
+      .map(([k, t, d]) => `<button type="button" class="pick-card" data-pick="${k}"><b>${t}</b><span>${d}</span></button>`).join("");
+    for (const b of $("pick-grid").querySelectorAll("[data-pick]")) b.onclick = () => {
+      const k = b.dataset.pick;
+      if (k === "task") showPick("task");
+      else if (k === "app") goMode("member");
+      else { adTab = adLast[k]; adPerson = null; goMode("admin"); }
+    };
+  }
+  function goMode(to) {
+    hidePick();
+    if (mode !== to) switchMode();
+    else { showMode(); scrollToY(0); if (to === "admin") adReady = adStarted ? adLoad() : (adStarted = true, startAdmin()); saveView(); }
+    if (to === "member") { setTab("home"); render(); }
+    paintXnav();
+  }
+
+  // the bar at the foot of 管理・運営・タスク: that screen's tabs, then 切替 (back to the picker)
+  const XTABS = { kanri: [["today", "今日"], ["work", "勤怠"], ["hope", "週末"], ["ask", "問い合わせ"]],
+    unei: [["inv", "報酬・給与"], ["bills", "他社請求"], ["members", "メンバー"], ["points", "ポイント"], ["sales", "売上"]],
+    task: [["open", "やること"], ["done", "終わった"]] };
+  const XICON = {
+    today: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+    work: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    hope: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14 14h3v3h-3z"/>',
+    ask: '<path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+    inv: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l3 4 3-4M12 12v5M9.5 13.5h5M9.5 16h5"/>',
+    bills: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
+    members: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.3 2.7-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2c2.4-.4 4.3 1.1 4.9 4.3"/>',
+    points: '<circle cx="12" cy="12" r="10"/><text x="12" y="15.6" text-anchor="middle" font-size="9.5" font-weight="800" font-family="Inter, sans-serif" fill="currentColor" stroke="none">TP</text>',
+    sales: '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    open: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',
+    done: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',
+    pick: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  };
+  function paintXnav() {
+    const nav = $("xnav"), on = pickOn === "task" ? "task" : mode === "admin" && !pickOn && !$("admin").hidden ? spaceOf(adTab) : "";
+    nav.hidden = !on || !window.TC_PICK;
+    if (nav.hidden) return;
+    const cur = on === "task" ? taskView : adTab, btn = (k, t) => `<button type="button" data-x="${k}"${k === cur ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${XICON[k]}</svg><span>${t}</span></button>`;
+    nav.firstElementChild.innerHTML = XTABS[on].map(([k, t]) => btn(k, t)).join("") + btn("pick", "切替");
+    // a red mark on 問い合わせ while some wait for an answer
+    nav.querySelector('[data-x="ask"]')?.classList.toggle("has-new", (inbox.askOpen || 0) > 0);
+    for (const b of nav.querySelectorAll("[data-x]")) b.onclick = () => {
+      const k = b.dataset.x;
+      viewPicked = true;
+      if (k === "pick") { showPick(); return; }
+      if (on === "task") { taskView = k; paintTask(); paintXnav(); scrollToY(0); saveView(); return; }
+      adTab = k; adPerson = null; scrollToY(0); adLoad();
+    };
+  }
+
+  // ---- タスク (admins): やること・期限・進捗; the server sends the ones not finished to the LINE group every morning ----
+  let taskList = null, taskView = "open", taskEditId = "";
+  async function taskOpen() {
+    paintTask();
+    if (taskList) return;
+    $("tk-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
+    try { taskList = JSON.parse(await call("api_taskList")); }
+    catch (e) { $("tk-body").innerHTML = ""; $("tk-msg").textContent = errText(e); return; }
+    paintTask();
+  }
+  const taskLeft = (d) => {
+    const n = Math.round((new Date(d + "T00:00") - new Date(dayKey(new Date()) + "T00:00")) / 86400000);
+    return n < 0 ? ["期限切れ", "late"] : n === 0 ? ["今日まで", "wake"] : [`あと${n}日`, "plan"];
+  };
+  function paintTask() {
+    if (!taskList) return;
+    const open = taskList.filter((t) => !t.done), list = taskView === "done" ? taskList.filter((t) => t.done) : open;
+    const late = open.filter((t) => taskLeft(t.due)[1] === "late").length, today = open.filter((t) => taskLeft(t.due)[1] === "wake").length;
+    $("tk-body").innerHTML =
+      `<div class="ad-stats row3">${[["やること", `${open.length}件`], ["今日まで", `${today}件`], ["期限切れ", `${late}件`, late]]
+        .map(([k, v, w]) => `<div class="ad-stat${w ? " warn" : ""}"><span>${k}</span><b class="num">${v}</b></div>`).join("")}</div>` +
+      `<h3 class="bl-h">${taskView === "done" ? "終わったタスク" : "やること（期限の近い順）"}</h3>` +
+      (list.length ? `<div class="ad-cards">${list.map((t) => {
+        const [lb, c] = t.done ? ["終わり", "done"] : taskLeft(t.due);
+        return `<div class="ad-card" data-id="${esc(t.id)}"><div class="ad-card-h"><span>${esc(t.what)}</span><span class="st st-${c}">${lb}</span></div>` +
+          `<dl class="ad-kv"><dt>期限</dt><dd>${jDate(t.due)}</dd><dt>進捗</dt><dd>${esc(t.prog)}</dd><dt>書いた人</dt><dd>${esc(t.upBy || t.by || "")}</dd></dl>` +
+          `<div class="ad-acts">${t.done ? "" : `<button type="button" class="tool" data-tk-edit>進捗を書く</button>`}` +
+          `<button type="button" class="tool" data-tk-done>${t.done ? "やることに戻す" : "終わった"}</button><button type="button" class="tool danger" data-tk-del>削除</button></div></div>`;
+      }).join("")}</div>`
+        : `<p class="hint">${taskView === "done" ? "終わったタスクはまだありません。" : "やることはありません。「＋ タスクを足す」から入れられます。"}</p>`);
+    const of = (el) => taskList.find((t) => t.id === el.closest("[data-id]").dataset.id);
+    for (const el of $("tk-body").querySelectorAll("[data-tk-edit]")) el.onclick = () => taskForm(of(el));
+    for (const el of $("tk-body").querySelectorAll("[data-tk-done]")) el.onclick = () => {
+      const t = of(el);
+      busyBtn(el, () => taskCall(call("api_taskDone", t.id, !t.done), t.done ? "やることに戻しました。" : "終わりにしました。"));
+    };
+    for (const el of $("tk-body").querySelectorAll("[data-tk-del]")) el.onclick = async () => {
+      const t = of(el);
+      if (await ask("タスクを削除しますか？", t.what, "削除する")) taskCall(call("api_taskDelete", t.id), "削除しました。");
+    };
+  }
+  async function taskCall(p, done) {
+    try { taskList = JSON.parse(await p); $("tk-msg").textContent = done; paintTask(); }
+    catch (e) { $("tk-msg").textContent = errText(e); }
+  }
+  const TK_PROG = ["まだ始めていない", "進めている", "もうすぐ終わる"];
+  function taskForm(t) {
+    taskEditId = t ? t.id : "";
+    $("tk-form-h").textContent = t ? "進捗を書く" : "新しいタスク";
+    $("tk-what").value = t ? t.what : ""; $("tk-prog").value = t ? t.prog : "";
+    const y = new Date().getFullYear();
+    $("tk-due").innerHTML = ymdSel(t ? t.due : "", y, "", y + 1);
+    $("tk-chips").innerHTML = TK_PROG.map((x) => `<button type="button" class="chip">${x}</button>`).join("");
+    for (const c of $("tk-chips").children) c.onclick = () => { $("tk-prog").value = c.textContent; };
+    $("tk-form").hidden = false; $("tk-add").hidden = true; $("tk-msg").textContent = "";
+    $("tk-form").scrollIntoView({ block: "nearest" });
+  }
+  const taskFormClose = () => { $("tk-form").hidden = true; $("tk-add").hidden = false; };
+  $("tk-add").onclick = () => taskForm(null);
+  $("tk-cancel").onclick = taskFormClose;
+  $("tk-form").onsubmit = (e) => {
+    e.preventDefault();
+    const what = $("tk-what").value.trim(), due = ymdVal($("tk-due")), prog = $("tk-prog").value.trim();
+    if (!what) { $("tk-msg").textContent = "やることを入れてください。"; return; }
+    if (!due || due === "bad") { $("tk-msg").textContent = "期限を選んでください。"; return; }
+    if (!prog) { $("tk-msg").textContent = "進捗を入れてください。"; return; }
+    busyBtn($("tk-save"), async () => {
+      $("tk-msg").textContent = "保存しています…";
+      try {
+        taskList = JSON.parse(await call("api_taskSave", { id: taskEditId, what, due, prog }));
+        taskFormClose(); taskView = "open"; paintTask(); paintXnav();
+        $("tk-msg").textContent = "保存しました。";
+      } catch (err) { $("tk-msg").textContent = errText(err); }
+    });
   };
   function switchMode() {
     const toAdmin = mode === "member";
@@ -7154,8 +7351,9 @@ window.addEventListener("error", function (e) {
     if (toAdmin && (!backend || needsSetup())) return;
     viewPicked = true;   // chosen by hand: kept over a reload, like a tab
     mode = toAdmin ? "admin" : "member";
+    hidePick();
     $("admin").hidden = !toAdmin; $("member-ui").hidden = toAdmin;
-    $("adminbtn").textContent = toAdmin ? "‹ 通常画面に戻る" : "管理者画面";
+    adminLabel(); setTimeout(paintXnav, 0);
     scrollToY(0);
     if (toAdmin) { if (!adStarted) { adStarted = true; adReady = startAdmin(); } else adReady = adLoad(); }
     else { setTab("card"); render(); }   // back from the admin screen: always the シフト表
@@ -7247,7 +7445,7 @@ window.addEventListener("error", function (e) {
     const sp = spaceOf(adTab);
     adLast[sp] = adTab;
     for (const b of $("ad-tabs").querySelectorAll("button")) {
-      b.hidden = spaceOf(b.dataset.t) !== sp || (sp === "unei" && !window.TC_OWNER);
+      b.hidden = spaceOf(b.dataset.t) !== sp || (sp === "unei" && !window.TC_OWNER) || (b.dataset.t === "notices" && window.TC_PICK);
       b.setAttribute("aria-selected", b.dataset.t === adTab);
     }
     for (const b of $("ad-space").querySelectorAll("button")) b.setAttribute("aria-selected", b.dataset.s === sp);
@@ -7255,6 +7453,7 @@ window.addEventListener("error", function (e) {
     $("ad-tabs").querySelector('[data-t="ask"]').classList.toggle("has-new", (inbox.askOpen || 0) > 0);
     $("admin").dataset.space = window.TC_OWNER ? sp : "";
     $("admin").setAttribute("aria-label", sp === "unei" ? "運営画面" : "管理者画面");
+    paintXnav();
   }
   function startAdmin() {
     for (const b of $("ad-tabs").querySelectorAll("button")) b.onclick = () => { viewPicked = true; adTab = b.dataset.t; adPerson = null; adLoad(); };
@@ -7279,6 +7478,7 @@ window.addEventListener("error", function (e) {
   }
   async function adLoad(force) {
     if (adTab === "got") { adTab = "work"; adPerson = null; }   // 2026-11-08 the 成果 tab was folded into 勤怠
+    if (adTab === "notices" && window.TC_PICK) adTab = "inv";   // 2026-12-09 the owner: the 運営画面 needs no お知らせ tab
     paintAdTabs();
     const monthly = adTab === "work" || adTab === "inv" || adTab === "hope";
     // 2026-12-05 the owner asked for 他社請求 month by month: the same ‹ › as the other tabs, by the month of the work (「11月分」)
@@ -8897,7 +9097,8 @@ window.addEventListener("error", function (e) {
     if (!needsSetup()) {
       const paid = [prev, cur].filter((ym) => doc("inv-" + ym).status === "paid" && !doc("inv-" + ym).confirmedOn);
       if (paid.length) msg(`${paid.map((ym) => Number(ym.slice(5))).join("・")}月分の入金が完了しました。メニューの「請求書」で金額を確かめて「入金を確認しました」を押してください。`);
-      restoreView();
+      // 2026-12-09 the owner: an admin starts on the screen picker (unless a reload puts back the screen left)
+      if (!restoreView() && window.TC_ADMIN && window.TC_PICK && !viewPicked) showPick();
       setTimeout(askAutoOut, 800);   // a day clocked out by itself since last time: asked about now
     }
     if (window.TC_ADMIN) adPrefetch();
