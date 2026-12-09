@@ -966,11 +966,6 @@ body.gate #scroller { overflow: hidden; }
 .pick-card span { font-size: 12px; color: var(--ink-soft); }
 /* the bar at the foot of 管理・運営・タスク: up to six buttons, each name on one line */
 .xnav button span { white-space: nowrap; font-size: 10.5px; letter-spacing: 0; }
-/* メニュー from that bar: 画面を選ぶ and the screens */
-.xm-list { display: grid; gap: 6px; overflow-y: auto; }
-.xm-i { display: flex; align-items: center; gap: 12px; font: inherit; font-size: 15px; font-weight: 700; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
-.xm-i svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.xm-i.on { border-color: var(--accent); color: var(--accent); }
 /* タスク: the 期限 opens a calendar of the app's own (no phone pulldown) */
 .tk-due { font: inherit; font-size: 15px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
 .tk-form textarea { width: 100%; min-height: 96px; resize: vertical; font: inherit; }
@@ -979,6 +974,14 @@ body.gate #scroller { overflow: hidden; }
 .tk-cal .pcal-c { min-height: 40px; align-items: center; justify-content: center; }
 .tk-cal .pcal-c.sel { background: linear-gradient(180deg, #9b6bff, #5b35d6); }
 .tk-cal .pcal-c.sel .pcal-d { color: #fff; }
+.tk-cal .pcal-c.today .pcal-d { align-self: center; }
+/* a task: closed to its name and the days left; a tap opens the rest. A long name wraps */
+.tk-card > summary { list-style: none; cursor: pointer; }
+.tk-card > summary::-webkit-details-marker { display: none; }
+.tk-card > summary > :first-child { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.45; }
+.tk-card > summary::after { content: "▾"; flex: none; font-size: 12px; opacity: .7; transition: transform .15s; }
+.tk-card[open] > summary::after { transform: rotate(180deg); }
+.tk-card:not([open]) { padding-bottom: 0; gap: 0; }
 .tk-note { white-space: pre-wrap; }
 body.pk :is(#ad-space, #ad-tabs) { display: none !important; }
 body:has(#xnav:not([hidden])) #scroller { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
@@ -2780,10 +2783,18 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div class="ad-card-h" id="tk-form-h">新しいタスク</div>
       <label class="f">やること<input id="tk-what" type="text" maxlength="100" placeholder="例：1月のシフトを決める" autocomplete="off"></label>
       <div class="f">期限<button type="button" class="tk-due" id="tk-due"></button></div>
-      <label class="f">進捗（書かなくても保存できます）<textarea id="tk-prog" rows="4" maxlength="300" placeholder="例：お店に電話した。返事待ち"></textarea></label>
+      <label class="f">進捗<textarea id="tk-prog" rows="4" maxlength="300" placeholder="例：お店に電話した。返事待ち"></textarea></label>
       <div class="mk-row"><button type="submit" class="btn primary" id="tk-save">保存する</button><button type="button" class="btn" id="tk-cancel">やめる</button></div>
     </form>
     <div id="tk-body"></div>
+  </section>
+  <!-- メニュー of 管理・運営・タスク (the bar at the foot): like the normal screen's メニュー -->
+  <section class="panel menu" id="xmenu" hidden aria-label="メニュー">
+    <div class="menu-list">
+      <button type="button" class="menu-item" id="xm-pick"><b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small></button>
+      <button type="button" class="menu-item" id="xm-pass"><b>パスワード変更</b></button>
+      <button type="button" class="menu-item danger" id="xm-logout"><b>ログアウト</b></button>
+    </div>
   </section>
   <!-- how to add the app to the home screen, written for the phone and browser in use -->
   <div class="modal-bg" id="install-sheet" hidden>
@@ -6963,7 +6974,7 @@ window.addEventListener("error", function (e) {
     window.TC_INVREADY = me.invReady || []; paintMenuDot();
     // what is tried out by 代表 first (提案, the shop's carrier, the new 研修チケット, the upright-only note) hangs on this
     document.body.classList.toggle("tei-on", !!me.tei);
-    $("logout").hidden = false; $("chpass").hidden = false;
+    $("logout").hidden = !!window.TC_PICK; $("chpass").hidden = !!window.TC_PICK;
     // admins use the normal site too; the header button switches to the admin screen and back
     $("adminbtn").hidden = !me.admin || window.TC_PICK; $("m-admin").hidden = !me.admin;
     paintWho();
@@ -7013,7 +7024,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.17.1", APP_DATE = "2026-12-09";
+  const APP_VER = "2.17.2", APP_DATE = "2026-12-09";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7239,15 +7250,20 @@ window.addEventListener("error", function (e) {
     else { adTab = adLast[k]; adPerson = null; goMode("admin"); }
   }
   let pickOn = "";   // "" (the app or the admin screen), "pick" (the picker) or "task"
+  let xFrom = "";   // the bar メニュー was opened from (kanri, unei or task)
   function showPick(kind = "pick") {
+    if (kind === "menu") xFrom = pickOn === "task" ? "task" : pickOn === "menu" ? xFrom : spaceOf(adTab);
     pickOn = kind;
     $("member-ui").hidden = true; $("admin").hidden = true;
-    $("pick").hidden = kind !== "pick"; $("task").hidden = kind !== "task";
-    if (kind === "pick") paintPick(); else taskOpen();
+    $("pick").hidden = kind !== "pick"; $("task").hidden = kind !== "task"; $("xmenu").hidden = kind !== "menu";
+    if (kind === "pick") paintPick(); else if (kind === "task") taskOpen();
     paintXnav();
     scrollToY(0); saveView();
   }
-  function hidePick() { pickOn = ""; $("pick").hidden = true; $("task").hidden = true; }
+  function hidePick() { pickOn = ""; $("pick").hidden = true; $("task").hidden = true; $("xmenu").hidden = true; }
+  $("xm-pick").onclick = () => { viewPicked = true; showPick(); };
+  $("xm-pass").onclick = () => $("chpass").click();
+  $("xm-logout").onclick = () => $("logout").click();
   function paintPick() {
     $("pick-grid").innerHTML = PICKS.filter((x) => !x[3] || window.TC_OWNER)
       .map(([k, t, d]) => `<button type="button" class="pick-card" data-pick="${k}">${pickSvg(k)}<b>${t}</b><span>${d}</span></button>`).join("");
@@ -7281,41 +7297,26 @@ window.addEventListener("error", function (e) {
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   };
   function paintXnav() {
-    const nav = $("xnav"), on = pickOn === "task" ? "task" : mode === "admin" && !pickOn && !$("admin").hidden ? spaceOf(adTab) : "";
+    const nav = $("xnav"), on = pickOn === "task" ? "task" : pickOn === "menu" ? xFrom : mode === "admin" && !pickOn && !$("admin").hidden ? spaceOf(adTab) : "";
     nav.hidden = !on || !window.TC_PICK;
     if (nav.hidden) return;
-    const cur = on === "task" ? taskView : adTab, btn = (k, t) => `<button type="button" data-x="${k}"${k === cur ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${XICON[k]}</svg><span>${t}</span></button>`;
+    const cur = pickOn === "menu" ? "menu" : on === "task" ? taskView : adTab, btn = (k, t) => `<button type="button" data-x="${k}"${k === cur ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${XICON[k]}</svg><span>${t}</span></button>`;
     nav.firstElementChild.innerHTML = XTABS[on].map(([k, t]) => btn(k, t)).join("") + btn("menu", "メニュー");
     // a red mark on 問い合わせ while some wait for an answer
     nav.querySelector('[data-x="ask"]')?.classList.toggle("has-new", (inbox.askOpen || 0) > 0);
     for (const b of nav.querySelectorAll("[data-x]")) b.onclick = () => {
       const k = b.dataset.x;
       viewPicked = true;
-      if (k === "menu") { xMenu(on); return; }
-      if (on === "task") { taskView = k; paintTask(); paintXnav(); scrollToY(0); saveView(); return; }
-      adTab = k; adPerson = null; scrollToY(0); adLoad();
+      if (k === "menu") { showPick("menu"); return; }
+      if (on === "task") { taskView = k; if (pickOn !== "task") { showPick("task"); return; } paintTask(); paintXnav(); scrollToY(0); saveView(); return; }
+      adTab = k; adPerson = null; scrollToY(0);
+      if (pickOn) goMode("admin"); else adLoad();
     };
-  }
-
-  // メニュー from the bar: 画面を選ぶ, or straight to one of the screens (a sheet over the page, like pickTime)
-  function xMenu(on) {
-    const bg = document.createElement("div");
-    bg.className = "tpk-bg"; bg.id = "xmenu";
-    const item = (k, svg, t) => `<button type="button" class="xm-i${k === on ? " on" : ""}" data-m="${k}">${svg}<span>${t}</span></button>`;
-    bg.innerHTML = `<div class="tpk" role="dialog" aria-modal="true" aria-label="メニュー"><div class="tpk-h"><b>メニュー</b><button type="button" class="tool" data-x>閉じる</button></div>` +
-      `<div class="xm-list">${item("pick", `<svg viewBox="0 0 24 24" aria-hidden="true">${XICON.pick}</svg>`, "画面を選ぶ")}` +
-      PICKS.filter((x) => !x[3] || window.TC_OWNER).map(([k, t]) => item(k, pickSvg(k), t)).join("") + `</div></div>`;
-    const end = () => { bg.remove(); if (!document.querySelector(".modal-bg:not([hidden]), #nt-pop:not([hidden])")) document.body.classList.remove("pop-open"); };
-    bg.onclick = (e) => {
-      const b = e.target.closest("[data-m]");
-      if (b) { end(); viewPicked = true; if (b.dataset.m === "pick") showPick(); else pickGo(b.dataset.m); return; }
-      if (e.target === bg || e.target.closest("[data-x]")) end();
-    };
-    document.body.appendChild(bg); document.body.classList.add("pop-open");
   }
 
   // ---- タスク (admins): やること・期限・進捗; the server sends them to the LINE group every morning ----
   let taskList = null, taskView = "open", taskEditId = "";
+  const tkOpenIds = new Set();   // the cards opened, kept open when the list is drawn again
   async function taskOpen() {
     paintTask();
     if (taskList) return;
@@ -7338,15 +7339,16 @@ window.addEventListener("error", function (e) {
       `<h3 class="bl-h">${taskView === "done" ? "終わったタスク" : "やること（期限の近い順）"}</h3>` +
       (list.length ? `<div class="ad-cards">${list.map((t) => {
         const [lb, c] = t.done ? ["終わり", "done"] : taskLeft(t.due);
-        return `<div class="ad-card" data-id="${esc(t.id)}"><div class="ad-card-h"><span>${esc(t.what)}</span><span class="st st-${c}">${lb}</span></div>` +
+        return `<details class="ad-card tk-card" data-id="${esc(t.id)}"${tkOpenIds.has(t.id) ? " open" : ""}><summary class="ad-card-h"><span>${esc(t.what)}</span><span class="st st-${c}">${lb}</span></summary>` +
           `<dl class="ad-kv"><dt>期限</dt><dd>${jDate(t.due)}</dd><dt>進捗</dt><dd class="tk-note">${esc(t.prog || "—")}</dd>` +
           (t.done ? `<dt>終わった日</dt><dd>${jDate(t.doneDay || t.done.slice(0, 10))}</dd><dt>備考</dt><dd class="tk-note">${esc(t.note || "—")}</dd>` : "") +
           `<dt>書いた人</dt><dd>${esc(t.doneBy || t.upBy || t.by || "")}</dd></dl>` +
           `<div class="ad-acts">${t.done ? "" : `<button type="button" class="tool" data-tk-edit>進捗を書く</button>`}` +
-          `<button type="button" class="tool" data-tk-done>${t.done ? "やることに戻す" : "終わった"}</button><button type="button" class="tool danger" data-tk-del>削除</button></div></div>`;
+          `<button type="button" class="tool" data-tk-done>${t.done ? "やることに戻す" : "終わった"}</button><button type="button" class="tool danger" data-tk-del>削除</button></div></details>`;
       }).join("")}</div>`
         : `<p class="hint">${taskView === "done" ? "終わったタスクはまだありません。" : "やることはありません。「＋ タスクを足す」から入れられます。"}</p>`) +
       (taskView === "done" && list.length ? `<p class="hint">終わったタスクは、終わった日から1週間で消えます。</p>` : "");
+    for (const d of $("tk-body").querySelectorAll(".tk-card")) d.ontoggle = () => { if (d.open) tkOpenIds.add(d.dataset.id); else tkOpenIds.delete(d.dataset.id); };
     const of = (el) => taskList.find((t) => t.id === el.closest("[data-id]").dataset.id);
     for (const el of $("tk-body").querySelectorAll("[data-tk-edit]")) el.onclick = () => taskForm(of(el));
     for (const el of $("tk-body").querySelectorAll("[data-tk-done]")) el.onclick = () => {
