@@ -2050,8 +2050,7 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 @keyframes busy-dot { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
 @keyframes busy-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 /* 管理画面 › スキル: a row a person (the 合計 on the right), then one person's sheet to fill in */
-.sk-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.sk-top .hint { margin: 0; }
+.sk-top { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .sk-top .btn { flex: none; }
 .sk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .sk-free { margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-style: normal; font-size: 10px; font-weight: 700; color: #9b6bff; border: 1px solid rgb(155 107 255 / .5); vertical-align: 2px; }
@@ -6954,7 +6953,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.23.0", APP_DATE = "2026-12-11";
+  const APP_VER = "2.23.1", APP_DATE = "2026-12-11";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7531,14 +7530,16 @@ window.addEventListener("error", function (e) {
     if (adTab === "ask") { await adAsk(); saveView(); return; }
     if (adTab === "skill") { await adSkill(); saveView(); return; }
     if (adTab === "notices") { adNotices(); saveView(); return; }
-    const key = adKeyNow();
+    // the tab may be changed while the read below goes on (2026-12-11: スキル tapped while 今日 loaded showed
+    // 「画面を作れませんでした」): what comes back is then drawn only if this is still the tab on screen
+    const key = adKeyNow(), tab = adTab, stale = () => key !== adKeyNow() || tab !== adTab || mode !== "admin";
     if (force || key !== adKey || !adData) {
       // the tab tapped shows at once, empty, so the tap never looks ignored while the read finishes
       $("ad-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
       adMsg("");
       try { adData = await adFetch(key, force); adKey = key; adMsg(""); }
-      catch (e) { if (key === adKeyNow()) { $("ad-body").innerHTML = ""; adMsg(errText(e)); } return; }
-      if (key !== adKeyNow()) return;   // the month was changed again while this one loaded
+      catch (e) { if (!stale()) { $("ad-body").innerHTML = ""; adMsg(errText(e)); } return; }
+      if (stale()) return;   // the month or the tab was changed again while this one loaded
     }
     try { (adPerson && (adTab === "work" || adTab === "hope") ? adPersonView : { today: adToday, work: adWork, hope: adHope, inv: adInv, members: adMembers }[adTab])(); }
     catch (e) { adMsg(`画面を作れませんでした：${e.message}`); }
@@ -8587,6 +8588,7 @@ window.addEventListener("error", function (e) {
   }
   async function adSkill() {
     if (!skList) try { const c = JSON.parse(localStorage.getItem(SK_KEY) || "null"); if (c && c.tok === CRED.split(".")[0]) skList = c.v; } catch (e) {}
+    adMsg("");
     if (skList) drawSkill(); else $("ad-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
     if (skList && Date.now() - skAt < 30000) return;   // read just now (ahead, or a moment ago)
     try { await skFetch(); } catch (e) { if (!skList) $("ad-body").innerHTML = ""; adMsg(errText(e)); return; }
@@ -8596,8 +8598,7 @@ window.addEventListener("error", function (e) {
     // a sheet open is not drawn over (what is typed in it stays)
     if (skSel && $("sk-form")) return;
     if (skSel) { skillOpen(); return; }
-    $("ad-body").innerHTML = `<div class="sk-top"><p class="hint">「編集」で作ったり直したりできます。「PDF」ですぐに見られます。</p>` +
-      `<button type="button" class="btn primary" id="sk-new">＋ 新規作成</button></div><div class="sk-list">` + skList.map((p) =>
+    $("ad-body").innerHTML = `<div class="sk-top"><button type="button" class="btn primary" id="sk-new">＋ 新規作成</button></div><div class="sk-list">` + skList.map((p) =>
       `<div class="sk-row"><span><b>${esc(p.name)}</b>${p.free ? `<em class="sk-free">新規</em>` : ""}<small>${p.s ? `${esc(ntAt(p.s.at) || p.s.at || "")} ${esc(p.s.by || "")}` : "まだありません"}</small></span>` +
       `<span class="sk-btns"><button type="button" class="tool" data-sk="${esc(p.id)}">${p.s ? "編集" : "作成する"}</button>` +
       (p.s ? `<button type="button" class="tool" data-sk-pdf="${esc(p.id)}">PDF</button>` : "") + `</span></div>`).join("") + `</div>`;
