@@ -1762,20 +1762,6 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .sl-tbl tbody th { color: #fff; font-weight: 700; }
 .sl-tbl td:nth-child(5) { color: var(--gold); font-weight: 700; }
 .sl-tbl tr.warn td:nth-child(n+4) { color: #ff9a8a; }
-/* 運営 › 売上 › 稼働: the work sheets of 「稼働」, each a dark table down to its 合計 (scrolling sideways inside its box);
-   a row tapped opens it to be changed */
-.kd-sw { margin-bottom: -4px; }
-.kd-tbl { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; color: var(--plate-ink); }
-.kd-tbl th, .kd-tbl td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgb(255 255 255 / .08); }
-.kd-tbl .n { text-align: right; font-variant-numeric: tabular-nums; }
-.kd-tbl thead th { font-size: 12px; color: var(--plate-soft); background: rgb(0 0 0 / .2); font-weight: 700; }
-.kd-tbl tbody tr[data-kd] { cursor: pointer; }
-.kd-tbl tbody tr[data-kd]:hover, .kd-tbl tbody tr[data-kd]:focus-visible { background: rgb(255 255 255 / .06); outline: none; }
-.kd-tbl td.kd-gold { color: var(--gold); font-weight: 700; }
-.kd-tbl td.kd-neg { color: #ff9a8a; }
-.kd-tbl tfoot td { border-top: 2px solid var(--plate-line); border-bottom: 0; font-weight: 800; color: #fff; }
-.kd-tbl td.kd-none { color: var(--plate-soft); }
-.kd-add { justify-self: start; }
 
 /* 請求書 (the member's): each box a light card under a dark band with its title */
 .fs-card { padding-top: 0; overflow: hidden; border-color: var(--plate-line); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
@@ -3600,7 +3586,7 @@ window.addEventListener("error", function (e) {
     : postCall(fn, args, READ_ONLY.has(fn) ? 2 : 0);
   // Apps Script sometimes drops a call (the phone's connection, or Google answering with an error page instead of
   // the reply). Calls that only read are sent again, up to twice; calls that save are not, so nothing is done twice.
-  const READ_ONLY = new Set(["api_taskList", "api_kadoGet", "api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
+  const READ_ONLY = new Set(["api_taskList","api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
     "api_adminData", "api_adminPdf", "api_myInvPdf", "api_myInvList", "api_payStmt", "api_adminPayStmt", "api_adminInvPast",
     "api_adminBills", "api_adminLedger", "api_adminGetPay", "api_inbox", "api_tp", "api_tpAdmin", "api_tpRank", "api_myStats",
     "api_celebs", "api_trn", "api_adminAddr"]);
@@ -6984,8 +6970,6 @@ window.addEventListener("error", function (e) {
     window.TC_LEARN = !!me.learn; applyLearn();
     // 2026-12-09 the owner: the screen picker, the bars at the foot and タスク for every admin (代表 and テスト用 first, v193)
     window.TC_PICK = !!me.admin; document.body.classList.toggle("pk", window.TC_PICK);
-    // 2026-12-10 the owner: the タスク's 担当 and 売上 › 稼働 for 代表 and テスト用 first (2.19.0)
-    window.TC_NEW = !!(me.rep || me.test);
     $("ad-tabs").querySelector('[data-t="hope"]').textContent = window.TC_PICK ? "週末" : "シフト";
     $("m-admin").innerHTML = window.TC_PICK ? "<b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small>" : "<b>管理者画面</b><small>全員の勤怠・シフトを管理する</small>";
     adminLabel();
@@ -7044,7 +7028,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.19.0", APP_DATE = "2026-12-10";
+  const APP_VER = "2.19.1", APP_DATE = "2026-12-10";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7380,7 +7364,7 @@ window.addEventListener("error", function (e) {
         return `<details class="ad-card tk-card" data-id="${esc(t.id)}"${tkOpenIds.has(t.id) ? " open" : ""}><summary class="ad-card-h"><span>${esc(t.what)}</span><span class="st st-${c}">${lb}</span></summary>` +
           `<dl class="ad-kv"><dt>期限</dt><dd>${jDate(t.due)}</dd><dt>進捗</dt><dd class="tk-note">${esc(t.prog || "—")}</dd>` +
           (t.done ? `<dt>終わった日</dt><dd>${jDate(t.doneDay || t.done.slice(0, 10))}</dd><dt>備考</dt><dd class="tk-note">${esc(t.note || "—")}</dd>` : "") +
-          (window.TC_NEW ? `<dt>担当</dt><dd>${esc(t.who || t.by || "—")}</dd></dl>` : `<dt>書いた人</dt><dd>${esc(t.doneBy || t.upBy || t.by || "")}</dd></dl>`) +
+          `<dt>担当</dt><dd>${esc(t.who || t.by || "—")}</dd></dl>` +
           `<div class="ad-acts">${t.done ? "" : `<button type="button" class="tool" data-tk-edit>進捗を書く</button>`}` +
           `<button type="button" class="tool" data-tk-done>${t.done ? "やることに戻す" : "終わった"}</button><button type="button" class="tool danger" data-tk-del>削除</button></div></details>`;
       }).join("")}</div>`
@@ -7420,7 +7404,6 @@ window.addEventListener("error", function (e) {
     tkDue = t ? t.due : dayKey(new Date()); tkDueShow();
     // 2026-12-10 the owner: a new one starts with the one writing it as 担当
     tkWho = t ? t.who || t.by || "" : taskAdmins[0] || window.TC_NAME || ""; tkWhoShow();
-    $("tk-who").parentElement.hidden = !window.TC_NEW;
     $("tk-form").hidden = false; $("tk-add").hidden = true; $("tk-msg").textContent = "";
     $("tk-form").scrollIntoView({ block: "nearest" });
   }
@@ -7465,7 +7448,7 @@ window.addEventListener("error", function (e) {
     busyBtn($("tk-save"), async () => {
       $("tk-msg").textContent = "保存しています…";
       try {
-        taskList = taskTake(await call("api_taskSave", window.TC_NEW ? { id: taskEditId, what, due, prog, who: tkWho } : { id: taskEditId, what, due, prog }));
+        taskList = taskTake(await call("api_taskSave", { id: taskEditId, what, due, prog, who: tkWho }));
         taskFormClose(); taskView = "open"; paintTask(); paintXnav();
         $("tk-msg").textContent = "保存しました。";
       } catch (err) { $("tk-msg").textContent = errText(err); }
@@ -7557,10 +7540,7 @@ window.addEventListener("error", function (e) {
   const DH = { name: 0, date: 1, kind: 3, store: 4, pIn: 5, pOut: 6, in: 7, out: 8, work: 9, absWhy: 10, wake: 11, dep: 12,
     transport: 13, ride: 14, km: 15, imgs: 16, result: 17, memo: 18, early: 20, earlyWhy: 21 };
   let adTab = "today", adData = null, adKey = "";
-  // 運営 › 売上: 売上 (sum) or 稼働 (kado, the work sheets kept in the app from KADO_FROM, 2026-12-10), kept on this device
-  const KADO_FROM = "2026-11", SALES_VIEW_KEY = "tc_salesview", kadoCache = {};
-  let salesView = (() => { try { return localStorage.getItem(SALES_VIEW_KEY) === "kado" ? "kado" : "sum"; } catch (e) { return "sum"; } })();
-  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0), kado: m(-1) < KADO_FROM ? KADO_FROM : m(-1) }; })();
+  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0) }; })();
   const adMsg = (t) => { $("ad-msg").textContent = t || ""; };
   const minOf = (hm) => { const m = /^(\d+):(\d{2})$/.exec(hm || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; };
   const ymLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return `${y}年${m}月`; };
@@ -7598,29 +7578,23 @@ window.addEventListener("error", function (e) {
   }
   // invoices are for finished months: the 請求書 tab goes no later than last month, as on the member's screen
   const adLastBillable = () => { const d = new Date(); return ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() - 1, 1))); };
-  // 売上 › 稼働 has a month of its own (adMonth.kado), from KADO_FROM on
-  const kadoOn = () => adTab === "sales" && salesView === "kado" && !!window.TC_NEW;
   function adShift(n) {
     if (adTab === "inv" && n > 0 && adMonth.inv >= adLastBillable()) return;
     if (adTab === "bills" && n > 0 && adMonth.bills >= blLastYm()) return;
-    const k = kadoOn() ? "kado" : adTab;
-    if (k === "kado" && n < 0 && adMonth.kado <= KADO_FROM) return;
-    const [y, m] = adMonth[k].split("-").map(Number);
-    adMonth[k] = ymOf(dayKey(new Date(y, m - 1 + n, 1)));
+    const [y, m] = adMonth[adTab].split("-").map(Number);
+    adMonth[adTab] = ymOf(dayKey(new Date(y, m - 1 + n, 1)));
     adLoad();
   }
   async function adLoad(force) {
     if (adTab === "got") { adTab = "work"; adPerson = null; }   // 2026-11-08 the 成果 tab was folded into 勤怠
     if (adTab === "notices" && window.TC_PICK) adTab = "inv";   // 2026-12-09 the owner: the 運営画面 needs no お知らせ tab
     paintAdTabs();
-    const monthly = adTab === "work" || adTab === "inv" || adTab === "hope", kado = kadoOn();
+    const monthly = adTab === "work" || adTab === "inv" || adTab === "hope";
     // 2026-12-05 the owner asked for 他社請求 month by month: the same ‹ › as the other tabs, by the month of the work (「11月分」)
-    $("ad-month").hidden = !monthly && adTab !== "bills" && !kado;
-    $("ad-label").textContent = kado ? ymLabel(adMonth.kado) : ymLabel(adMonth[adTab]) + (adTab === "bills" ? "分" : "");
-    $("ad-prev").disabled = kado && adMonth.kado <= KADO_FROM;
+    $("ad-month").hidden = !monthly && adTab !== "bills";
+    $("ad-label").textContent = ymLabel(adMonth[adTab]) + (adTab === "bills" ? "分" : "");
     $("ad-next").disabled = (adTab === "inv" && adMonth.inv >= adLastBillable()) || (adTab === "bills" && adMonth.bills >= blLastYm());
-    if (force) { blData = blPending = null; for (const k in gotCache) delete gotCache[k]; for (const k in kadoCache) delete kadoCache[k]; }
-    if (kado) { await adKado(); saveView(); return; }
+    if (force) { blData = blPending = null; for (const k in gotCache) delete gotCache[k]; }
     // 他社請求 has its own read (not the month's members and records)
     if (adTab === "bills" || adTab === "sales") {
       try { await adBills(); } catch (e) { adMsg(`画面を作れませんでした：${e.message}`); }
@@ -8660,149 +8634,10 @@ window.addEventListener("error", function (e) {
         `<dl class="sm-g num"><div><dt>売上</dt><dd>${yen(m.sales)}</dd></div><div><dt>人件費</dt><dd>${yen(m.cost)}</dd></div><div><dt>TP経費</dt><dd>${yen(m.exp)}</dd></div></dl></div>`;
     });
     // 2026-11-08 headed by the month worked (as 月ごと is), not the calendar month the invoices go out in
-    $("ad-body").innerHTML = salesSw() +
+    $("ad-body").innerHTML =
       `<h4 class="bl-h">${wy}年${wm}月の稼働<small class="bl-sub">（${new Date().getMonth() + 1}月に請求）</small></h4>` + liveBox(wym) +
       `<h4 class="bl-h">全体</h4>` + salesBox(all) +
       (rows.length ? `<h4 class="bl-h">月ごと</h4><div class="sm-list">${rows.join("")}</div>` : "");
-    bindSalesSw();
-  }
-  // 売上 ⇄ 稼働 at the top of the 売上 tab (2026-12-10 the owner: the bar at the foot had no room for one more)
-  const salesSw = () => !window.TC_NEW ? "" : `<div class="chips kd-sw" role="group" aria-label="売上と稼働の切りかえ">` +
-    [["sum", "売上"], ["kado", "稼働"]].map(([v, t]) => `<button type="button" class="chip" data-sv="${v}" aria-pressed="${salesView === v}">${t}</button>`).join("") + `</div>`;
-  function bindSalesSw() {
-    for (const b of $("ad-body").querySelectorAll("[data-sv]")) b.onclick = () => {
-      if (salesView === b.dataset.sv) return;
-      salesView = b.dataset.sv;
-      try { localStorage.setItem(SALES_VIEW_KEY, salesView); } catch (e) {}
-      viewPicked = true; adMsg(""); scrollToY(0); adLoad();
-    };
-  }
-
-  // ---- 運営 › 売上 › 稼働 (2026-12-10 the owner): the four work sheets of 「稼働」, month by month from November 2026,
-  // each down to its 合計 (the box drawn round it on the sheet; the lines under it, 入金・税込み・消費税, are left out).
-  // Only what is typed is kept; 売上 of 常勤・自社 (日数 × 単価), 利益, 利益率 and the 合計 are worked out here as the
-  // sheets' formulas do: 利益 = 売上 − 報酬, plus the 交通費 when 貰 and less it when 込 (別・無 count for nothing);
-  // the 合計's 利益率 is over 売上 plus the 交通費 that is 貰 (the sheets' 入金の合計)
-  const KADO_TR = ["貰", "込", "別", "無"];
-  // each table: key, title, columns [key, heading, kind] (kind: n = a count, y = yen, tr, d = a date; "=" keys are worked out)
-  const KADO_T = [
-    ["jk", "常勤・自社", [["site", "現場名"], ["cust", "案件先"], ["who", "担当者"], ["days", "日数", "n"], ["unit", "単価", "y"], ["tr", "交通費", "tr"], ["trAmt", "交通費金額", "y"],
-      ["=sales", "売上", "y"], ["pay", "報酬", "y"], ["=profit", "利益", "y"], ["=rate", "利益率"], ["note", "備考"]]],
-    ["jt", "常勤・他社", [["site", "案件"], ["cust", "請求先"], ["who", "担当者"], ["sub", "下請"], ["sales", "売上", "y"], ["pay", "報酬", "y"], ["tr", "交通費", "tr"], ["trAmt", "交通費金額", "y"],
-      ["=profit", "利益", "y"], ["=rate", "利益率"], ["note", "備考"]]],
-    ["sk", "週末・自社", [["date", "日付", "d"], ["site", "現場名"], ["cust", "請求先"], ["who", "担当者"], ["sales", "売上", "y"], ["pay", "報酬", "y"], ["tr", "交通費", "tr"], ["trAmt", "交通費金額", "y"],
-      ["=profit", "利益", "y"], ["=rate", "利益率"], ["note", "備考"]]],
-    ["st", "週末・他社", [["date", "日付", "d"], ["site", "案件"], ["cust", "請求先"], ["who", "担当者"], ["sub", "下請"], ["sales", "売上", "y"], ["pay", "報酬", "y"], ["tr", "交通費", "tr"], ["trAmt", "交通費金額", "y"],
-      ["=profit", "利益", "y"], ["=rate", "利益率"], ["note", "備考"]]],
-  ];
-  const kdNum = (v) => (v < 0 ? "−" : "") + Math.abs(Math.round(v)).toLocaleString("ja-JP");
-  const kdSales = (t, r) => (t === "jk" ? (r.days || 0) * (r.unit || 0) : r.sales || 0);
-  const kdProfit = (t, r) => kdSales(t, r) - (r.pay || 0) + (r.tr === "貰" ? r.trAmt || 0 : 0) - (r.tr === "込" ? r.trAmt || 0 : 0);
-  // a row with no money typed shows no 売上・利益 (as the sheets' empty lines)
-  const kdMoney = (t, r) => ["days", "unit", "sales", "pay", "trAmt"].some((k) => r[k] != null);
-  const kdRate = (a, b) => (b ? `${a < 0 ? "−" : ""}${Math.abs(a / b * 100).toFixed(1)}%` : "");
-  // a number as typed: 全角 digits and minus made half-width, commas, spaces, ¥ and 円 taken out
-  const kdTyped = (s) => String(s).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[−ー－]/g, "-").replace(/[,，\s¥￥円]/g, "");
-  const kdDate = (k) => { const d = new Date(k + "T00:00"); return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; };
-  // the weekend sheets in date order (the ones with no date last), the others as typed
-  const kdRows = (t, list) => (t === "sk" || t === "st" ? list.slice().sort((a, b) => (a.date || "9").localeCompare(b.date || "9")) : list);
-  async function adKado() {
-    const ym = adMonth.kado;
-    if (kadoCache[ym]) paintKado(ym);
-    else { $("ad-body").innerHTML = salesSw() + `<p class="ad-loading">読み込んでいます…</p>`; bindSalesSw(); }
-    let got;
-    try { got = JSON.parse(await call("api_kadoGet", ym)).t; }
-    catch (e) {
-      if (!kadoCache[ym] && kadoOn() && adMonth.kado === ym) {
-        // a server still on the version before 稼働 answers 「使えない操作です」
-        adMsg(/使えない操作/.test(String(e?.message || e)) ? "稼働を使うには、Apps Script を新しくしてデプロイし直してください。" : errText(e));
-        $("ad-body").querySelector(".ad-loading")?.remove();
-      }
-      return;
-    }
-    kadoCache[ym] = got;
-    if (mode === "admin" && kadoOn() && adMonth.kado === ym && $("ad-dlg").hidden) paintKado(ym);
-  }
-  function paintKado(ym) {
-    const d = kadoCache[ym] || {};
-    const cell = (t, r, [k, , kind]) => {
-      if (k === "=sales") return kdMoney(t, r) ? `<td class="n">${kdNum(kdSales(t, r))}</td>` : `<td></td>`;
-      if (k === "=profit") { if (!kdMoney(t, r)) return `<td></td>`; const p = kdProfit(t, r); return `<td class="n ${p < 0 ? "kd-neg" : "kd-gold"}">${kdNum(p)}</td>`; }
-      if (k === "=rate") return `<td class="n">${kdMoney(t, r) ? kdRate(kdProfit(t, r), kdSales(t, r)) : ""}</td>`;
-      const v = r[k];
-      if (kind === "n" || kind === "y") return `<td class="n">${v == null ? "" : kdNum(v)}</td>`;
-      if (kind === "d") return `<td>${v ? kdDate(v) : ""}</td>`;
-      return `<td>${esc(v || "")}</td>`;
-    };
-    const table = ([t, title, cols]) => {
-      const list = kdRows(t, d[t] || []);
-      // the 合計 line: the sums under 日数・交通費金額・売上・報酬・利益, and 利益率 over 売上 plus the 交通費 that is 貰
-      const sum = (f) => list.reduce((s, r) => s + f(r), 0);
-      const sales = sum((r) => kdSales(t, r)), profit = sum((r) => kdProfit(t, r)), inn = sales + sum((r) => (r.tr === "貰" ? r.trAmt || 0 : 0));
-      const foot = cols.map(([k], i) => {
-        if (i === 0) return `<td>合計</td>`;
-        if (k === "days") return `<td class="n">${kdNum(sum((r) => r.days || 0))}</td>`;
-        if (k === "trAmt" || k === "pay" || k === "sales") return `<td class="n">${kdNum(sum((r) => r[k] || 0))}</td>`;
-        if (k === "=sales") return `<td class="n">${kdNum(sales)}</td>`;
-        if (k === "=profit") return `<td class="n ${profit < 0 ? "kd-neg" : "kd-gold"}">${kdNum(profit)}</td>`;
-        if (k === "=rate") return `<td class="n">${kdRate(profit, inn)}</td>`;
-        return `<td></td>`;
-      }).join("");
-      return `<h4 class="bl-h">${title}</h4><div class="sl-wrap"><table class="kd-tbl"><thead><tr>${cols.map(([k, h, kind]) => `<th${kind === "n" || kind === "y" || k === "=rate" ? ' class="n"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>` +
-        (list.length ? list.map((r) => `<tr data-kd="${t}" data-id="${esc(r.id)}" tabindex="0">${cols.map((c) => cell(t, r, c)).join("")}</tr>`).join("")
-          : `<tr><td class="kd-none" colspan="${cols.length}">まだありません</td></tr>`) +
-        `</tbody><tfoot><tr>${foot}</tr></tfoot></table></div>` +
-        `<button type="button" class="tool kd-add" data-kd-add="${t}">＋ ${title}に行を足す</button>`;
-    };
-    $("ad-body").innerHTML = salesSw() +
-      `<p class="hint">行をタップすると直せます。<br>売上・利益・合計は、自動で計算します。</p>` + KADO_T.map(table).join("");
-    bindSalesSw();
-    for (const tr of $("ad-body").querySelectorAll("tr[data-kd]")) {
-      const open = () => kadoForm(tr.dataset.kd, (d[tr.dataset.kd] || []).find((r) => r.id === tr.dataset.id));
-      tr.onclick = open;
-      tr.onkeydown = (e) => { if (e.key === "Enter") open(); };
-    }
-    for (const b of $("ad-body").querySelectorAll("[data-kd-add]")) b.onclick = () => kadoForm(b.dataset.kdAdd, null);
-  }
-  // one row in the box over the page: a new one (r null) or one to change or take away
-  function kadoForm(t, r) {
-    const [, title, cols] = KADO_T.find((x) => x[0] === t), v = r || {}, ym = adMonth.kado;
-    let trV = v.tr || "", dateV = v.date || "";
-    const body = `<div class="kd-form">` + cols.filter(([k]) => k[0] !== "=").map(([k, label, kind]) => {
-      if (kind === "tr") return `<div class="f">${label}<div class="chips" id="kd-tr" role="group" aria-label="${label}">` +
-        KADO_TR.map((x) => `<button type="button" class="chip" data-v="${x}" aria-pressed="${trV === x}">${x}</button>`).join("") + `</div></div>`;
-      if (kind === "d") return `<div class="f">${label}<button type="button" class="tk-due" id="kd-date"></button></div>`;
-      const num = kind === "n" || kind === "y";
-      return `<label class="f">${label}<input data-k="${k}" type="text"${num ? ' inputmode="numeric"' : ""} maxlength="${k === "note" ? 200 : num ? 12 : 60}" value="${esc(v[k] ?? "")}" autocomplete="off"></label>`;
-    }).join("") +
-      (t === "jk" ? `<p class="hint">売上は、日数×単価で計算します。</p>` : "") +
-      `<p class="hint">交通費の「貰」は利益に足し、「込」は引きます。<br>「別」と「無」は、利益に入れません。</p>` +
-      (r ? `<button type="button" class="tool danger kd-add" id="kd-del">この行を削除</button>` : "") + `</div>`;
-    adDialog(`${title}・${r ? "行を直す" : "行を足す"}`, body, "保存する", async () => {
-      const row = { id: r ? r.id : "", tr: trV, date: dateV };
-      for (const el of $("ad-dlg-body").querySelectorAll("[data-k]")) row[el.dataset.k] = el.inputMode === "numeric" ? kdTyped(el.value) : el.value.trim();
-      kadoCache[ym] = JSON.parse(await call("api_kadoSave", ym, t, row)).t;
-      $("ad-dlg").hidden = true; adMsg("保存しました。");
-      if (kadoOn() && adMonth.kado === ym) paintKado(ym);
-    });
-    const dateShow = () => { const b = $("kd-date"); if (b) b.textContent = dateV ? jDate(dateV) : "選んでください"; };
-    dateShow();
-    if ($("kd-date")) $("kd-date").onclick = async () => { const x = await pickDay("日付を選ぶ", dateV, ym); if (x) { dateV = x; dateShow(); } };
-    // 交通費: one of the four, or none (tap the one picked again)
-    for (const b of $("ad-dlg-body").querySelectorAll("#kd-tr .chip")) b.onclick = () => {
-      trV = trV === b.dataset.v ? "" : b.dataset.v;
-      for (const c of $("ad-dlg-body").querySelectorAll("#kd-tr .chip")) c.setAttribute("aria-pressed", c.dataset.v === trV);
-    };
-    if (r) $("kd-del").onclick = async () => {
-      if (!(await ask("この行を削除しますか？", [v.who, v.site, v.cust].filter(Boolean).join("・") || title, "削除する", true))) return;
-      busyBtn($("kd-del"), async () => {
-        try {
-          kadoCache[ym] = JSON.parse(await call("api_kadoDelete", ym, t, r.id)).t;
-          $("ad-dlg").hidden = true; adMsg("削除しました。");
-          if (kadoOn() && adMonth.kado === ym) paintKado(ym);
-        } catch (e) { $("ad-dlg-err").textContent = errText(e); }
-      });
-    };
   }
   // 管理者画面 › 問い合わせ: every お問い合わせ (the ones waiting for an answer first, marked 未回答); one opened shows
   // the exchange and a reply box. The answer reaches the sender's お知らせ as 「お問い合わせについて」
