@@ -2049,6 +2049,40 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 @keyframes busy-spin { to { transform: rotate(360deg); } }
 @keyframes busy-dot { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
 @keyframes busy-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+/* 管理画面 › スキル: a row a person (the 合計 on the right), then one person's sheet to fill in */
+.sk-list { display: grid; gap: 8px; }
+.sk-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border-radius: var(--r); background: var(--card); border: 1px solid var(--rule); color: var(--ink); font: inherit; cursor: pointer; }
+.sk-row b { font-size: 15px; }
+.sk-row small { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.sk-pt { flex: none; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+.sk-pt b { font-size: 18px; color: var(--ink); }
+.sk-form { display: grid; gap: 12px; }
+.sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.sk-box { display: grid; gap: 8px; padding: 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--card); }
+.sk-box > .tool { justify-self: start; }
+.sk-car-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sk-car-h small { color: var(--ink-soft); font-size: 12px; }
+.sk-kind { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sk-kind > span { font-size: 13px; }
+.sk-kind .chips { flex-wrap: nowrap; gap: 5px; }
+.sk-kind .chip { width: 36px; padding: 6px 0; text-align: center; font-weight: 700; }
+.sk-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-radius: var(--r); background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-line); }
+.sk-total b { font-size: 26px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.sk-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.sk-acts .btn { flex: 1 1 140px; }
+/* the スキルシート as a PDF (drawn off screen, like the invoice): the old Google sheet's navy bands */
+.skpdf { width: 720px; background: #fff; color: #1a1a1a; padding: 40px 44px; font-family: var(--f-doc); font-size: 12.5px; line-height: 1.6; display: grid; gap: 12px; }
+.skpdf h1 { margin: 0; background: #2b4a75; color: #fff; text-align: center; font-size: 22px; letter-spacing: .3em; padding: 8px 0 8px .3em; }
+.skpdf .sub { margin: -6px 0 0; text-align: center; color: #666; font-size: 11px; }
+.skpdf h2 { margin: 4px 0 0; background: #4a6fc0; color: #fff; font-size: 13px; padding: 4px 10px; }
+.skpdf table { width: 100%; border-collapse: collapse; }
+.skpdf th, .skpdf td { border: 1px solid #9aa7b8; padding: 5px 8px; vertical-align: top; text-align: left; }
+.skpdf th { background: #dde7f3; font-weight: 700; text-align: center; white-space: nowrap; }
+.skpdf .rt td { text-align: center; }
+.skpdf .rt td.c { text-align: left; font-weight: 700; }
+.skpdf .rt .sk-st { color: #c9971c; letter-spacing: .05em; }
+.skpdf .rt tfoot td { font-weight: 800; background: #f3f6fb; }
+.skpdf .box { border: 1px solid #9aa7b8; padding: 8px 10px; white-space: pre-wrap; min-height: 56px; }
 /* 運営 › 売上 › 月ごと: one card per month */
 .sm-list { display: grid; gap: 8px; }
 .sm-card { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r); background: var(--plate); border: 1px solid var(--plate-line); color: var(--plate-ink); box-shadow: 0 6px 14px -10px rgb(10 20 35 / .6); }
@@ -2713,6 +2747,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div class="tabs ad-tabs" role="tablist" id="ad-tabs">
         <button type="button" role="tab" data-t="today" aria-selected="true">今日</button>
         <button type="button" role="tab" data-t="work" aria-selected="false">勤怠</button>
+        <button type="button" role="tab" data-t="skill" aria-selected="false" aria-label="スキルシート">スキル</button>
         <button type="button" role="tab" data-t="hope" aria-selected="false" aria-label="シフト希望">シフト</button>
         <button type="button" role="tab" data-t="ask" aria-selected="false" aria-label="お問い合わせ">問い合わせ</button>
         <button type="button" role="tab" data-t="inv" aria-selected="false">報酬・給与</button>
@@ -6917,7 +6952,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.20.0", APP_DATE = "2026-12-10";
+  const APP_VER = "2.21.0", APP_DATE = "2026-12-10";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7171,12 +7206,13 @@ window.addEventListener("error", function (e) {
   }
 
   // the bar at the foot of 管理・運営・タスク: that screen's tabs, then メニュー (画面を選ぶ and the screens)
-  const XTABS = { kanri: [["today", "今日"], ["work", "勤怠"], ["hope", "週末"], ["ask", "問い合わせ"]],
+  const XTABS = { kanri: [["today", "今日"], ["work", "勤怠"], ["skill", "スキル"], ["hope", "週末"], ["ask", "問い合わせ"]],
     unei: [["inv", "報酬・給与"], ["bills", "他社請求"], ["members", "メンバー"], ["points", "ポイント"], ["sales", "売上"]],
     task: [["open", "やること"], ["done", "終わった"]] };
   const XICON = {
     today: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
     work: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    skill: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
     hope: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14 14h3v3h-3z"/>',
     ask: '<path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
     inv: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l3 4 3-4M12 12v5M9.5 13.5h5M9.5 16h5"/>',
@@ -7429,7 +7465,7 @@ window.addEventListener("error", function (e) {
   const DH = { name: 0, date: 1, kind: 3, store: 4, pIn: 5, pOut: 6, in: 7, out: 8, work: 9, absWhy: 10, wake: 11, dep: 12,
     transport: 13, ride: 14, km: 15, imgs: 16, result: 17, memo: 18, early: 20, earlyWhy: 21 };
   let adTab = "today", adData = null, adKey = "";
-  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0) }; })();
+  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0), skill: m(0) }; })();
   const adMsg = (t) => { $("ad-msg").textContent = t || ""; };
   const minOf = (hm) => { const m = /^(\d+):(\d{2})$/.exec(hm || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; };
   const ymLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return `${y}年${m}月`; };
@@ -7491,6 +7527,7 @@ window.addEventListener("error", function (e) {
     }
     if (adTab === "points") { await adPoints(); saveView(); return; }
     if (adTab === "ask") { await adAsk(); saveView(); return; }
+    if (adTab === "skill") { await adSkill(); saveView(); return; }
     if (adTab === "notices") { adNotices(); saveView(); return; }
     const key = adKeyNow();
     if (force || key !== adKey || !adData) {
@@ -8515,6 +8552,123 @@ window.addEventListener("error", function (e) {
       `<h4 class="bl-h">${wy}年${wm}月の稼働<small class="bl-sub">（${new Date().getMonth() + 1}月に請求）</small></h4>` + liveBox(wym) +
       `<h4 class="bl-h">全体</h4>` + salesBox(all) +
       (rows.length ? `<h4 class="bl-h">月ごと</h4><div class="sm-list">${rows.join("")}</div>` : "");
+  }
+  // ---- 管理画面 › スキル (2026-12-10 the owner): each person's スキルシート, made here by 管理者以上 and kept in the app
+  // (once a Google sheet). The basics, 職歴, a 1-5 mark for キャッチ・クローズ・登録 at each carrier with the 合計,
+  // 総合評価 and 自己PR; a PDF of it to hand to a client
+  const SK_CAR = [["docomo", "ドコモ"], ["au", "au"], ["sb", "ソフトバンク"], ["rakuten", "楽天モバイル"]];
+  const SK_KIND = [["catch", "キャッチ"], ["close", "クローズ"], ["reg", "登録"]];
+  const SK_MAX = SK_CAR.length * SK_KIND.length * 5;
+  const SK_BASIC = [["sex", "性別", 10], ["age", "年齢", 10], ["edu", "最終学歴", 30], ["station", "最寄駅", 30], ["start", "稼働開始", 30]];
+  let skList = null, skSel = null, skCur = null, skBase = "";
+  const skMark = (s, c, k) => Number(((s?.rate || {})[c] || {})[k]) || 0;
+  const skCarSum = (s, c) => SK_KIND.reduce((t, [k]) => t + skMark(s, c, k), 0);
+  const skSum = (s) => SK_CAR.reduce((t, [c]) => t + skCarSum(s, c), 0);
+  async function adSkill() {
+    if (skList) drawSkill(); else $("ad-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
+    let got;
+    try { got = JSON.parse(await call("api_skillList")); } catch (e) { if (!skList) $("ad-body").innerHTML = ""; adMsg(errText(e)); return; }
+    skList = got;
+    if (mode === "admin" && adTab === "skill") drawSkill();
+  }
+  function drawSkill() {
+    // a sheet open is not drawn over (what is typed in it stays)
+    if (skSel && $("sk-form")) return;
+    if (skSel) { skillOpen(); return; }
+    $("ad-body").innerHTML = `<p class="hint">名前を押すと、スキルシートを作ったり直したりできます。</p><div class="sk-list">` + skList.map((p) => {
+      const t = skSum(p.s);
+      return `<button type="button" class="sk-row" data-sk="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${p.s ? `${esc(ntAt(p.s.at) || p.s.at || "")} ${esc(p.s.by || "")}` : "まだありません"}</small></span>` +
+        `<span class="sk-pt">${p.s ? (t ? `<b class="num">${t}</b>／${SK_MAX}点` : "評価なし") : "作成する"}</span></button>`;
+    }).join("") + `</div>`;
+    for (const b of $("ad-body").querySelectorAll("[data-sk]")) b.onclick = () => { skSel = b.dataset.sk; scrollToY(0); skillOpen(); };
+  }
+  function skillOpen() {
+    const p = skList.find((x) => x.id === skSel);
+    if (!p) { skSel = null; drawSkill(); return; }
+    const s = p.s || {};
+    skCur = { ...Object.fromEntries(SK_BASIC.map(([k]) => [k, s[k] || ""])), jobs: (s.jobs || []).map((j) => ({ ...j })), eval: s.eval || "", pr: s.pr || "",
+      rate: Object.fromEntries(SK_CAR.map(([c]) => [c, Object.fromEntries(SK_KIND.map(([k]) => [k, skMark(s, c, k)]))])) };
+    if (!skCur.jobs.length) skCur.jobs.push({ p: "", t: "" });
+    skBase = JSON.stringify(skCur);
+    paintSkill(p);
+  }
+  // what is typed goes back into skCur (before the form is drawn again, and before saving)
+  function skRead() {
+    const f = $("sk-form");
+    if (!f) return;
+    for (const el of f.querySelectorAll("[data-sk-k]")) skCur[el.dataset.skK] = el.value.trim();
+    skCur.jobs = [...f.querySelectorAll("[data-job]")].map((r) => ({ p: r.querySelector('[data-j="p"]').value.trim(), t: r.querySelector('[data-j="t"]').value.trim() }));
+  }
+  const skDirty = () => { skRead(); return JSON.stringify(skCur) !== skBase; };
+  function paintSkill(p) {
+    const v = skCur;
+    const field = (k, label, max) => `<label class="f">${label}<input data-sk-k="${k}" maxlength="${max}" value="${esc(v[k] || "")}" autocomplete="off"></label>`;
+    $("ad-body").innerHTML = `<div class="ad-back"><button type="button" class="tool" id="sk-back">‹ 一覧に戻る</button>` +
+      `<h2 class="ad-h">${esc(p.name)}さんのスキルシート</h2></div>` +
+      `<form class="sk-form" id="sk-form" novalidate>` +
+      `<h4 class="bl-h">基本</h4><div class="sk-grid">` + SK_BASIC.map(([k, l, max]) => field(k, l, max)).join("") + `</div>` +
+      `<h4 class="bl-h">職歴</h4>` + v.jobs.map((j, i) => `<div class="sk-box" data-job="${i}">` +
+        `<label class="f">期間<input data-j="p" maxlength="40" value="${esc(j.p || "")}" placeholder="2023年1月〜2023年10月" autocomplete="off"></label>` +
+        `<label class="f">勤務先・業務内容<textarea data-j="t" rows="2" maxlength="200">${esc(j.t || "")}</textarea></label>` +
+        (v.jobs.length > 1 ? `<button type="button" class="tool danger" data-job-del="${i}">この職歴を消す</button>` : "") + `</div>`).join("") +
+      (v.jobs.length < 10 ? `<button type="button" class="tool" id="sk-job-add">＋ 職歴を足す</button>` : "") +
+      `<h4 class="bl-h">キャリアごとの評価（5段階）</h4>` + SK_CAR.map(([c, cl]) => `<div class="sk-box"><div class="sk-car-h"><b>${cl}</b><small>小計 <span class="num" data-car-sum="${c}">${skCarSum(v, c)}</span>／15</small></div>` +
+        SK_KIND.map(([k, kl]) => `<div class="sk-kind"><span>${kl}</span><div class="chips" role="group" aria-label="${cl} ${kl}">` +
+          [1, 2, 3, 4, 5].map((n) => `<button type="button" class="chip" data-rc="${c}" data-rk="${k}" data-rn="${n}" aria-pressed="${v.rate[c][k] === n}">${n}</button>`).join("") +
+          `</div></div>`).join("") + `</div>`).join("") +
+      `<div class="sk-total"><span>総合の点数</span><span><b id="sk-total">${skSum(v)}</b>／${SK_MAX}点</span></div>` +
+      `<h4 class="bl-h">総合評価</h4><label class="f"><textarea data-sk-k="eval" rows="4" maxlength="1000" aria-label="総合評価">${esc(v.eval)}</textarea></label>` +
+      `<h4 class="bl-h">自己PR</h4><label class="f"><textarea data-sk-k="pr" rows="6" maxlength="1500" aria-label="自己PR">${esc(v.pr)}</textarea></label>` +
+      `<div class="sk-acts"><button type="button" class="btn" id="sk-pdf">PDFで見る</button><button type="submit" class="btn primary" id="sk-save">保存する</button></div>` +
+      `</form>`;
+    $("sk-back").onclick = async () => {
+      if (skDirty() && !await ask("保存していません", "直したところは消えます。一覧に戻りますか？", "戻る", true)) return;
+      skSel = null; scrollToY(0); drawSkill();
+    };
+    if ($("sk-job-add")) $("sk-job-add").onclick = () => { skRead(); skCur.jobs.push({ p: "", t: "" }); paintSkill(p); };
+    for (const b of $("ad-body").querySelectorAll("[data-job-del]")) b.onclick = () => { skRead(); skCur.jobs.splice(Number(b.dataset.jobDel), 1); paintSkill(p); };
+    // a mark tapped again is taken off
+    for (const b of $("ad-body").querySelectorAll("[data-rc]")) b.onclick = () => {
+      const c = b.dataset.rc, k = b.dataset.rk, n = Number(b.dataset.rn);
+      skCur.rate[c][k] = skCur.rate[c][k] === n ? 0 : n;
+      for (const x of $("ad-body").querySelectorAll(`[data-rc="${c}"][data-rk="${k}"]`)) x.setAttribute("aria-pressed", String(skCur.rate[c][k] === Number(x.dataset.rn)));
+      $("ad-body").querySelector(`[data-car-sum="${c}"]`).textContent = skCarSum(skCur, c);
+      $("sk-total").textContent = skSum(skCur);
+    };
+    $("sk-pdf").onclick = () => {
+      skRead();
+      const html = skillPdfHTML(p.name, skCur);
+      viewPdf(`${p.name}さんのスキルシート`, async () => b64Bytes(await buildPdf("", null, html, "skpdf")), `スキルシート_${p.name.replace(/\s+/g, "")}.pdf`);
+    };
+    $("sk-form").onsubmit = async (e) => {
+      e.preventDefault();
+      skRead();
+      $("sk-save").disabled = true;
+      busyOn("保存しています", `${p.name}さんのスキルシート`);
+      try {
+        p.s = JSON.parse(await call("api_skillSave", p.id, skCur));
+        skBase = JSON.stringify(skCur);
+        await busyDone("保存しました");
+        adMsg(`${p.name}さんのスキルシートを保存しました。`);
+      } catch (err) { busyOff(); adMsg(errText(err)); }
+      $("sk-save").disabled = false;
+    };
+  }
+  // the PDF: the old sheet's look (navy bands, a box for each part), with the marks as ★ and the 合計
+  function skillPdfHTML(name, v) {
+    const row = (a, b, c, d) => `<tr><th>${a}</th><td>${esc(b || "")}</td><th>${c}</th><td>${esc(d || "")}</td></tr>`;
+    const star = (n) => n ? `<span class="sk-st">${"★".repeat(n)}${"☆".repeat(5 - n)}</span> ${n}` : "—";
+    const jobs = (v.jobs || []).filter((j) => j.p || j.t);
+    return `<h1>スキルシート</h1><p class="sub">販売・接客経験／携帯販売イベント経験</p>` +
+      `<table><colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup>` +
+      row("氏名", name, "性別", v.sex) + row("年齢", v.age, "最終学歴", v.edu) + row("最寄駅", v.station, "稼働開始", v.start) + `</table>` +
+      `<h2>職歴</h2><table><colgroup><col style="width:30%"><col></colgroup><tr><th>期間</th><th>勤務先・業務内容</th></tr>` +
+      (jobs.length ? jobs.map((j) => `<tr><td>${esc(j.p)}</td><td>${esc(j.t)}</td></tr>`).join("") : `<tr><td>&nbsp;</td><td></td></tr>`) + `</table>` +
+      `<h2>キャリアごとの評価（5段階）</h2><table class="rt"><tr><th>キャリア</th>${SK_KIND.map(([, l]) => `<th>${l}</th>`).join("")}<th>小計</th></tr>` +
+      SK_CAR.map(([c, l]) => `<tr><td class="c">${l}</td>${SK_KIND.map(([k]) => `<td>${star(skMark(v, c, k))}</td>`).join("")}<td>${skCarSum(v, c)}／15</td></tr>`).join("") +
+      `<tfoot><tr><td class="c">総合の点数</td><td colspan="${SK_KIND.length}"></td><td>${skSum(v)}／${SK_MAX}点</td></tr></tfoot></table>` +
+      `<h2>総合評価</h2><div class="box">${esc(v.eval || "")}</div>` +
+      `<h2>自己PR</h2><div class="box">${esc(v.pr || "")}</div>`;
   }
   // 管理者画面 › 問い合わせ: every お問い合わせ (the ones waiting for an answer first, marked 未回答); one opened shows
   // the exchange and a reply box. The answer reaches the sender's お知らせ as 「お問い合わせについて」
