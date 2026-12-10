@@ -456,7 +456,7 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
    メニュー: its list, and 請求書 / 給与明細 under a way back to it; the month bar wherever there is a month */
 #member-ui:not([data-tab="home"]) > :is(.shifts, .clock, .bell-row, .nt-home, .celebs) { display: none; }
 #member-ui:not([data-tab="card"]):not([data-tab="hope"]) > #shift-seg, #shift-seg:not(:has(#tab-hope:not([hidden]))) { display: none; }
-#member-ui:is([data-tab="home"], [data-tab="menu"], [data-tab="notice"], [data-tab="point"], [data-tab="invite"], [data-tab="plaza"], [data-tab="learn"], [data-tab="tei"]) > .bar-month { display: none; }
+#member-ui:is([data-tab="home"], [data-tab="menu"], [data-tab="notice"], [data-tab="point"], [data-tab="plaza"], [data-tab="learn"], [data-tab="tei"]) > .bar-month { display: none; }
 /* シフト表 and シフト希望 move by ‹ › only (no 今月 / 来月 button) */
 #member-ui:is([data-tab="card"], [data-tab="hope"]) #m-now { display: none; }
 /* ホーム: 未読のお知らせが〇件あります, and the newest お知らせ under the clock */
@@ -534,7 +534,7 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
 .who-tp i { display: grid; font-style: normal; font-family: var(--f-num); font-size: 8.5px; font-weight: 800; line-height: 1; letter-spacing: 0; color: #9fb4d6;
   padding-right: 6px; border-right: 1px solid rgb(255 255 255 / .18); }
 .who-tp b { font-family: var(--f-num); font-size: 17px; font-weight: 800; letter-spacing: .02em; line-height: 1.2; text-shadow: 0 0 10px rgb(246 210 122 / .35); }
-#member-ui:not([data-tab="inv"]):not([data-tab="pay"]):not([data-tab="notice"]):not([data-tab="invite"]):not([data-tab="mypage"]):not([data-tab="tei"]) > .sub-back { display: none; }
+#member-ui:not([data-tab="inv"]):not([data-tab="pay"]):not([data-tab="notice"]):not([data-tab="mypage"]):not([data-tab="tei"]) > .sub-back { display: none; }
 /* the bell, small at the top left of ホーム; its count in a red circle as on LINE */
 .bell-row { margin-bottom: -14px; }
 .bell { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--rule); background: var(--card); color: var(--ink); padding: 0;
@@ -1945,44 +1945,6 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 .who-tp .tp-coin { margin-right: 0; width: 20px; height: 20px; font-size: 8.5px; vertical-align: 0; }
 .tp-lines p { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-soft); }
 
-/* メニュー › 友達を招待: a gold box that invites a tap */
-.menu-invite { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--r); border: 1.5px solid #f6d27a; color: #fff; font: inherit;
-  background: radial-gradient(120% 140% at 100% 0%, #5a4410 0%, transparent 60%), var(--plate); box-shadow: 0 0 18px -6px rgb(246 210 122 / .6); margin-bottom: 12px; }
-.menu-invite .mi-gift { font-size: 28px; }
-.menu-invite b { display: block; font-size: 16px; }
-.menu-invite small { display: block; color: var(--plate-soft); font-size: 12px; margin-top: 2px; }
-.menu-invite em { font-style: normal; color: var(--gold); font-weight: 800; }
-/* 友達を招待 */
-#iv-body { display: grid; gap: 14px; }
-.iv-hero { display: grid; gap: 10px; padding: 20px 18px; border-radius: var(--r); color: var(--plate-ink); text-align: center;
-  background: radial-gradient(120% 120% at 50% 0%, #5a4410 0%, transparent 60%), var(--plate); border: 1.5px solid #f6d27a; box-shadow: 0 0 24px -8px rgb(246 210 122 / .6); }
-.iv-cap { font-family: var(--f-num); font-size: 11px; letter-spacing: .3em; color: var(--gold); }
-.iv-hero h2 { margin: 0; color: #fff; font-size: 21px; line-height: 1.45; }
-.iv-hero h2 em { font-style: normal; color: var(--gold); text-shadow: 0 0 14px rgb(246 210 122 / .5); }
-.iv-hero p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--plate-ink); }
-.iv-code { display: grid; gap: 4px; padding: 12px; border-radius: 12px; border: 1.5px dashed rgb(246 210 122 / .7); background: rgb(0 0 0 / .25); }
-.iv-code span { font-size: 11px; color: var(--plate-soft); }
-.iv-code b { font-size: 32px; letter-spacing: .25em; color: #fff; }
-.iv-acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.iv-acts .btn { flex: 1 1 140px; padding: 11px; font-weight: 800; }
-.iv-share { color: #3a2a00 !important; border-color: #fff1c2 !important; background: linear-gradient(180deg, #ffe08a, #e0a92a) !important; }
-.iv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.iv-steps li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); font-size: 13.5px; }
-.iv-steps b { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #9b6bff; color: #fff; font-family: var(--f-num); }
-.iv-entered { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.iv-enter { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--r); color: var(--plate-ink);
-  background: radial-gradient(120% 140% at 100% 0%, #3a2f5c 0%, transparent 55%), var(--plate); border: 1px solid var(--plate-line); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
-.iv-enter-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.iv-enter-h > b { color: #fff; font-size: 15px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.iv-enter-h > b::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; background: center / contain no-repeat; background-image: var(--ic-key); }
-.iv-enter-row { display: flex; gap: 8px; }
-.iv-enter-row input { flex: 1; min-width: 0; font: inherit; font-family: var(--f-num); font-size: 20px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; text-align: center; padding: 9px 10px; border-radius: 12px; border: 1.5px dashed rgb(246 210 122 / .6); background: #0f1724; color: #fff; }
-.iv-enter-row input::placeholder { color: rgb(255 255 255 / .22); }
-.iv-enter-row input:focus { outline: none; border-style: solid; border-color: #f6d27a; box-shadow: 0 0 0 3px rgb(246 210 122 / .2); }
-.iv-enter-row .btn { flex: none; padding: 0 20px; font-weight: 800; }
-.iv-enter-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--plate-soft); }
-.iv-enter-note b { color: var(--gold); }
-.iv-closed { padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); margin: 0; }
 
 /* opening screen */
 .no-splash .splash { display: none; }
@@ -2087,9 +2049,6 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 @keyframes busy-spin { to { transform: rotate(360deg); } }
 @keyframes busy-dot { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
 @keyframes busy-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-/* 友達を招待: the time left to enter a code */
-.iv-count { flex: none; font-size: 11px; color: var(--plate-soft); padding: 3px 10px; border-radius: 999px; background: rgb(0 0 0 / .25); border: 1px solid rgb(246 210 122 / .35); white-space: nowrap; }
-.iv-count b { color: var(--gold); font-size: 12.5px; margin-left: 2px; }
 /* 運営 › 売上 › 月ごと: one card per month */
 .sm-list { display: grid; gap: 8px; }
 .sm-card { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r); background: var(--plate); border: 1px solid var(--plate-line); color: var(--plate-ink); box-shadow: 0 6px 14px -10px rgb(10 20 35 / .6); }
@@ -2151,9 +2110,9 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 .ad-pager .tool { padding: 6px 14px; font-size: 13px; }
 .ad-pager .tool:disabled { opacity: .35; }
 .ad-paged { scroll-margin-top: 70px; }
-/* long-press copy only where copying is meant (fields, the 招待コード, the login details); nothing else is picked up */
+/* long-press copy only where copying is meant (fields, the login details); nothing else is picked up */
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-input, textarea, [contenteditable], .iv-code b, .creds, .creds *, .ad-id { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+input, textarea, [contenteditable], .creds, .creds *, .ad-id { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 /* 年間ランキング 1〜3位: the name's pill (ランキング, 獲得ログ, the name at the top right) turns gold, silver or bronze */
 /* (a metal frame drawn as a gradient border around a solid inside; no glow) 1位: gold with an inner line and the
    crown sitting on top of the name, 2位: silver, 3位: bronze */
@@ -2391,7 +2350,7 @@ html:root:root { --gold: #e4d6ff; }
 .cel-card.me { border-color: #c4a8ff; box-shadow: 0 0 22px -6px rgb(155 107 255 / .8); }
 
 /* type: one family, thin large figures, tracked capitals for the English labels */
-.tp-cap, .sx-cap, .iv-cap, .st-label { font-family: var(--f-num) !important; font-weight: 600; letter-spacing: .24em !important; color: #b9a4ff !important; }
+.tp-cap, .sx-cap, .st-label { font-family: var(--f-num) !important; font-weight: 600; letter-spacing: .24em !important; color: #b9a4ff !important; }
 .tp-hero .tp-bal { font-weight: 300 !important; letter-spacing: -.02em; font-size: 52px; }
 h2, h3, .bl-h, .menu-item b, .st-store { letter-spacing: .04em; }
 
@@ -3101,8 +3060,6 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   </section>
 
   <section class="panel menu" id="p-menu" aria-label="メニュー" hidden>
-    <!-- 友達を招待: its own lit box at the top, so it is seen -->
-    <button type="button" class="menu-invite" id="m-invite"><span class="mi-gift" aria-hidden="true"><i class="ico ico-gift" aria-hidden="true"></i></span><span><b>友達を招待する</b><small>友達が3か月働いたら <em>5,000TP以上</em> もらえる</small></span></button>
     <div class="menu-list">
       <button type="button" class="menu-item" id="tab-pay" hidden><b>給与明細</b><small>毎月の給与明細を見る</small></button>
       <button type="button" class="menu-item" id="tab-inv"><b>請求書</b><small>毎月の請求書を作って提出</small></button>
@@ -3128,10 +3085,6 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   </section>
 
   <!-- ポイント（TP）: the balance, an exchange for えらべるPay, the requests made -->
-  <!-- 友達を招待: this person's code to pass on, the code of whoever invited them, and the people they invited -->
-  <section class="panel" id="p-invite" aria-label="友達を招待" hidden>
-    <div id="iv-body"></div>
-  </section>
 
   <!-- 提案: the customer's answers, then the plan and extras that fit (カンペ / お客さま用) -->
   <section class="panel" id="p-tei" aria-label="提案" hidden>
@@ -3810,7 +3763,7 @@ window.addEventListener("error", function (e) {
   // the page opens on ホーム; the bar at the foot picks ホーム, シフト (シフト表 / シフト希望) or メニュー (請求書 / 給与明細 in it)
   let tab = "home", shiftTab = "card";
   // お知らせ belongs to wherever it was opened from: ホーム (the bell) or メニュー (お問い合わせ)
-  const GROUP = { home: "home", card: "shift", hope: "shift", train: "learn", learn: "learn", point: "point", menu: "menu", inv: "menu", pay: "menu", notice: "home", invite: "menu", tei: "menu", plaza: "plaza", mypage: "plaza" };
+  const GROUP = { home: "home", card: "shift", hope: "shift", train: "learn", learn: "learn", point: "point", menu: "menu", inv: "menu", pay: "menu", notice: "home", tei: "menu", plaza: "plaza", mypage: "plaza" };
   function setTab(t) {
     // each tab keeps its own month: the shift calendar opens on this month, invoices on last month
     // and its own place on the page: coming back to a screen lands where it was left
@@ -3823,7 +3776,7 @@ window.addEventListener("error", function (e) {
     $("m-hope").textContent = t === "hope" ? "‹ シフト表に戻る" : "シフト希望を出す";
     trainBtn(t);
     for (const k of ["card", "hope"]) $("tab-" + k).setAttribute("aria-selected", t === k);
-    for (const k of ["card", "hope", "train", "learn", "inv", "pay", "menu", "notice", "point", "invite", "tei", "plaza", "mypage"]) $("p-" + k).hidden = t !== k;
+    for (const k of ["card", "hope", "train", "learn", "inv", "pay", "menu", "notice", "point", "tei", "plaza", "mypage"]) $("p-" + k).hidden = t !== k;
     // 提案 starts empty each time it is opened (one customer's answers are not the next one's)
     if (t === "tei") { if (moved) teiReset(); renderTei(); loadTei(); }
     if ($("tei-show")) $("tei-show").hidden = true;
@@ -3832,7 +3785,6 @@ window.addEventListener("error", function (e) {
     $("sub-act").replaceChildren();
     if (t === "notice") renderNotice();
     if (t === "point") { renderPoint(); loadTp(); }
-    if (t === "invite") { renderInvite(); loadInvite(); }
     if (t === "mypage") { renderStats(); loadStats(); showProf(false); }
     if (t === "plaza") { $("sx-name").textContent = window.TC_NAME || "マイページ"; paintRank(); loadRank(); paintThanks(); loadThanks(); }
     for (const b of document.querySelectorAll(".bnav button")) {
@@ -4100,7 +4052,6 @@ window.addEventListener("error", function (e) {
     }
     ask("通知をオンにしてください", "打刻忘れ、ありがとう、研修の予約、\n請求書のことを、スマホに知らせます。", "オンにする", false, null).then((yes) => { if (yes) pushEnable(); });
   }
-  $("m-invite").onclick = () => pickTab("invite");
   $("m-tei").onclick = () => pickTab("tei");
   // ---- ポイント（TP）: 1TP = 1円; 50TP for each day's 稼働実績 after 退勤; used TP_STEP at a time ----
   const TP_STEP = 1000;
@@ -4491,68 +4442,6 @@ window.addEventListener("error", function (e) {
         .map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join("") + `</div>` +
       (top.length ? `<h4 class="bl-h">よく行った店舗</h4><ol class="sx-stores">` + top.map(([n, c], i) => `<li><i>${i + 1}</i><span>${esc(n)}</span><b class="num">${c}回</b></li>`).join("") + `</ol>` : "");
   }
-  // ---- 友達を招待: the person's code (to copy or share), the code of whoever invited them, the people they invited ----
-  // the last one read is kept on this device, so the code and the time left show at once; read ahead after opening
-  let invite = null;
-  try { const c = JSON.parse(localStorage.getItem("tc_invite") || "null"); if (c && CRED && c.tok === CRED.split(".")[0]) invite = c.v; } catch (e) {}
-  async function loadInvite() {
-    try { invite = JSON.parse(await call("api_invite")); } catch (e) { if (tab === "invite") msg(errText(e)); return; }
-    try { localStorage.setItem("tc_invite", JSON.stringify({ tok: CRED.split(".")[0], v: invite })); } catch (e) {}
-    if (tab === "invite") renderInvite();
-  }  // the time left to enter a code, counted down every second while 友達を招待 is open
-  function ivLeft(until) {
-    const s = Math.max(0, Math.floor((until - Date.now()) / 1000)), p = (n) => String(n).padStart(2, "0");
-    return `${Math.floor(s / 3600)}時間${p(Math.floor(s / 60) % 60)}分${p(s % 60)}秒`;
-  }
-  setInterval(() => {
-    const el = $("iv-count");
-    if (!el || !invite?.untilMs) return;
-    if (Date.now() >= invite.untilMs) { invite.canEnter = false; renderInvite(); return; }
-    el.textContent = ivLeft(invite.untilMs);
-  }, 1000);
-  function renderInvite() {
-    const typed = $("iv-in")?.value || "", typing = document.activeElement?.id === "iv-in";
-    const v = invite, min = tpN(v?.min || 5000), need = v?.need || 3, days = v?.days || 20;
-    // each person invited: the months counted so far, then waiting for Themis, then the TP sent
-    // from the need-th month on it comes every month (2026-11-25)
-    const ivStep = (x) => x.step === "done" ? (x.tp ? `招待特典 ${tpN(x.tp)}TP をお届けしました` : "招待特典をお届けしました")
-      : x.step === "ready" ? (x.paidN ? "今月の招待特典をお届けする準備をしています" : `${need}か月になりました。招待特典をお届けする準備をしています`)
-      : x.paidN ? `招待特典 合計 ${tpN(x.tp)}TP（${x.paidN}回）。月${days}日以上出勤した月は、毎月届きます`
-      : `月${days}日以上の出勤 ${Math.min(x.months || 0, need)}／${need}か月`;
-    // ?v= makes LINE fetch the share image again (it keeps the old one per URL)
-    const url = window.TC_API ? location.origin + location.pathname + "?v=3" : "";
-    $("iv-body").innerHTML =
-      `<div class="iv-hero"><span class="iv-cap">INVITE FRIENDS</span><h2>友達を招待して<br><em>${min}TP以上</em> もらおう</h2>` +
-      `<p>あなたの招待コードで友達がメンバーになり、月${days}日以上出勤した月が${need}か月になると、あなたに招待特典 <b>${min}TP以上</b>（${min}円分以上）が届きます。そのあとも、友達が月${days}日以上出勤した月は<b>毎月</b>届きます。金額はThemisが決めます。何人でも招待できます。</p>` +
-      `<div class="iv-code"><span>あなたの招待コード</span><b class="num" id="iv-code">${v ? esc(v.code) : "……"}</b></div>` +
-      `<div class="iv-acts"><button type="button" class="btn primary" id="iv-copy"${v ? "" : " disabled"}>コードをコピー</button>` +
-      (navigator.share ? `<button type="button" class="btn iv-share" id="iv-share"${v ? "" : " disabled"}>友達に送る</button>` : "") + `</div></div>` +
-      `<h4 class="bl-h">招待した人</h4>` + (v?.invited?.length ? `<div class="tp-list">` + v.invited.map((x) => `<div><span><b>${esc(x.name)}</b>さん<br><span class="muted">${esc(ntAt(x.since))}から　${esc(ivStep(x))}</span></span></div>`).join("") + `</div>`
-        : `<p class="hint">まだいません。招待コードを送ってみましょう。</p>`) +
-      // the input is shown only to those Themis chose (メンバー › 招待コード); a code already entered still shows
-      (v?.show === false && !(v.entered && v.entered.status !== "却下") ? "" :
-      (v?.entered && v.entered.status !== "却下"
-        ? `<div class="tp-card iv-entered"><span>${esc(v.entered.name)}さんの招待コードを入力済み</span><span class="st st-${v.entered.status === "許可" ? "done" : "late"}">${v.entered.status === "許可" ? "承認済み" : v.entered.status === "停止" ? "終了" : "確認中"}</span></div>`
-        // a code can be entered only within the first 24 hours after the first sign-in
-        : v && v.canEnter === false ? `<p class="hint iv-closed">招待コードを入れられるのは、最初にログインしてから${v.hours || 24}時間以内です。</p>`
-        // one card: the title with the time left beside it, the box with 送る, and one short line under it
-        : `<form class="iv-enter" id="iv-form"><div class="iv-enter-h"><b>招待コードを入力</b>` +
-          (v?.untilMs ? `<span class="iv-count">残り <b class="num" id="iv-count">${ivLeft(v.untilMs)}</b></span>` : "") + `</div>` +
-          `<div class="iv-enter-row"><input type="text" id="iv-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12CD" aria-label="招待コード"><button type="submit" class="btn primary">送る</button></div>` +
-          `<p class="iv-enter-note">Themisが確認します。招待してくれた友達へのお礼になります。${v?.entered ? "（前に入れたコードは承認されませんでした）" : ""}</p></form>`));
-    if ($("iv-in") && typed) { $("iv-in").value = typed; if (typing) $("iv-in").focus(); }
-    const text = () => `Themis Portal の招待コード：${v.code}${url ? `\n${url}` : ""}`;
-    if ($("iv-copy")) $("iv-copy").onclick = async () => { const ok = await copyText(v.code); $("iv-copy").textContent = ok ? "コピーしました" : "コピーできませんでした"; setTimeout(() => { if ($("iv-copy")) $("iv-copy").textContent = "コードをコピー"; }, 1600); };
-    if ($("iv-share")) $("iv-share").onclick = () => navigator.share({ title: "Themis Portal に招待", text: text() }).catch(() => {});
-    if ($("iv-form")) $("iv-form").onsubmit = async (e) => {
-      e.preventDefault();
-      const c = $("iv-in").value.trim();
-      if (!c) { $("iv-in").focus(); return; }
-      if (e.submitter) e.submitter.disabled = true;
-      try { (invite ||= {}).entered = JSON.parse(await call("api_inviteEnter", c)); renderInvite(); msg(`${invite.entered.name}さんの招待コードを送りました。Themisが確認します。`); }
-      catch (err) { msg(errText(err)); if (e.submitter) e.submitter.disabled = false; }
-    };
-  }
   // an お問い合わせ is 「お問い合わせについて」 to the person who sent it; 管理者以上 see who sent it and its 種類
   function askTitle(x) { return inbox.admin && !x.mine ? `${x.name}さん：${x.topic}` : "お問い合わせについて"; }
   function renderNotice() {
@@ -4656,7 +4545,7 @@ window.addEventListener("error", function (e) {
   // 常勤 staff hand in no shift wishes, so they never see that tab; 社員 send no invoice and hand in no wishes:
   // they get their 給与明細 instead
   // 代表 has no 勤務形態 and sees every tab
-  const tabOk = (t) => (t === "tei" && !!window.TC_TEI) || t === "card" || t === "train" || (t === "learn" && !!window.TC_LEARN) || t === "home" || t === "menu" || t === "notice" || t === "point" || t === "invite" || t === "plaza" || t === "mypage" || (window.TC_REP ? t !== "inv" : false) || (window.TC_WORK === "社員" ? t === "pay" : t === "inv" || (t === "hope" && window.TC_WORK !== "常勤"));
+  const tabOk = (t) => (t === "tei" && !!window.TC_TEI) || t === "card" || t === "train" || (t === "learn" && !!window.TC_LEARN) || t === "home" || t === "menu" || t === "notice" || t === "point" || t === "plaza" || t === "mypage" || (window.TC_REP ? t !== "inv" : false) || (window.TC_WORK === "社員" ? t === "pay" : t === "inv" || (t === "hope" && window.TC_WORK !== "常勤"));
   function applyWork() {
     $("tab-hope").hidden = !tabOk("hope"); $("tab-inv").hidden = !tabOk("inv"); $("tab-pay").hidden = !tabOk("pay");
     $("m-hope").hidden = !(GROUP[tab] === "shift" && tabOk("hope"));
@@ -5181,7 +5070,7 @@ window.addEventListener("error", function (e) {
   }
 
   let view = new Date(); view = new Date(view.getFullYear(), view.getMonth(), 1);
-  const tabView = { home: view, train: view, learn: view, tei: view, menu: view, notice: view, point: view, invite: view, plaza: view, mypage: view, card: view, inv: new Date(view.getFullYear(), view.getMonth() - 1, 1), pay: new Date(view.getFullYear(), view.getMonth() - 1, 1), hope: new Date(view.getFullYear(), view.getMonth() + 1, 1) };
+  const tabView = { home: view, train: view, learn: view, tei: view, menu: view, notice: view, point: view, plaza: view, mypage: view, card: view, inv: new Date(view.getFullYear(), view.getMonth() - 1, 1), pay: new Date(view.getFullYear(), view.getMonth() - 1, 1), hope: new Date(view.getFullYear(), view.getMonth() + 1, 1) };
   const viewYm = () => `${view.getFullYear()}-${pad(view.getMonth() + 1)}`;
   function watchView() {
     if (!backend) return;
@@ -6859,7 +6748,7 @@ window.addEventListener("error", function (e) {
     if (!v) return;
     for (const k of Object.keys(tabView)) if (/^\d{4}-\d{2}$/.test(v.months?.[k] || "")) { const [y, m] = v.months[k].split("-").map(Number); tabView[k] = new Date(y, m - 1, 1); }
     view = tabView[tab];
-    setTab(["card", "inv", "hope", "train", "learn", "pay", "menu", "point", "plaza", "invite", "tei", "mypage"].includes(v.tab) && tabOk(v.tab) ? v.tab : "home");
+    setTab(["card", "inv", "hope", "train", "learn", "pay", "menu", "point", "plaza", "tei", "mypage"].includes(v.tab) && tabOk(v.tab) ? v.tab : "home");
   }
   // the admin screen's tab (請求書 only for 運営) and months
   function adoptAdminView(v) {
@@ -7028,7 +6917,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.19.1", APP_DATE = "2026-12-10";
+  const APP_VER = "2.20.0", APP_DATE = "2026-12-10";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8352,8 +8241,6 @@ window.addEventListener("error", function (e) {
     // whether the contract is put in front of the person when they first open the app (blank on the sheet = 表示する)
     // shown as 締結済 (ticked: the contract is not put in front of them, it is already signed on paper)
     const askChk = (v, attr) => `<label class="check"><input type="checkbox" ${attr}${v === false ? " checked" : ""}> 締結済</label>`;
-    // whether the person sees the 招待コード input in 友達を招待 (ticked: shown)
-    const ivChk = (v, attr) => `<label class="check"><input type="checkbox" ${attr}${v !== false ? " checked" : ""}> 入力欄を表示する</label>`;
     const badge = (m) => m.rep ? `<span class="st st-rep">代表</span>` : m.role === "運営" ? `<span class="st st-done">運営</span>` : m.role === "管理者" ? `<span class="st st-work">管理者</span>` : "";
     $("ad-body").innerHTML =
       // メンバーを追加 starts folded; a tap on its title opens it
@@ -8362,7 +8249,6 @@ window.addEventListener("error", function (e) {
         `<div class="f">勤務形態${workSel("", "ad-work", 'id="ad-work"')}</div>` +
         `<div class="f">役割${roleSel("", "ad-role", 'id="ad-role"')}</div>` +
         `<div class="f">業務委託契約書${askChk(true, 'id="ad-ask"')}</div>` +
-        `<div class="f">招待コード${ivChk(false, 'id="ad-ivshow"')}</div>` +
         // off: a テスト用 account (left out of the ランキング, the 獲得ログ, ありがとう, the お祝い and the costs)
         `<div class="f">ランキング<label class="check"><input type="checkbox" id="ad-rank" checked> ランキングに反映する（外すとテスト用）</label></div>` +
         `<div class="ad-add-go"><p class="hint">ログインIDと仮パスワードは自動で作られます。追加したあとに出る画面からコピーして、本人に伝えてください。</p>` +
@@ -8392,7 +8278,6 @@ window.addEventListener("error", function (e) {
             ? `<span class="ad-signed">${esc(signed)} 締結</span><button type="button" class="tool" data-contract>見る</button><button type="button" class="tool" data-cdl>保存</button>`
             // signed on paper (締結済 ticked) reads 締結済 too, not 未締結
             : `${m.contractAsk === false ? `<span class="st st-done">締結済</span>` : `<span class="st st-late">未締結</span>`}${askable ? askChk(m.contractAsk, 'data-k="contractAsk"') : ""}`}</dd>` +
-          (owner && !m.rep ? `<dt>招待コード</dt><dd>${ivChk(m.inviteShow, "data-ivshow")}</dd>` : "") +
           (owner && !m.rep ? `<dt>テスト用</dt><dd><label class="check"><input type="checkbox" data-test${m.test ? " checked" : ""}> ランキングや集計に出さない</label></dd>` : "") +
           (owner ? `<dt>研修担当</dt><dd><label class="check"><input type="checkbox" data-trainer${m.trainer ? " checked" : ""}> 研修の枠を出せる</label></dd>` : "") +
           // 生年月日 (the person's own entry); 入社日 is no longer asked
@@ -8427,14 +8312,13 @@ window.addEventListener("error", function (e) {
       if (!workType) { addErr("勤務形態を選択していません。"); return; }
       addErr("");
       // the whole screen says it is adding, then 追加しました, then the ログインID and 仮パスワード
-      const inviteShow = $("ad-ivshow").checked, ranked = $("ad-rank").checked;
+      const ranked = $("ad-rank").checked;
       $("ad-add-btn").disabled = true;
       busyOn("メンバーを追加しています", name ? `${name}さん` : "");
       try {
         const r = JSON.parse(await call("api_adminSaveMember", { name, workType, role, contractAsk }));
-        if (!inviteShow) await call("api_inviteShow", r.id, false).catch(() => {});
         if (!ranked) await call("api_adminSetTest", r.id, true).catch(() => {});
-        adData.members.push({ id: r.id, name: r.name || name, loginId: r.loginId, role, admin: !!role, owner: role === "運営", fixed: false, active: true, contract: "", hasContract: false, workType, contractAsk, inviteShow, test: !ranked }); adAddOpen = false;
+        adData.members.push({ id: r.id, name: r.name || name, loginId: r.loginId, role, admin: !!role, owner: role === "運営", fixed: false, active: true, contract: "", hasContract: false, workType, contractAsk, test: !ranked }); adAddOpen = false;
         await busyDone("メンバーを追加しました", `${r.name || name}さん${ranked ? "" : "（テスト用）"}`);
         adChanged(); adMsg(`${r.name || name}さんを追加しました。`); showCreds(r.name || name, r);
       } catch (err) { busyOff(); adMsg(errText(err)); $("ad-add-btn").disabled = false; }
@@ -8458,13 +8342,6 @@ window.addEventListener("error", function (e) {
         else adMsg(k === "contractAsk" ? `${m.name}さんを${v ? "未締結（最初に契約書を表示）" : "締結済"}にしました。`
           : `${m.name}さんの${{ role: "役割", workType: "勤務形態", gender: "性別" }[k]}を「${v || "メンバー"}」にしました。`);
       } catch (err) { adMsg(errText(err)); el.disabled = false; }
-    };
-    for (const el of $("ad-body").querySelectorAll("[data-ivshow]")) el.onchange = async () => {
-      const m = person(card(el)), on = el.checked;
-      el.disabled = true;
-      try { await call("api_inviteShow", m.id, on); m.inviteShow = on; adMsg(`${m.name}さんの招待コードの入力欄を${on ? "表示する" : "表示しない"}にしました。`); }
-      catch (err) { el.checked = !on; adMsg(errText(err)); }
-      el.disabled = false;
     };
     for (const el of $("ad-body").querySelectorAll("[data-test]")) el.onchange = async () => {
       const m = person(card(el)), on = el.checked;
@@ -8749,53 +8626,7 @@ window.addEventListener("error", function (e) {
   // (the log is shown here only, to 運営 and 代表)
   // the last read is drawn at once and the fresh one replaces it when it arrives
   let tpAdCache = null;
-  // 友達招待: the codes entered, waiting for 許可 / 却下; the ones whose 招待特典 is to be sent (the TP typed here,
-  // INVITE_MIN or more); and the ones still counting their months (停止 ends one)
-  let ivAd = null;
-  const ivAdHTML = () => {
-    if (!ivAd) return `<h4 class="bl-h">友達招待の申請</h4><p class="hint">読み込んでいます…</p>`;
-    const days = ivAd.days || 20, need = ivAd.need || 3, min = ivAd.min || 5000;
-    const wait = ivAd.list.filter((x) => x.status === "申請中"), on = ivAd.list.filter((x) => x.status === "許可");
-    const ready = on.filter((x) => x.step === "ready"), count = on.filter((x) => x.step === "count");
-    return `<h4 class="bl-h">友達招待の申請</h4>` + (wait.length ? `<div class="tp-list">` + wait.map((x) =>
-        `<div><span><b>${esc(x.inviteeName)}</b>さん ← 招待：${esc(x.inviterName)}さん<br><span class="muted">${esc(ntAt(x.at))} 入力</span></span>` +
-        `<span class="ad-acts"><button type="button" class="tool" data-iv-ok="${esc(x.id)}">許可</button><button type="button" class="tool danger" data-iv-ng="${esc(x.id)}">却下</button></span></div>`).join("") + `</div>`
-      : `<p class="hint">いま申請はありません。</p>`) +
-      (ready.length ? `<h4 class="bl-h">招待特典の配布待ち（${tpN(min)}TP以上）</h4>` + ready.map((x) =>
-        `<div class="tp-card"><b>${esc(x.inviterName)}さんへ招待特典${x.paidN ? `（${x.paidN + 1}回目）` : ""}</b><p class="hint">${x.paidN ? `${esc(x.inviteeName)}さんが${Number(String(x.waitYm).slice(5))}月も${days}日以上出勤しました` : `${esc(x.inviteeName)}さんが月${days}日以上の出勤 ${need}か月になりました`}${x.waitN > 1 ? `（ほかに${x.waitN - 1}か月分あります）` : ""}</p>` +
-        `<div class="tp-row"><span class="tp-in"><input type="number" inputmode="numeric" min="${min}" step="1" value="${min}" data-iv-amt="${esc(x.id)}" aria-label="${esc(x.inviterName)}さんに送るTP"><small>TP</small></span>` +
-        `<button type="button" class="btn primary" data-iv-pay="${esc(x.id)}">送る</button></div></div>`).join("") : "") +
-      (count.length ? `<h4 class="bl-h">招待特典を数えている人（月${days}日以上の出勤 ${need}か月目から、毎月配布待ちへ）</h4><div class="tp-list">` + count.map((x) =>
-        `<div><span><b>${esc(x.inviterName)}</b>さん → ${esc(x.inviteeName)}さん<br><span class="muted">${esc(ntAt(x.approvedAt))}から　${x.paidN ? `${x.paidN}回お届け済み（合計 ${tpN(x.paidTP)}TP）` : `${Math.min(x.months || 0, need)}／${need}か月`}</span></span>` +
-        `<span class="ad-acts"><button type="button" class="tool danger" data-iv-stop="${esc(x.id)}">停止</button></span></div>`).join("") + `</div>` : "");
-  };
-  async function loadIvAd() {
-    try { ivAd = JSON.parse(await call("api_inviteAdmin")); } catch (e) { return; }
-    if (mode === "admin" && adTab === "points" && $("ad-iv")) { $("ad-iv").innerHTML = ivAdHTML(); bindIvAd(); }
-  }
-  function bindIvAd() {
-    if (!ivAd) return;
-    const act = async (id, action, title, body, ok, danger, done) => {
-      if (!await ask(title, body, ok, danger)) return;
-      try { await call("api_inviteSettle", id, action); adMsg(done); loadIvAd(); adPoints(); } catch (e) { adMsg(errText(e)); }
-    };
-    const who = (id) => ivAd.list.find((x) => x.id === id);
-    for (const b of $("ad-body").querySelectorAll("[data-iv-ok]")) b.onclick = () => { const x = who(b.dataset.ivOk);
-      act(x.id, "ok", "招待を許可しますか？", `${x.inviteeName}さんが月${ivAd.days || 20}日以上出勤した月を（今月の分から）数えます。${ivAd.need || 3}か月目から、条件を満たした月ごとにここに配布待ちで出ます。金額（${tpN(ivAd.min || 5000)}TP以上）を入れて、${x.inviterName}さんに送ってください。`, "許可する", false, "許可しました。"); };
-    for (const b of $("ad-body").querySelectorAll("[data-iv-pay]")) b.onclick = async () => {
-      const x = who(b.dataset.ivPay), inp = $("ad-body").querySelector(`[data-iv-amt="${x.id}"]`), n = Number(inp.value), min = ivAd.min || 5000;
-      if (!Number.isInteger(n) || n < min) { adMsg(`金額は ${tpN(min)}TP 以上で入れてください。`); inp.focus(); return; }
-      if (!await ask("招待特典を送りますか？", `${x.inviterName}さんに ${tpN(n)}TP を送ります（${x.inviteeName}さんの招待の特典）。お知らせの「受け取る」から受け取れます。`, "送る", false)) return;
-      b.disabled = true;
-      try { await call("api_inviteReward", x.id, n); adMsg(`${x.inviterName}さんに ${tpN(n)}TP を送りました。`); loadIvAd(); adPoints(); } catch (e) { b.disabled = false; adMsg(errText(e)); }
-    };
-    for (const b of $("ad-body").querySelectorAll("[data-iv-ng]")) b.onclick = () => { const x = who(b.dataset.ivNg);
-      act(x.id, "ng", "招待を却下しますか？", `${x.inviteeName}さんが入れた、${x.inviterName}さんの招待コードを認めません。`, "却下する", true, "却下しました。"); };
-    for (const b of $("ad-body").querySelectorAll("[data-iv-stop]")) b.onclick = () => { const x = who(b.dataset.ivStop);
-      act(x.id, "stop", "招待特典を停止しますか？", `${x.inviteeName}さんの分の、${x.inviterName}さんへの招待特典を止めます。`, "停止する", true, "停止しました。"); };
-  }
   async function adPoints() {
-    loadIvAd();
     if (tpAdCache) drawPoints(tpAdCache); else $("ad-body").innerHTML = `<p class="ad-loading">読み込んでいます…</p>`;
     let d;
     try { d = JSON.parse(await call("api_tpAdmin")); } catch (e) { if (!tpAdCache) $("ad-body").innerHTML = ""; adMsg(errText(e)); return; }
@@ -8815,7 +8646,6 @@ window.addEventListener("error", function (e) {
         `<div><span><b>${esc(x.name)}</b>　${x.kind === "pay" ? `給与に加算 ${tpN(x.amount)}円` : `${esc(x.item)} ${tpN(x.amount)}円分`}<br><span class="muted">${esc(ntAt(x.at))} 申請</span></span>` +
         `<span class="ad-acts">${x.kind === "pay" ? `<button type="button" class="tool" data-paid="${esc(x.id)}">加算済みにする</button>` : `<button type="button" class="tool" data-sent="${esc(x.id)}">送付する</button>`}<button type="button" class="tool danger" data-ng="${esc(x.id)}">却下</button></span></div>`).join("") + `</div>`
         : `<p class="hint">いま申請はありません。</p>`) +
-      `<div id="ad-iv">${ivAdHTML()}</div>` +
       `<h4 class="bl-h">メンバー（名前を押すとポイントを付与できます）</h4><div class="tp-members">` + d.members.map((m) =>
         `<button type="button" class="tp-mem" data-give="${esc(m.id)}"><span>${esc(m.name)}</span><b><i>TP</i>${tpN(m.bal)}</b></button>`).join("") + `</div>` +
       // 付与履歴: one compact row each (when · who with the reason under it · how many), ten to a page
@@ -8842,7 +8672,6 @@ window.addEventListener("error", function (e) {
       if (!await ask("加算済みにしますか？", `${x.name}さん　${tpN(x.amount)}円を給与明細に入れたら押してください。本人にお知らせが届きます。`, "加算済みにする")) return;
       try { await call("api_tpSettle", x.id, true); adMsg("加算済みにしました。"); adPoints(); } catch (e) { adMsg(errText(e)); }
     };
-    bindIvAd();
     bindPager(() => drawPoints(d));
     for (const b of $("ad-body").querySelectorAll("[data-ng]")) b.onclick = async () => {
       const x = pend.find((y) => y.id === b.dataset.ng);
@@ -9216,7 +9045,6 @@ window.addEventListener("error", function (e) {
     if (!inboxAt) loadInbox();   // the opening call brings it; asked separately only when it did not
     if (tp.bal == null) loadTp();
     setTimeout(loadRank, 1500);   // read ahead, so ポイント shows the ランキング at once
-    setTimeout(loadInvite, 2500);   // and 友達を招待 its code and the time left
   }
   // first the name, address and 勤務形態, then the contract; both block the app (admins too) until done
   function needsSetup() {
