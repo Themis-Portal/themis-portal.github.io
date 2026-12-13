@@ -6366,7 +6366,7 @@ window.addEventListener("error", function (e) {
       ["おうち", ["ひかりプラス 1G", "ひかりプラス 10G", "ホームルーター", "auでんき"]], ["カード", ["au PAY カード", "au PAY ゴールドカード"]]],
     sb: [["回線", ["MNP（SIM）", "MNP（端末）", "新規（SIM）", "新規（端末）", "機種変更", "YM→SB"]],
       ["ワイモバイル", ["MNP（SIM）", "MNP（端末）", "新規（SIM）", "新規（端末）", "機種変更", "SB→YM（SIM）", "SB→YM（端末）"], "YM"],
-      ["おうち", ["ソフトバンク光 1G", "ソフトバンク光 10G", "ソフトバンクひかりプラス 2.5G", "ソフトバンクひかりプラス 10G", "ソフトバンクAir", "おうちでんき"]], ["カード", ["PayPayカード", "PayPayカード ゴールド"]]],
+      ["おうち", ["ソフトバンク光 1G", "ソフトバンク光 10G", "ソフトバンク光＋ 2.5G", "ソフトバンク光＋ 10G", "ソフトバンクAir", "おうちでんき"]], ["カード", ["PayPayカード", "PayPayカード ゴールド"]]],
   };
   // 成果ポイント (2026-12-13, the owner's table, changed again the same evening): クローズ and 登録 score the same, every キャッチ item is 3
   const GOT_PT = {
@@ -6377,12 +6377,13 @@ window.addEventListener("error", function (e) {
       "ひかりプラス 1G": 10, "ひかりプラス 10G": 15, "ホームルーター": 5, "auでんき": 5, "au PAY カード": 5, "au PAY ゴールドカード": 10 },
     sb: { "MNP（SIM）": 10, "MNP（端末）": 15, "新規（SIM）": 5, "新規（端末）": 8, "機種変更": 10, "YM→SB": 12,
       "YM MNP（SIM）": 5, "YM MNP（端末）": 10, "YM 新規（SIM）": 5, "YM 新規（端末）": 8, "YM 機種変更": 8, "YM SB→YM（SIM）": 3, "YM SB→YM（端末）": 6,
-      "ソフトバンク光 1G": 10, "ソフトバンク光 10G": 15, "ソフトバンクひかりプラス 2.5G": 12, "ソフトバンクひかりプラス 10G": 15, "ソフトバンクAir": 5, "おうちでんき": 5, "PayPayカード": 5, "PayPayカード ゴールド": 10 },
+      "ソフトバンク光 1G": 10, "ソフトバンク光 10G": 15, "ソフトバンク光＋ 2.5G": 12, "ソフトバンク光＋ 10G": 15, "ソフトバンクAir": 5, "おうちでんき": 5, "PayPayカード": 5, "PayPayカード ゴールド": 10 },
   };
   const GOT_PT_CATCH = 3;
   // the items before 2026-12-13 (no SIM / 端末, no 1G / 10G) are read as their SIM / 1G item
   const GOT_OLD = { "PI（乗り換え）": "PI（SIM）", "MNP（乗り換え）": "MNP（SIM）", "新規": "新規（SIM）", "ドコモ光": "ドコモ光 1G",
-    "ひかりプラス": "ひかりプラス 1G", "ソフトバンク光": "ソフトバンク光 1G", "au→UQ": "au→UQ（SIM）", "SB→YM": "SB→YM（SIM）", "乗りかえ": "MNP（SIM）", "Air": "ソフトバンクAir" };
+    "ひかりプラス": "ひかりプラス 1G", "ソフトバンク光": "ソフトバンク光 1G", "au→UQ": "au→UQ（SIM）", "SB→YM": "SB→YM（SIM）", "乗りかえ": "MNP（SIM）", "Air": "ソフトバンクAir",
+    "ソフトバンクひかりプラス 2.5G": "ソフトバンク光＋ 2.5G", "ソフトバンクひかりプラス 10G": "ソフトバンク光＋ 10G" };
   const gotNew = (got) => {
     const out = {};
     for (const [k, n] of Object.entries(got || {})) {
@@ -7009,7 +7010,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.28.1", APP_DATE = "2026-12-13";
+  const APP_VER = "2.28.2", APP_DATE = "2026-12-13";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
