@@ -3110,7 +3110,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <button type="button" class="menu-item" id="tab-pay" hidden><b>給与明細</b><small>毎月の給与明細を見る</small></button>
       <button type="button" class="menu-item" id="tab-inv"><b>請求書</b><small>毎月の請求書を作って提出</small></button>
       <button type="button" class="menu-item" id="m-tei" hidden><b>提案</b><small>お客さまに合うプランと副商材を出す</small></button>
-      <button type="button" class="menu-item" id="m-push" hidden><b>通知を受け取る</b><small id="m-push-s">打刻忘れやありがとうを、スマホに知らせる</small></button>
+      <button type="button" class="menu-item" id="m-push" hidden><b>通知を受け取る</b><small id="m-push-s">打刻忘れや研修の予約を、スマホに知らせる</small></button>
       <button type="button" class="menu-item" id="m-contract"><b>業務委託契約書</b><small>契約書を読む・PDFで保存する</small></button>
       <button type="button" class="menu-item" id="m-ask"><b>お問い合わせ</b><small>Themisに質問・連絡する</small></button>
     </div>
@@ -3148,7 +3148,6 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <button type="button" class="sx-hero sx-open" id="sx-open"><span class="sx-cap">MY PAGE</span><b id="sx-name">マイページ</b><small>今月のふりかえりと、累計の記録</small><i class="sx-chev" aria-hidden="true"></i></button>
     <section class="tp-rank" id="tp-rank" aria-label="ランキング"></section>
     <section class="tp-feed-box" id="tp-feed" aria-label="みんなの獲得ログ"></section>
-    <section id="tp-thx" aria-label="ありがとうチケット"></section>
   </section>
 
   <section class="panel" id="p-mypage" aria-label="マイページ" hidden>
@@ -3832,7 +3831,7 @@ window.addEventListener("error", function (e) {
     if (t === "notice") renderNotice();
     if (t === "point") { renderPoint(); loadTp(); }
     if (t === "mypage") { renderStats(); loadStats(); showProf(false); }
-    if (t === "plaza") { $("sx-name").textContent = window.TC_NAME || "マイページ"; paintRank(); loadRank(); paintThanks(); loadThanks(); }
+    if (t === "plaza") { $("sx-name").textContent = window.TC_NAME || "マイページ"; paintRank(); loadRank(); }
     for (const b of document.querySelectorAll(".bnav button")) {
       if (b.dataset.g === GROUP[t]) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     }
@@ -4046,7 +4045,7 @@ window.addEventListener("error", function (e) {
   function paintPush() {
     const on = typeof Notification !== "undefined" && Notification.permission === "granted" && !!pushHad();
     $("m-push").querySelector("b").textContent = on ? "通知：オン" : "通知を受け取る";
-    $("m-push-s").textContent = on ? "この端末に通知が届きます" : "打刻忘れやありがとうを、スマホに知らせる";
+    $("m-push-s").textContent = on ? "この端末に通知が届きます" : "打刻忘れや研修の予約を、スマホに知らせる";
   }
   const pushCan = () => "Notification" in window && "serviceWorker" in navigator && "PushManager" in window;
   // the permission is asked first, straight from the tap (an iPhone allows the question only then)
@@ -4096,7 +4095,7 @@ window.addEventListener("error", function (e) {
       ask("通知がオフになっています", "スマホの設定から、Themis Portal の\n通知をオンにしてください。", "わかった", false, null);
       return;
     }
-    ask("通知をオンにしてください", "打刻忘れ、ありがとう、研修の予約、\n請求書のことを、スマホに知らせます。", "オンにする", false, null).then((yes) => { if (yes) pushEnable(); });
+    ask("通知をオンにしてください", "打刻忘れ、研修の予約、請求書のことを、\nスマホに知らせます。", "オンにする", false, null).then((yes) => { if (yes) pushEnable(); });
   }
   $("m-tei").onclick = () => pickTab("tei");
   // ---- ポイント（TP）: 1TP = 1円; 50TP for each day's 稼働実績 after 退勤; used TP_STEP at a time ----
@@ -4259,7 +4258,7 @@ window.addEventListener("error", function (e) {
       : noAmt ? `${pm}月分の請求金額がまだ設定されていないため、TPは使用できません。設定されると使用できます。`
       : most < TP_STEP ? `TPは${tpN(TP_STEP)}TPたまると使えます。` : `${tpN(TP_STEP)}TP単位で、${tpN(TP_STEP)}〜${tpN(most)}TPの間で入れてください。`;
     $("tp-range").classList.toggle("tp-locked", sent || noAmt);
-    paintRank(); paintThanks();
+    paintRank();
   }
   async function useTp() {
     const sel = $("tp-amt"), a = Number(sel.value), bal = tp.bal ?? 0, staff = window.TC_WORK === "社員";
@@ -4484,7 +4483,7 @@ window.addEventListener("error", function (e) {
       (gotDays.length ? `<h4 class="bl-h">今月の成果</h4><div class="got-ad"><div class="got-ad-h"><b>${cm}月</b><span>${gotDays.length}日分</span></div>${gotLines(gotSum)}</div>` : "") +
       `<h4 class="bl-h">累計の記録${loading ? "（読み込んでいます…）" : ""}</h4>` +
       `<div class="sx-tiles">` + [["出勤日数", `${all.length}日`], ["獲得TP", myStats ? `${tpN(myStats.tp)}TP` : "—"],
-        ["もらったありがとう", myStats ? `${myStats.thanks}回` : "—"], ["行った店舗", `${Object.keys(stores).length}店舗`], ["最高の連続", `${best}日`]]
+        ["行った店舗", `${Object.keys(stores).length}店舗`], ["最高の連続", `${best}日`]]
         .map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join("") + `</div>` +
       (top.length ? `<h4 class="bl-h">よく行った店舗</h4><ol class="sx-stores">` + top.map(([n, c], i) => `<li><i>${i + 1}</i><span>${esc(n)}</span><b class="num">${c}回</b></li>`).join("") + `</ol>` : "");
   }
@@ -7009,7 +7008,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.25.0", APP_DATE = "2026-12-13";
+  const APP_VER = "2.26.0", APP_DATE = "2026-12-13";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
