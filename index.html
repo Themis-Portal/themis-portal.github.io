@@ -6346,7 +6346,8 @@ window.addEventListener("error", function (e) {
   // prefix: クローズ the plain item, キャッチ "キャッチ:<item>", 登録 "登録:<item>"; one list on screen, with a
   // switch when more than one. Handed in, it gives the usual 50TP.
   // A group is [heading, items, prefix]: a sub brand's group keeps its own keys ("UQ 新規") under the plain item names
-  const GOT_ITEMS = {
+  // 2026-12-13: the 成果ポイント items and points are tried by 代表 and テスト用 first; everyone else keeps the old items
+  const GOT_ITEMS_OLD = {
     docomo: [["回線", ["PI（乗り換え）", "新規", "機種変更"]], ["おうち", ["ドコモ光", "home 5G", "ドコモでんき"]],
       ["カード", ["dカード", "dカード GOLD U", "dカード GOLD", "dカード PLATINUM"]]],
     au: [["回線", ["MNP（乗り換え）", "新規", "機種変更", "UQ→au"]], ["UQ", ["MNP（乗り換え）", "新規", "機種変更", "au→UQ"], "UQ"],
@@ -6354,9 +6355,52 @@ window.addEventListener("error", function (e) {
     sb: [["回線", ["MNP（乗り換え）", "新規", "機種変更", "YM→SB"]], ["ワイモバイル", ["MNP（乗り換え）", "新規", "機種変更", "SB→YM"], "YM"],
       ["おうち", ["ソフトバンク光", "ソフトバンクAir", "おうちでんき"]], ["カード", ["PayPayカード", "PayPayカード ゴールド"]]],
   };
+  const ptOn = () => !!window.TC_PT;
+  const gotItems = () => (ptOn() ? GOT_ITEMS : GOT_ITEMS_OLD);
+  const GOT_ITEMS = {
+    docomo: [["回線", ["PI（SIM）", "PI（端末）", "新規（SIM）", "新規（端末）", "機種変更", "契約変更"]], ["おうち", ["ドコモ光 1G", "ドコモ光 10G", "home 5G", "ドコモでんき"]],
+      ["カード", ["dカード", "dカード GOLD U", "dカード GOLD", "dカード PLATINUM"]]],
+    au: [["回線", ["MNP（SIM）", "MNP（端末）", "新規（SIM）", "新規（端末）", "機種変更", "UQ→au"]],
+      ["UQ", ["MNP（SIM）", "MNP（端末）", "新規（SIM）", "新規（端末）", "機種変更", "au→UQ（SIM）", "au→UQ（端末）"], "UQ"],
+      ["おうち", ["ひかりプラス 1G", "ひかりプラス 10G", "ホームルーター", "auでんき"]], ["カード", ["au PAY カード", "au PAY ゴールドカード"]]],
+    sb: [["回線", ["MNP（SIM）", "MNP（端末）", "新規（SIM）", "新規（端末）", "機種変更", "YM→SB"]],
+      ["ワイモバイル", ["MNP（SIM）", "MNP（端末）", "新規（SIM）", "新規（端末）", "機種変更", "SB→YM（SIM）", "SB→YM（端末）"], "YM"],
+      ["おうち", ["ソフトバンク光 1G", "ソフトバンク光 10G", "ソフトバンクAir", "おうちでんき"]], ["カード", ["PayPayカード", "PayPayカード ゴールド"]]],
+  };
+  // 成果ポイント (2026-12-13, the owner's table): クローズ and 登録 score the same, every キャッチ item is 3
+  const GOT_PT = {
+    docomo: { "PI（SIM）": 15, "PI（端末）": 20, "新規（SIM）": 8, "新規（端末）": 10, "機種変更": 15, "契約変更": 3,
+      "ドコモ光 1G": 15, "ドコモ光 10G": 20, "home 5G": 10, "ドコモでんき": 10, "dカード": 5, "dカード GOLD U": 10, "dカード GOLD": 10, "dカード PLATINUM": 20 },
+    au: { "MNP（SIM）": 15, "MNP（端末）": 20, "新規（SIM）": 8, "新規（端末）": 10, "機種変更": 15, "UQ→au": 12,
+      "UQ MNP（SIM）": 10, "UQ MNP（端末）": 15, "UQ 新規（SIM）": 8, "UQ 新規（端末）": 10, "UQ 機種変更": 10, "UQ au→UQ（SIM）": 3, "UQ au→UQ（端末）": 6,
+      "ひかりプラス 1G": 15, "ひかりプラス 10G": 20, "ホームルーター": 10, "auでんき": 10, "au PAY カード": 5, "au PAY ゴールドカード": 10 },
+    sb: { "MNP（SIM）": 15, "MNP（端末）": 20, "新規（SIM）": 8, "新規（端末）": 10, "機種変更": 15, "YM→SB": 12,
+      "YM MNP（SIM）": 10, "YM MNP（端末）": 15, "YM 新規（SIM）": 8, "YM 新規（端末）": 10, "YM 機種変更": 10, "YM SB→YM（SIM）": 3, "YM SB→YM（端末）": 6,
+      "ソフトバンク光 1G": 15, "ソフトバンク光 10G": 20, "ソフトバンクAir": 10, "おうちでんき": 10, "PayPayカード": 5, "PayPayカード ゴールド": 10 },
+  };
+  const GOT_PT_CATCH = 3;
+  // the items before 2026-12-13 (no SIM / 端末, no 1G / 10G) are read as their SIM / 1G item
+  const GOT_OLD = { "PI（乗り換え）": "PI（SIM）", "MNP（乗り換え）": "MNP（SIM）", "新規": "新規（SIM）", "ドコモ光": "ドコモ光 1G",
+    "ひかりプラス": "ひかりプラス 1G", "ソフトバンク光": "ソフトバンク光 1G", "au→UQ": "au→UQ（SIM）", "SB→YM": "SB→YM（SIM）", "乗りかえ": "MNP（SIM）", "Air": "ソフトバンクAir" };
+  const gotNew = (got) => {
+    const out = {};
+    for (const [k, n] of Object.entries(got || {})) {
+      const m = k.match(/^((?:キャッチ|登録):)?((?:UQ|YM) )?(.*)$/), key = (m[1] || "") + (m[2] || "") + (GOT_OLD[m[3]] || m[3]);
+      out[key] = (out[key] || 0) + n;
+    }
+    return out;
+  };
+  // one day's points; with no carrier saved, the first carrier that has the item
+  const gotPts = (got, carrier) => Object.entries(gotNew(got)).reduce((a, [k, n]) => {
+    if (!(n > 0) || k === "着座") return a;
+    if (k.startsWith("キャッチ:")) return a + GOT_PT_CATCH * n;
+    const item = k.replace(/^登録:/, ""), t = GOT_PT[carrier] || {};
+    const pt = item in t ? t[item] : Object.values(GOT_PT).find((x) => item in x)?.[item] || 0;
+    return a + pt * n;
+  }, 0);
   const GOT_PRE = { catch: "キャッチ:", close: "", reg: "登録:" }, GOT_TAB = { catch: "キャッチ", close: "クローズ", reg: "登録" };
   // every [key, label] of a carrier's items
-  const gotKeys = (c) => (GOT_ITEMS[c] || []).flatMap(([, ks, p]) => ks.map((k) => [p ? p + " " + k : k, k]));
+  const gotKeys = (c) => (gotItems()[c] || []).flatMap(([, ks, p]) => ks.map((k) => [p ? p + " " + k : k, k]));
   const GOT_CAR = { docomo: "docomo", au: "au", sb: "SoftBank" };
   const gotOn = () => document.body.classList.contains("tei-on");
   const GOT_ROLES = [["catch", "キャッチ"], ["close", "クローズ"], ["reg", "登録"]];
@@ -6365,11 +6409,11 @@ window.addEventListener("error", function (e) {
   function gotStart(r, carrier) {
     let roles = gotRoles(r?.roles || r?.role);
     if (!roles.length) try { roles = gotRoles(localStorage.getItem("tc_role")); } catch (e) {}
-    gotEd = { roles: roles.length ? roles : ["close"], carrier: r?.carrier || carrier || "", got: { ...(r?.got || {}) } };
+    gotEd = { roles: roles.length ? roles : ["close"], carrier: r?.carrier || carrier || "", got: ptOn() ? gotNew(r?.got) : { ...(r?.got || {}) } };
     gotEd.side = gotEd.roles[0];
   }
   function gotPaint(box, locked) {
-    const g = gotEd, items = GOT_ITEMS[g.carrier], has = (v) => g.roles.includes(v);
+    const g = gotEd, items = gotItems()[g.carrier], has = (v) => g.roles.includes(v);
     const step = (k, label) => `<div class="got-row"><span>${esc(label || k)}</span><div class="got-step"><button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(label || k)}を1つ減らす">−</button>` +
       `<b class="num">${g.got[k] || 0}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(label || k)}を1つ増やす">＋</button></div></div>`;
     const lists = g.roles, side = lists.includes(g.side) ? g.side : lists[0], pre = GOT_PRE[side];
@@ -6382,7 +6426,7 @@ window.addEventListener("error", function (e) {
           items.map(([h, ks, p]) => `<div class="got-grp got-${side}"><b>${side === "close" ? h : GOT_ROLES.find(([v]) => v === side)[1] + "・" + h}</b>` +
             ks.map((k) => step(pre + (p ? p + " " + k : k), k)).join("") + `</div>`).join("")
         : `<p class="hint">この日の会社を選んでください。</p><div class="chips">` + Object.entries(GOT_CAR).map(([v, t]) => `<button type="button" class="chip" data-gcar="${v}">${t}</button>`).join("") + `</div>`) +
-      `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}</p>`;
+      `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items && ptOn() ? `　ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b>` : ""}</p>`;
     for (const b of box.querySelectorAll("[data-gk]")) b.onclick = () => { const k = b.dataset.gk; g.got[k] = Math.max(0, Math.min(99, (g.got[k] || 0) + Number(b.dataset.d))); gotPaint(box); };
     for (const b of box.querySelectorAll("[data-role]")) b.onclick = () => {
       const v = b.dataset.role, next = has(v) ? g.roles.filter((x) => x !== v) : GOT_ROLES.map(([k]) => k).filter((k) => k === v || has(k));
@@ -6407,6 +6451,7 @@ window.addEventListener("error", function (e) {
     delete r.role;
     if (g.carrier) r.carrier = g.carrier;
     r.gotAt ||= Date.now();
+    return r.got;
   }
   // right after clocking out: a small sheet with only the day's results, saved into the same record
   let resKey = null;
@@ -6900,6 +6945,7 @@ window.addEventListener("error", function (e) {
   function showPerson(me) {
     window.TC_NAME = me.name; window.TC_WORK = me.workType || "";
     window.TC_ADMIN = !!me.admin; window.TC_OWNER = !!me.owner; window.TC_REP = !!me.rep; window.TC_CONTRACT = me.contractAsk !== false; window.TC_TEST = !!me.test; window.TC_NEED_NAME = !!me.needName;
+    window.TC_PT = !!(me.rep || me.test || me.name === "テスト");   // 成果ポイント: 代表 and テスト first (2026-12-13)
     window.TC_TEI = !!me.tei; $("m-tei").hidden = !me.tei;
     window.TC_LEARN = !!me.learn; applyLearn();
     // 2026-12-09 the owner: the screen picker, the bars at the foot and タスク for every admin (代表 and テスト用 first, v193)
@@ -6962,7 +7008,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.23.2", APP_DATE = "2026-12-12";
+  const APP_VER = "2.24.0", APP_DATE = "2026-12-13";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7673,7 +7719,7 @@ window.addEventListener("error", function (e) {
       const by = Object.fromEntries(v.people.map((p) => [p.name, p]));
       for (const c of $("ad-body").querySelectorAll("[data-person]")) {
         const m = adData.members.find((x) => x.id === c.dataset.person), p = m && by[m.name];
-        if (p) c.querySelector(".ad-mini").insertAdjacentHTML("beforeend", `<span class="got-n">実績 <b class="num">${gotTot(p.got)}</b>件</span>`);
+        if (p) c.querySelector(".ad-mini").insertAdjacentHTML("beforeend", `<span class="got-n">実績 <b class="num">${gotTot(p.got)}</b>件${ptOn() ? `・<b class="num">${gotMonthPts(p)}</b>pt` : ""}</span>`);
       }
     }).catch(() => {});
   }
@@ -7781,13 +7827,13 @@ window.addEventListener("error", function (e) {
         if (!x) return;
         for (const c of $("ad-body").querySelectorAll(".pcal-c[data-day]")) {
           const g = wkGot[c.dataset.day];
-          if (g) c.insertAdjacentHTML("beforeend", `<span class="pcal-g num">実績${gotTot(g.got)}</span>`);
+          if (g) c.insertAdjacentHTML("beforeend", `<span class="pcal-g num">実績${gotTot(g.got)}</span>${ptOn() ? `<span class="pcal-g num">${gotPts(g.got, g.carrier)}pt</span>` : ""}`);
         }
         const k = adPerson.day.startsWith(ym) ? adPerson.day : sel;
         if (wkGot[k]) { $("pcal-detail").innerHTML = dayDetail(k, rows[k]); bindPlan(m, rows); }
         const p = gotParts(x.got), [, mo] = ym.split("-").map(Number);
         $("wk-got").innerHTML = `<h3 class="ad-grp">${mo}月の総実績</h3><div class="got-ad got-day"><div class="got-ad-h"><b>${x.days}日</b><span>提出した日・キャッチ ${p.c}・クローズ ${p.cl}・登録 ${p.r}</span>` +
-          `<b class="num">${gotTot(x.got)}件</b></div>${gotLines(x.got)}</div>`;
+          `<b class="num">${gotTot(x.got)}件${ptOn() ? `・${gotMonthPts(x)}pt` : ""}</b></div>${gotLines(x.got)}</div>`;
       }).catch(() => {});
       for (const b of $("ad-body").querySelectorAll(".pcal-c[data-day]")) b.onclick = () => {
         adPerson.day = b.dataset.day;
@@ -8806,7 +8852,9 @@ window.addEventListener("error", function (e) {
     return s;
   };
   // one day's 成果 in a box (the 勤怠 day detail and the 成果 calendar)
-  const gotDayBox = (r) => `<div class="got-ad got-day"><div class="got-ad-h"><b>実績</b><span>${esc([GOT_CAR[r.carrier] || "", r.store].filter(Boolean).join("・"))}</span><b class="num">${gotTot(r.got)}件</b></div>${gotLines(r.got)}</div>`;
+  const gotDayBox = (r) => `<div class="got-ad got-day"><div class="got-ad-h"><b>実績</b><span>${esc([GOT_CAR[r.carrier] || "", r.store].filter(Boolean).join("・"))}</span><b class="num">${gotTot(r.got)}件${ptOn() ? `・${gotPts(r.got, r.carrier)}pt` : ""}</b></div>${gotLines(r.got)}</div>`;
+  // a month's points: day by day, each with its own carrier
+  const gotMonthPts = (p) => Object.values(p.byDay || {}).reduce((a, d) => a + gotPts(d.got, d.carrier), 0);
   function adNotices() {
     const list = inbox.items.filter((x) => x.kind === "n" && !x.personal);
     const pages = Math.max(1, Math.ceil(list.length / AD_PAGE));
