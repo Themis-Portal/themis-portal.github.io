@@ -6372,11 +6372,11 @@ window.addEventListener("error", function (e) {
   const GOT_PT = {
     docomo: { "PI（SIM）": 10, "PI（端末）": 15, "新規（SIM）": 5, "新規（端末）": 8, "機種変更": 10, "契約変更": 3,
       "ドコモ光 1G": 10, "ドコモ光 10G": 15, "home 5G": 5, "ドコモでんき": 5, "dカード": 5, "dカード GOLD U": 10, "dカード GOLD": 10, "dカード PLATINUM": 15 },
-    au: { "MNP（SIM）": 10, "MNP（端末）": 15, "新規（SIM）": 5, "新規（端末）": 8, "機種変更": 10, "UQ→au": 12,
-      "UQ MNP（SIM）": 5, "UQ MNP（端末）": 10, "UQ 新規（SIM）": 5, "UQ 新規（端末）": 8, "UQ 機種変更": 8, "UQ au→UQ（SIM）": 3, "UQ au→UQ（端末）": 6,
+    au: { "MNP（SIM）": 10, "MNP（端末）": 15, "新規（SIM）": 5, "新規（端末）": 8, "機種変更": 10, "UQ→au": 5,
+      "UQ MNP（SIM）": 5, "UQ MNP（端末）": 10, "UQ 新規（SIM）": 5, "UQ 新規（端末）": 8, "UQ 機種変更": 5, "UQ au→UQ（SIM）": 3, "UQ au→UQ（端末）": 5,
       "ひかりプラス 1G": 10, "ひかりプラス 10G": 15, "ホームルーター": 5, "auでんき": 5, "au PAY カード": 5, "au PAY ゴールドカード": 10 },
-    sb: { "MNP（SIM）": 10, "MNP（端末）": 15, "新規（SIM）": 5, "新規（端末）": 8, "機種変更": 10, "YM→SB": 12,
-      "YM MNP（SIM）": 5, "YM MNP（端末）": 10, "YM 新規（SIM）": 5, "YM 新規（端末）": 8, "YM 機種変更": 8, "YM SB→YM（SIM）": 3, "YM SB→YM（端末）": 6,
+    sb: { "MNP（SIM）": 10, "MNP（端末）": 15, "新規（SIM）": 5, "新規（端末）": 8, "機種変更": 10, "YM→SB": 5,
+      "YM MNP（SIM）": 5, "YM MNP（端末）": 10, "YM 新規（SIM）": 5, "YM 新規（端末）": 8, "YM 機種変更": 5, "YM SB→YM（SIM）": 3, "YM SB→YM（端末）": 5,
       "光＋N 1G": 10, "光＋N 10G": 15, "光＋S 1G": 12, "光＋S 2.5G": 15, "光＋S 10G": 20, "ソフトバンクAir": 5, "おうちでんき": 5, "PayPayカード": 5, "PayPayカード ゴールド": 10 },
   };
   const GOT_PT_CATCH = 3;
@@ -7010,7 +7010,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.28.3", APP_DATE = "2026-12-13";
+  const APP_VER = "2.28.4", APP_DATE = "2026-12-13";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
