@@ -2937,7 +2937,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div>
         <div class="date" id="date">—</div>
         <div class="time" id="time">--:--<span class="sec">:--</span></div>
-        <div class="clock-tp">退勤後に稼働実績を出すと <b>+50TP</b> 付与</div>
+        <div class="clock-tp">退勤後に稼働実績を出すと <b>成果ポイント分のTP</b> 付与</div>
         <span class="streak" id="streak" hidden></span>
       </div>
       <div class="clock-side">
@@ -3287,7 +3287,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   <form class="modal" id="res-form" novalidate>
     <h3>今日の稼働実績</h3>
     <p class="hint r-sub" id="r-sub"></p>
-    <p class="r-tp">提出すると <b>+50TP</b><small>（遅刻・早退無し・稼働8時間以上の日）</small></p>
+    <p class="r-tp">提出すると <b>成果ポイント分のTP</b><small>（遅刻・早退無し・稼働8時間以上の日）</small></p>
     <div class="got-box tei-only" id="r-got"></div>
     <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
     <label class="check"><input type="checkbox" id="r-early"> 早退</label>
@@ -4150,7 +4150,7 @@ window.addEventListener("error", function (e) {
     const fx = document.createElement("div");
     fx.className = "tp-fx miss"; fx.setAttribute("role", "alertdialog");
     fx.innerHTML = `<div class="tp-fx-card"><span class="tp-fx-coin">TP</span><h3>${head}</h3><p>${body}</p>` +
-      `<p class="tp-fx-rule">TPがもらえる日：遅刻・早退無し・稼働8時間以上で、稼働実績を提出した日</p>` +
+      `<p class="tp-fx-rule">TPがもらえる日：遅刻・早退無し・稼働8時間以上で、稼働実績を提出した日（成果ポイント分）</p>` +
       `<button type="button" class="btn primary">分かりました</button></div>`;
     document.body.appendChild(fx);
     fx.querySelector("button").onclick = () => fx.remove();
@@ -4167,6 +4167,7 @@ window.addEventListener("error", function (e) {
       // why no TP: shown large the first time the day is judged, then only as a line
       else if (v.why) { if (v.first !== false) { msg("稼働実績を保存しました。"); tpMiss(v.why); } else msg(`稼働実績を保存しました。（この日は${v.why}のため、TPは付きません）`); }
       else if (v.done) msg("稼働実績を保存しました。（この日のTPは受け取り済みです）");
+      else if (v.zero) msg("稼働実績を保存しました。（成果ポイントが0のため、TPは付きません）");
     }).catch(() => {});
   }
   // ランキング: this month's and this year's TP, side by side; a swipe (or the dots) moves between them
@@ -7008,7 +7009,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.27.1", APP_DATE = "2026-12-13";
+  const APP_VER = "2.28.0", APP_DATE = "2026-12-13";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
