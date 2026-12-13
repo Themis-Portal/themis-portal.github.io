@@ -2647,6 +2647,7 @@ body.tei-on .tei-hide { display: none; }
 .got-step b { min-width: 30px; text-align: center; font-family: var(--f-num); font-size: 18px; font-weight: 800; }
 .got-sum { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 14px; font-weight: 700; }
 .got-sum b { font-family: var(--f-num); font-size: 20px; color: #f6d27a; }
+.got-pt { margin-left: 8px; font-size: 12px; font-weight: 700; color: #f6d27a; opacity: .85; white-space: nowrap; }
 .got-car { padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #fff; border: 1px solid rgb(255 255 255 / .4); }
 .got-car.c-docomo { background: linear-gradient(135deg, #ff3d64, #c8002f); } .got-car.c-au { background: linear-gradient(135deg, #ffa057, #f06414); } .got-car.c-sb { background: linear-gradient(135deg, #3a3b45, #000); border-color: #cfd3de; }
 .got-ad { display: grid; gap: 6px; padding: 10px 14px; border-radius: 12px; background: var(--plate); border: 1px solid var(--plate-line); color: var(--plate-ink); margin-bottom: 8px; }
@@ -3287,7 +3288,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   <form class="modal" id="res-form" novalidate>
     <h3>今日の稼働実績</h3>
     <p class="hint r-sub" id="r-sub"></p>
-    <p class="r-tp">提出すると <b>+50TP</b><small>（打刻通り・遅刻、早退無し・稼働8時間以上の日）</small></p>
+    <p class="r-tp">提出すると <b>+50TP</b><small>（遅刻・早退無し・稼働8時間以上の日）</small></p>
     <div class="got-box tei-only" id="r-got"></div>
     <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
     <label class="check"><input type="checkbox" id="r-early"> 早退</label>
@@ -4138,19 +4139,19 @@ window.addEventListener("error", function (e) {
   // no TP for the day: why, in words that ask for the punches next time, in a box that waits for 分かりました
   function tpMiss(why) {
     const w = String(why || "");
-    const [head, body] = w.includes("打刻忘れ")
-      ? ["出勤の打刻が遅れていました", "予定の出勤時間から5分以上たってからの打刻だったため、今日はTPが付きませんでした。<br>現場に着いたら、すぐに「出勤」を押してください。"]
-      : w.includes("打刻がない")
-      ? ["打刻がありませんでした", "出勤・退勤を打刻ボタンで押していなかったため、今日はTPが付きませんでした。<br>次からは、出勤と退勤をアプリのボタンで押してください。"]
+    const [head, body] = w.includes("遅刻") || w.includes("打刻忘れ")
+      ? ["出勤が遅れていました", "予定の出勤時間から5分以上たってからの出勤だったため、今日はTPが付きませんでした。<br>現場に着いたら、すぐに「出勤」を押してください。"]
+      : w.includes("記録がない") || w.includes("打刻がない")
+      ? ["出勤・退勤の記録がありませんでした", "今日はTPが付きませんでした。<br>次からは、出勤と退勤をアプリのボタンで押してください。"]
       : w.includes("早退")
       ? ["早退の日はTPの対象外です", "今日はTPが付きませんでした。<br>また次の稼働で、TPをもらってください。"]
       : w.includes("8時間")
-      ? ["稼働が8時間に届きませんでした", "TPは、打刻した稼働が8時間以上の日に付きます。<br>出勤・退勤は、その場でボタンを押して打刻してください。"]
+      ? ["稼働が8時間に届きませんでした", "TPは、稼働が8時間以上の日に付きます。"]
       : ["今日はTPが付きませんでした", esc(w)];
     const fx = document.createElement("div");
     fx.className = "tp-fx miss"; fx.setAttribute("role", "alertdialog");
     fx.innerHTML = `<div class="tp-fx-card"><span class="tp-fx-coin">TP</span><h3>${head}</h3><p>${body}</p>` +
-      `<p class="tp-fx-rule">TPがもらえる日：打刻通り・遅刻、早退無し・稼働8時間以上で、稼働実績を提出した日</p>` +
+      `<p class="tp-fx-rule">TPがもらえる日：遅刻・早退無し・稼働8時間以上で、稼働実績を提出した日</p>` +
       `<button type="button" class="btn primary">分かりました</button></div>`;
     document.body.appendChild(fx);
     fx.querySelector("button").onclick = () => fx.remove();
@@ -6414,7 +6415,7 @@ window.addEventListener("error", function (e) {
   }
   function gotPaint(box, locked) {
     const g = gotEd, items = gotItems()[g.carrier], has = (v) => g.roles.includes(v);
-    const step = (k, label) => `<div class="got-row"><span>${esc(label || k)}</span><div class="got-step"><button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(label || k)}を1つ減らす">−</button>` +
+    const step = (k, label) => `<div class="got-row"><span>${esc(label || k)}${ptOn() ? `<small class="got-pt num">${gotPts({ [k]: 1 }, g.carrier)}pt</small>` : ""}</span><div class="got-step"><button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(label || k)}を1つ減らす">−</button>` +
       `<b class="num">${g.got[k] || 0}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(label || k)}を1つ増やす">＋</button></div></div>`;
     const lists = g.roles, side = lists.includes(g.side) ? g.side : lists[0], pre = GOT_PRE[side];
     const sum = (v) => gotKeys(g.carrier).reduce((a, [k]) => a + (g.got[GOT_PRE[v] + k] || 0), 0);
@@ -7008,7 +7009,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.24.0", APP_DATE = "2026-12-13";
+  const APP_VER = "2.25.0", APP_DATE = "2026-12-13";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
