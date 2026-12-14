@@ -5215,8 +5215,8 @@ window.addEventListener("error", function (e) {
       <div class="lead">件名：${dg(v.subject)}<br>下記のとおりご請求申し上げます。</div>
       <div class="amount"><span>ご請求金額</span><b>${yen(v.total)}</b><span>${v.taxRate ? "（税込）" : ""}</span></div>
       <table>
-        <thead><tr><th>品目</th><th class="c">数量</th><th class="c">単位</th><th class="r">単価${v.taxRate ? "（税込）" : ""}</th><th class="r">金額${v.taxRate ? "（税込）" : ""}</th></tr></thead>
-        <tbody>${v.lines.map((l) => `<tr><td>${dg(l.name)}</td><td class="c n">${esc(l.qty)}</td><td class="c">${l.unitLabel}</td><td class="r n">${yen(l.price)}</td><td class="r n">${yen(l.amount)}</td></tr>`).join("")}</tbody>
+        <thead><tr><th>品目</th><th class="c">数量</th><th class="r">単価${v.taxRate ? "（税込）" : ""}</th><th class="r">金額${v.taxRate ? "（税込）" : ""}</th></tr></thead>
+        <tbody>${v.lines.map((l) => `<tr><td>${dg(l.name)}</td><td class="c n">${esc(l.qty)}</td><td class="r n">${yen(l.price)}</td><td class="r n">${yen(l.amount)}</td></tr>`).join("")}</tbody>
       </table>
       <div class="sum">
         <div class="taxbox">${v.taxRate ? `<p>${v.taxRate}%対象（税込）　${yen(v.gross)}<br>内消費税　${yen(v.tax)}</p>` : `<p>消費税は含みません。</p>`}${v.whOn ? `<p>源泉徴収税額は（${v.taxRate ? "税込" : ""}合計 ${yen(v.gross)} − 120,000円）× 10.21%で算出しています。</p>` : ""}</div>
@@ -7011,7 +7011,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.28.5", APP_DATE = "2026-12-13";
+  const APP_VER = "2.28.6", APP_DATE = "2026-12-14";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
