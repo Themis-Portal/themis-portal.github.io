@@ -3565,7 +3565,14 @@ window.addEventListener("error", function (e) {
   // Safari ignores autocomplete="off" and offers 連絡先を自動入力 on any field it guesses is a contact
   // detail; it leaves a field alone when its name contains "search"
   const noAutofill = (el) => { el.setAttribute("name", "search_" + (el.id || "field")); el.setAttribute("autocomplete", "off"); };
-  document.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], input:not([type]), textarea').forEach(noAutofill);
+  // 2026-12-16 the owner: no 連絡先を自動入力 anywhere. Fields drawn later (sheets, forms, lists) get the same
+  // when they are added, and any field once it is tapped (the passwords keep their own autocomplete)
+  const AF_SEL = 'input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="url"], input:not([type]), textarea';
+  const afFix = (el) => { if (el.matches?.(AF_SEL) && !String(el.name || "").startsWith("search_")) noAutofill(el); };
+  document.querySelectorAll(AF_SEL).forEach(noAutofill);
+  new MutationObserver((list) => { for (const r of list) for (const n of r.addedNodes) if (n.nodeType === 1) { afFix(n); n.querySelectorAll?.(AF_SEL).forEach(afFix); } })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("focusin", (e) => afFix(e.target), true);
 
   // ---- storage: named documents kept in the Themis spreadsheet through the Apps Script server ----
   // m-YYYY-MM: {days:{}} · state: {openDate} · billing: settings · inv-YYYY-MM: this month's invoice
@@ -7054,7 +7061,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.30.0", APP_DATE = "2026-12-16";
+  const APP_VER = "2.30.1", APP_DATE = "2026-12-16";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
