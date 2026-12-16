@@ -1542,7 +1542,12 @@ button.pcal-c { cursor: pointer; }
 .shifts .shift-today::before, .clock::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: 0; background: linear-gradient(90deg, #9b6bff, #7fe0cf 50%, #9b6bff); box-shadow: 0 0 10px rgb(155 107 255 / .6); }
 .shifts .shift-today.small::before { background: linear-gradient(90deg, #c99a2e, var(--gold) 50%, #c99a2e); box-shadow: 0 0 10px rgb(246 210 122 / .5); }
 .shifts .shift-today.absent::before { background: #e5373d; box-shadow: 0 0 10px rgb(229 55 61 / .6); }
-.clock-tp { margin-top: 4px; font-size: clamp(10px, 3.2vw, 12.5px); color: var(--plate-soft); white-space: nowrap; }
+/* 2026-12-16 the longer 成果ポイント line had pushed the whole card wider than the phone (nowrap): now it breaks
+   between its two halves when the row is too narrow, and the card never grows past its own width */
+.clock { grid-template-columns: minmax(0, 1fr); }
+.clock-top > div:first-child { min-width: 0; }
+.clock-tp { margin-top: 4px; font-size: clamp(10px, 3.2vw, 12.5px); color: var(--plate-soft); line-height: 1.6; }
+.clock-tp-l { white-space: nowrap; }
 .clock-tp b { font-family: var(--f-num); color: var(--gold); font-size: 14px; }
 /* シフト: the calendar alone; 週末 staff go to シフト希望 by the button beside the month */
 #shift-seg { display: none !important; }
@@ -2937,7 +2942,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div>
         <div class="date" id="date">—</div>
         <div class="time" id="time">--:--<span class="sec">:--</span></div>
-        <div class="clock-tp">退勤後に稼働実績を出すと <b>成果ポイント分のTP</b> 付与</div>
+        <div class="clock-tp"><span class="clock-tp-l">退勤後に稼働実績を出すと</span> <span class="clock-tp-l"><b>成果ポイント分のTP</b> 付与</span></div>
         <span class="streak" id="streak" hidden></span>
       </div>
       <div class="clock-side">
@@ -7011,7 +7016,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.28.6", APP_DATE = "2026-12-14";
+  const APP_VER = "2.28.7", APP_DATE = "2026-12-16";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7641,6 +7646,28 @@ window.addEventListener("error", function (e) {
     for (const k of Object.keys(adCache)) if (k !== adKey) delete adCache[k];
     adLoad();
   }
+  // 2026-12-16 the owner: 稼働実績 sent by a member showed on 今日・勤怠 only after 更新 (the read above is kept for as
+  // long as the screen stays open). While one of those two is on screen it is read again every 30 seconds, quietly:
+  // the old one stays until the new one is in, and nothing is redrawn while a box is open or something is being typed
+  const AD_QUIET_MS = 30000;
+  let adQuietOn = false;
+  const adQuietOk = () => document.visibilityState === "visible" && mode === "admin" && !!backend && !!adData &&
+    (adTab === "today" || adTab === "work") && $("ad-dlg").hidden && !document.activeElement?.matches?.("input, textarea, select");
+  setInterval(async () => {
+    if (adQuietOn || !adQuietOk()) return;
+    const key = adKeyNow(), tab = adTab, who = JSON.stringify(adPerson), ym = adMonth.work;
+    adQuietOn = true;
+    try {
+      const d = await adFetch(key, true);
+      delete gotCache[ym];
+      if (key !== adKeyNow() || tab !== adTab || who !== JSON.stringify(adPerson) || !adQuietOk()) return;
+      const y = SC.scrollTop;
+      adData = d; adKey = key;
+      await adLoad();
+      SC.scrollTop = y;
+    } catch (e) { /* the next round tries again */ }
+    finally { adQuietOn = false; }
+  }, AD_QUIET_MS);
   const adRows = (pred) => adData.days.filter(pred);
   const statusOf = (r) => {
     if (!r) return { k: "none", t: "予定なし" };
