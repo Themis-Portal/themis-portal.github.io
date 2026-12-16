@@ -2641,6 +2641,10 @@ body.tei-on .tei-hide { display: none; }
 .got-grp { display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--plate); border: 1px solid var(--plate-line); color: var(--plate-ink); }
 .got-grp > b { font-size: 11px; letter-spacing: .1em; color: #5ff0d0; }
 .got-reg { border-color: rgb(120 180 255 / .45); } .got-reg > b { color: #9cc9ff; }
+.got-other { border-color: rgb(255 255 255 / .22); } .got-other > b { color: #d9d2f5; }
+.got-add { display: flex; gap: 6px; margin-top: 6px; } .got-add input { flex: 1; min-width: 0; font-size: 16px; }
+.got-add .btn { flex: none; padding: 0 14px; }
+.got-x { margin-left: 6px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--plate-line); background: none; color: var(--plate-soft); font-size: 12px; line-height: 1; padding: 0; }
 .got-catch { border-color: rgb(246 210 122 / .35); } .got-catch > b { color: #f6d27a; }
 .tei-face.three { grid-template-columns: repeat(3, 1fr); } .tei-face.three button { padding: 9px 4px; font-size: 12.5px; }
 .got-ad-l > i { font-style: normal; font-size: 11px; font-weight: 800; color: var(--plate-soft); flex-basis: 100%; margin-top: 2px; }
@@ -6384,7 +6388,7 @@ window.addEventListener("error", function (e) {
       "YM MNP（SIM）": 5, "YM MNP（端末）": 10, "YM 新規（SIM）": 5, "YM 新規（端末）": 8, "YM 機種変更": 5, "YM SB→YM（SIM）": 3, "YM SB→YM（端末）": 5,
       "光＋N（1ギガ）": 10, "光＋N（10ギガ）": 15, "光＋S（1ギガ／2.5ギガ／10ギガ）": 20, "ソフトバンクAir": 5, "おうちでんき": 5, "PayPayカード": 5, "PayPayカード ゴールド": 10 },
   };
-  const GOT_PT_CATCH = 3;
+  const GOT_PT_CATCH = 3, GOT_PT_OTHER = 3;   // その他商材: 3 each for now (the owner, 2026-12-16)
   // the items before 2026-12-13 (no SIM / 端末, no 1G / 10G) are read as their SIM / 1G item
   const GOT_OLD = { "PI（乗り換え）": "PI（SIM）", "MNP（乗り換え）": "MNP（SIM）", "新規": "新規（SIM）", "ドコモ光": "ドコモ光 1G",
     "ひかりプラス": "ひかりプラス 1G", "ソフトバンク光": "光＋N（1ギガ）", "ソフトバンク光 1G": "光＋N（1ギガ）", "ソフトバンク光 10G": "光＋N（10ギガ）", "au→UQ": "au→UQ（SIM）", "SB→YM": "SB→YM（SIM）", "乗りかえ": "MNP（SIM）", "Air": "ソフトバンクAir",
@@ -6402,6 +6406,7 @@ window.addEventListener("error", function (e) {
   const gotPts = (got, carrier) => Object.entries(gotNew(got)).reduce((a, [k, n]) => {
     if (!(n > 0) || k === "着座") return a;
     if (k.startsWith("キャッチ:")) return a + GOT_PT_CATCH * n;
+    if (k.startsWith("その他:")) return a + GOT_PT_OTHER * n;
     const item = k.replace(/^登録:/, ""), t = GOT_PT[carrier] || {};
     const pt = item in t ? t[item] : Object.values(GOT_PT).find((x) => item in x)?.[item] || 0;
     return a + pt * n;
@@ -6413,12 +6418,18 @@ window.addEventListener("error", function (e) {
   const gotOn = () => document.body.classList.contains("tei-on");
   const GOT_ROLES = [["catch", "キャッチ"], ["close", "クローズ"], ["reg", "登録"]];
   const gotRoles = (v) => (Array.isArray(v) ? v : String(v || "").split(",")).filter((x) => GOT_ROLES.some(([k]) => k === x));
+  // 2026-12-16 (栗田さんの声): その他商材, free names for any carrier, GOT_PT_OTHER each, kept apart from the roles as "その他:<name>"
+  const GOT_OTHER = "その他:";
+  const isOther = (k) => k.startsWith(GOT_OTHER);
+  const otherRecent = () => { try { return JSON.parse(localStorage.getItem("tc_other") || "[]").filter((x) => typeof x === "string").slice(0, 8); } catch (e) { return []; } };
+  const otherKeep = (list) => { try { localStorage.setItem("tc_other", JSON.stringify(list.slice(0, 8))); } catch (e) {} };
   let gotEd = null;
   function gotStart(r, carrier) {
     let roles = gotRoles(r?.roles || r?.role);
     if (!roles.length) try { roles = gotRoles(localStorage.getItem("tc_role")); } catch (e) {}
     gotEd = { roles: roles.length ? roles : ["close"], carrier: r?.carrier || carrier || "", got: ptOn() ? gotNew(r?.got) : { ...(r?.got || {}) } };
     gotEd.side = gotEd.roles[0];
+    gotEd.others = [...new Set([...Object.keys(r?.got || {}).filter(isOther).map((k) => k.slice(GOT_OTHER.length)), ...otherRecent()])];
   }
   function gotPaint(box, locked) {
     const g = gotEd, items = gotItems()[g.carrier], has = (v) => g.roles.includes(v);
@@ -6427,12 +6438,19 @@ window.addEventListener("error", function (e) {
     const lists = g.roles, side = lists.includes(g.side) ? g.side : lists[0], pre = GOT_PRE[side];
     const sum = (v) => gotKeys(g.carrier).reduce((a, [k]) => a + (g.got[GOT_PRE[v] + k] || 0), 0);
     const sums = GOT_ROLES.filter(([v]) => has(v)).map(([v, t]) => `${t} <b class="num">${sum(v)}</b>件`);
+    const oSum = (g.others || []).reduce((a, o) => a + (g.got[GOT_OTHER + o] || 0), 0);
+    if (oSum) sums.push(`その他 <b class="num">${oSum}</b>件`);
     box.innerHTML = `<div class="chips got-role" role="group" aria-label="今日の役割（いくつでも）">` + GOT_ROLES.map(([v, t]) =>
         `<button type="button" class="chip" data-role="${v}" aria-pressed="${has(v)}">${t}</button>`).join("") + `</div>` +
       (items ? (lists.length > 1 ? `<div class="tei-face${lists.length > 2 ? " three" : ""}" role="tablist">` + GOT_ROLES.filter(([v]) => has(v)).map(([v]) =>
           `<button type="button" role="tab" data-gside="${v}" aria-selected="${side === v}">${GOT_TAB[v]}</button>`).join("") + `</div>` : "") +
           items.map(([h, ks, p]) => `<div class="got-grp got-${side}"><b>${side === "close" ? h : GOT_ROLES.find(([v]) => v === side)[1] + "・" + h}</b>` +
-            ks.map((k) => step(pre + (p ? p + " " + k : k), k)).join("") + `</div>`).join("")
+            ks.map((k) => step(pre + (p ? p + " " + k : k), k)).join("") + `</div>`).join("") +
+          `<div class="got-grp got-other"><b>その他商材</b>` + g.others.map((o) => {
+            const k = GOT_OTHER + o, n = g.got[k] || 0;
+            return `<div class="got-row"><span>${esc(o)}${ptOn() ? `<small class="got-pt num">${GOT_PT_OTHER}pt</small>` : ""}${n ? "" : `<button type="button" class="got-x" data-gx="${esc(o)}" aria-label="${esc(o)}を一覧から消す">×</button>`}</span><div class="got-step">` +
+              `<button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(o)}を1つ減らす">−</button><b class="num">${n}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(o)}を1つ増やす">＋</button></div></div>`;
+          }).join("") + `<div class="got-add"><input type="text" id="got-oname" maxlength="30" placeholder="商材の名前（例：ウォーターサーバー）" aria-label="その他商材の名前"><button type="button" class="btn" id="got-oadd">追加</button></div></div>`
         : `<p class="hint">この日の会社を選んでください。</p><div class="chips">` + Object.entries(GOT_CAR).map(([v, t]) => `<button type="button" class="chip" data-gcar="${v}">${t}</button>`).join("") + `</div>`) +
       `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items && ptOn() ? `　ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b>` : ""}</p>`;
     for (const b of box.querySelectorAll("[data-gk]")) b.onclick = () => { const k = b.dataset.gk; g.got[k] = Math.max(0, Math.min(99, (g.got[k] || 0) + Number(b.dataset.d))); gotPaint(box); };
@@ -6445,6 +6463,25 @@ window.addEventListener("error", function (e) {
       gotPaint(box);
     };
     for (const b of box.querySelectorAll("[data-gside]")) b.onclick = () => { g.side = b.dataset.gside; gotPaint(box); };
+    const oadd = box.querySelector("#got-oadd");
+    if (oadd) {
+      const add = () => {
+        const o = box.querySelector("#got-oname").value.replace(/\s+/g, " ").trim().slice(0, 30);
+        if (!o) { box.querySelector("#got-oname").focus(); return; }
+        if (!g.others.includes(o)) g.others.push(o);
+        g.got[GOT_OTHER + o] = Math.min(99, (g.got[GOT_OTHER + o] || 0) + 1);
+        otherKeep([o, ...otherRecent().filter((x) => x !== o)]);
+        gotPaint(box);
+      };
+      oadd.onclick = add;
+      box.querySelector("#got-oname").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } };
+    }
+    for (const b of box.querySelectorAll("[data-gx]")) b.onclick = () => {
+      const o = b.dataset.gx;
+      g.others = g.others.filter((x) => x !== o); delete g.got[GOT_OTHER + o];
+      otherKeep(otherRecent().filter((x) => x !== o));
+      gotPaint(box);
+    };
     for (const b of box.querySelectorAll("[data-gcar]")) b.onclick = () => { g.carrier = b.dataset.gcar; gotPaint(box, locked); };
     lock(box, !!locked);
     // which list is shown can change while locked too (it only looks)
@@ -6455,6 +6492,7 @@ window.addEventListener("error", function (e) {
     const g = gotEd, ks = gotKeys(g.carrier).map(([k]) => k);
     const keys = GOT_ROLES.filter(([v]) => g.roles.includes(v)).flatMap(([v]) => ks.map((k) => GOT_PRE[v] + k));
     r.got = Object.fromEntries(keys.map((k) => [k, g.got[k] || 0]));
+    for (const o of g.others || []) if (g.got[GOT_OTHER + o] > 0) r.got[GOT_OTHER + o] = g.got[GOT_OTHER + o];
     r.roles = g.roles;
     delete r.role;
     if (g.carrier) r.carrier = g.carrier;
@@ -7016,7 +7054,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.29.0", APP_DATE = "2026-12-16";
+  const APP_VER = "2.30.0", APP_DATE = "2026-12-16";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7863,7 +7901,7 @@ window.addEventListener("error", function (e) {
         const k = adPerson.day.startsWith(ym) ? adPerson.day : sel;
         if (wkGot[k]) { $("pcal-detail").innerHTML = dayDetail(k, rows[k]); bindPlan(m, rows); }
         const p = gotParts(x.got), [, mo] = ym.split("-").map(Number);
-        $("wk-got").innerHTML = `<h3 class="ad-grp">${mo}月の総実績</h3><div class="got-ad got-day"><div class="got-ad-h"><b>${x.days}日</b><span>提出した日・キャッチ ${p.c}・クローズ ${p.cl}・登録 ${p.r}</span>` +
+        $("wk-got").innerHTML = `<h3 class="ad-grp">${mo}月の総実績</h3><div class="got-ad got-day"><div class="got-ad-h"><b>${x.days}日</b><span>提出した日・キャッチ ${p.c}・クローズ ${p.cl}・登録 ${p.r}${p.o ? `・その他 ${p.o}` : ""}</span>` +
           `<b class="num">${gotTot(x.got)}件${ptOn() ? `・${gotMonthPts(x)}pt` : ""}</b></div>${gotLines(x.got)}</div>`;
       }).catch(() => {});
       for (const b of $("ad-body").querySelectorAll(".pcal-c[data-day]")) b.onclick = () => {
@@ -8867,9 +8905,9 @@ window.addEventListener("error", function (e) {
   function gotLines(g) {
     const part = (f) => Object.entries(g).filter(([k, n]) => n > 0 && f(k));
     const row = (h, list) => list.length ? `<i>${h} ${list.reduce((a, [k, n]) => a + (k === "着座" ? 0 : n), 0)}件</i>` +
-      list.map(([k, n]) => `<span>${esc(k.replace(/^(キャッチ|登録):/, ""))} <b class="num">${n}</b></span>`).join("") : "";
-    return `<div class="got-ad-l">${row("キャッチ", part((k) => k === "着座" || k.startsWith("キャッチ:"))) + row("クローズ", part((k) => k !== "着座" && !/^(キャッチ|登録):/.test(k))) +
-      row("登録", part((k) => k.startsWith("登録:"))) || `<span class="muted">0件</span>`}</div>`;
+      list.map(([k, n]) => `<span>${esc(k.replace(/^(キャッチ|登録|その他):/, ""))} <b class="num">${n}</b></span>`).join("") : "";
+    return `<div class="got-ad-l">${row("キャッチ", part((k) => k === "着座" || k.startsWith("キャッチ:"))) + row("クローズ", part((k) => k !== "着座" && !/^(キャッチ|登録|その他):/.test(k))) +
+      row("登録", part((k) => k.startsWith("登録:"))) + row("その他商材", part((k) => k.startsWith("その他:"))) || `<span class="muted">0件</span>`}</div>`;
   }
   // 今日の成果 in 勤怠 (2026-11-08: the 成果 tab was folded in): the month's read (api_adminGot) is kept per month;
   // the list cards get each person's count, a person's calendar marks each day's count, a tapped day shows its
@@ -8878,8 +8916,8 @@ window.addEventListener("error", function (e) {
   const gotFetch = (ym) => gotCache[ym] || (gotCache[ym] = call("api_adminGot", ym).then((s) => JSON.parse(s)).catch((e) => { delete gotCache[ym]; throw e; }));
   const gotTot = (g) => Object.entries(g || {}).reduce((a, [k, n]) => a + (k === "着座" ? 0 : n), 0);
   const gotParts = (g) => {
-    const s = { c: 0, cl: 0, r: 0 };
-    for (const [k, n] of Object.entries(g || {})) if (k !== "着座") s[k.startsWith("キャッチ:") ? "c" : k.startsWith("登録:") ? "r" : "cl"] += n;
+    const s = { c: 0, cl: 0, r: 0, o: 0 };
+    for (const [k, n] of Object.entries(g || {})) if (k !== "着座") s[k.startsWith("キャッチ:") ? "c" : k.startsWith("登録:") ? "r" : k.startsWith("その他:") ? "o" : "cl"] += n;
     return s;
   };
   // one day's 成果 in a box (the 勤怠 day detail and the 成果 calendar)
