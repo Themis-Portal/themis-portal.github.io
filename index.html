@@ -7061,7 +7061,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.30.1", APP_DATE = "2026-12-16";
+  const APP_VER = "2.30.2", APP_DATE = "2026-12-18";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7704,8 +7704,10 @@ window.addEventListener("error", function (e) {
     const key = adKeyNow(), tab = adTab, who = JSON.stringify(adPerson), ym = adMonth.work;
     adQuietOn = true;
     try {
-      const d = await adFetch(key, true);
-      delete gotCache[ym];
+      // 2026-12-18 the owner: 実績 came and went every 30 seconds. The redraw went out before the month's 実績 was read
+      // again, so they were gone until that read came in. Both are read first now, and the redraw uses them at once
+      const [d, g] = await Promise.all([adFetch(key, true), call("api_adminGot", ym).then((s) => JSON.parse(s)).catch(() => null)]);
+      if (g) gotCache[ym] = Promise.resolve(g);
       if (key !== adKeyNow() || tab !== adTab || who !== JSON.stringify(adPerson) || !adQuietOk()) return;
       const y = SC.scrollTop;
       adData = d; adKey = key;
