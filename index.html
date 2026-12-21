@@ -375,6 +375,7 @@ label.check { -webkit-tap-highlight-color: transparent; }
 .f textarea { resize: vertical; min-height: 64px; }
 .f input[type="number"], .f input[type="date"], #i-no { font-family: var(--f-num); }
 /* a tick box reacts on the box and its words only, not on the empty space beside them */
+.early-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 .check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; width: fit-content; max-width: 100%; justify-self: start; cursor: pointer; }
 .who-tag { display: inline-block; vertical-align: .15em; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; border: 1px solid currentColor; }
 .who-tag.full { color: var(--accent); }
@@ -3314,10 +3315,9 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <p class="hint wide pl-f" id="f-lockn" hidden>打刻した出勤の時間は、退勤すると修正できます。</p>
       <div class="chips wide pl-f pl-t" id="plan-chips" role="group" aria-label="よく使う時間"></div>
       <div class="work-now wide pl-f" id="f-work" aria-live="polite"></div>
-      <label class="check wide pl-f" id="f-early-box"><input type="checkbox" id="f-early"> 早退</label>
-      <label class="f wide pl-f" id="f-early-wrap" hidden>早退理由<input type="text" id="f-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
-      <label class="check wide pl-f" id="f-adjust-box"><input type="checkbox" id="f-adjust"> 残業調整（店舗の指示で遅刻・早退）</label>
-      <div class="sec wide sec-row"><span>交通機関</span><button type="button" class="tool fold-btn" id="f-trtoggle" aria-expanded="false" aria-label="開く"></button></div>
+      <div class="early-row wide" id="f-early-box"><label class="check"><input type="checkbox" id="f-early"> 早退</label><label class="check" id="f-adjust-box" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="f-adjust"> 残調</label></div>
+      <label class="f wide" id="f-early-wrap" hidden>早退理由<input type="text" id="f-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
+     <div class="sec wide sec-row"><span>交通機関</span><button type="button" class="tool fold-btn" id="f-trtoggle" aria-expanded="false" aria-label="開く"></button></div>
       <p class="foldsum wide" id="f-trsum"></p>
       <div class="f wide tr-f">交通機関（複数選べます）<div class="chips" id="f-transport" role="group" aria-label="交通機関"></div></div>
       <label class="f wide tr-f" id="f-ride-wrap" hidden>誰の車に同乗しましたか<input type="text" id="f-ride" maxlength="40" placeholder="例：山田 太郎"></label>
@@ -3354,10 +3354,9 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <p class="r-tp">提出すると <b>成果ポイント分のTP</b><small>（遅刻・早退無し・稼働8時間以上の日。残業調整の日も付きます）</small></p>
     <div class="got-box tei-only" id="r-got"></div>
     <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
-    <label class="check"><input type="checkbox" id="r-early"> 早退</label>
+    <div class="early-row"><label class="check"><input type="checkbox" id="r-early"> 早退</label><label class="check" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="r-adjust"> 残調</label></div>
     <label class="f" id="r-early-wrap" hidden>早退理由<input type="text" id="r-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
-    <label class="check"><input type="checkbox" id="r-adjust"> 残業調整（店舗の指示で遅刻・早退）</label>
-    <div class="modal-actions">
+   <div class="modal-actions">
       <span></span>
       <div>
         <button type="button" class="btn" id="r-skip">あとで入力</button>
@@ -6408,8 +6407,7 @@ window.addEventListener("error", function (e) {
     $("f-adjust").checked = !!r?.adjust;
     // 早退 and 実働 belong to a day that is over: clocked out, a past day, or a plan whose time has passed
     $("f-early-box").hidden = !(r?.out || actual.out || (eff?.fromPlan && eff.out));
-    $("f-adjust-box").hidden = $("f-early-box").hidden;
-    syncEarly();
+   syncEarly();
     // a new day starts from the last store and route entered, since most shifts repeat
     const last = doc("billing").lastShift || {}, src = r || last;
     $("f-store").value = src.store || "";
@@ -7302,7 +7300,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.39.0", APP_DATE = "2026-12-21";
+  const APP_VER = "2.39.1", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
