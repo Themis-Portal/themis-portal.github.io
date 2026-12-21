@@ -1645,6 +1645,11 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .lr-pick button { min-height: 36px; border: 0; border-radius: 8px; background: #fff; color: #1d1530; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
 .lr-pick button + button { background: var(--c); color: #fff; }
 .lr-item:has(.lr-pick:not([hidden])) .lr-sl { visibility: hidden; }
+/* 2026-12-21 the owner: a tap makes the card big (the whole row) first, and 動画 / スライド is chosen there */
+.lr-item.lr-big { grid-column: 1 / -1; }
+.lr-big .lr-pick { gap: 10px; padding: 14px clamp(16px, 12%, 80px); background: rgb(14 10 24 / .82); }
+.lr-big .lr-pick button { min-height: 46px; font-size: 15px; border-radius: 10px; }
+.lr-pick-t { margin: 0 0 2px; text-align: center; font-size: 15px; font-weight: 900; line-height: 1.35; color: #fff; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .got-ptsum { white-space: nowrap; }
 .sl-view { position: fixed; inset: 0; z-index: 9200; background: #0b0910; color: #fff; display: grid; grid-template-rows: auto 1fr auto; overscroll-behavior: contain;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
@@ -1676,6 +1681,17 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .sl-full .sl-bar, .sl-full .sl-foot { display: none; }
 .sl-big { position: absolute; left: calc(var(--gx, 0px) + 8px); top: calc(var(--gy, 0px) + 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; cursor: pointer; }
 .sl-prev { left: 6px; } .sl-next { right: 6px; }
+/* 2026-12-21 the owner: held wide, the shrink mark shows every slide small (the app cannot turn the phone back upright) */
+.sl-grid { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #0b0910; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+.sl-grid[hidden] { display: none; }
+.sl-grid-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px 8px; }
+.sl-grid-top b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-grid-top button { flex: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: #1a1424; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.sl-grid-list { overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-content: start; padding: 2px 14px 16px; }
+.sl-grid-list button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #100d16; cursor: pointer; }
+.sl-grid-list button.on { border-color: #fff; }
+.sl-grid-list img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.sl-grid-list span { position: absolute; left: 5px; top: 5px; padding: 1px 6px; border-radius: 5px; background: rgb(0 0 0 / .6); color: #fff; font-size: 11px; font-weight: 700; }
 .sl-foot { display: flex; gap: 8px; padding: 8px 12px 12px; }
 .sl-foot button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .sl-foot #sl-x { background: #fff; color: #1a1424; }
@@ -3855,18 +3871,20 @@ window.addEventListener("error", function (e) {
         `<div class="lr-item" data-lr="${f}"${n ? ` data-sl="${n}"` : ""}><button type="button" class="lr-thumb" aria-label="${esc(t)}${n ? "を開く" : "を再生"}"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
         (n ? `<span class="lr-sl">動画・スライド</span>` : "") +
         `<i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button>` +
-        (n ? `<div class="lr-pick" hidden><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button></div>` : "") + `</div>`).join("") + `</div>`;
+        (n ? `<div class="lr-pick" hidden><p class="lr-pick-t">${lrTitle(t)}</p><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button></div>` : "") + `</div>`).join("") + `</div>`;
     lrOpen = null;
     // a cover with slides asks which one first; a tap on the dark space around the two buttons puts the question away
     for (const b of $("lr-body").querySelectorAll(".lr-thumb")) b.onclick = () => {
       const it = b.closest(".lr-item"), pk = it.querySelector(".lr-pick");
       if (!pk) { lrPlay(it); return; }
-      for (const o of $("lr-body").querySelectorAll(".lr-pick")) if (o !== pk) o.hidden = true;
-      pk.hidden = false;
+      lrStop();
+      for (const o of $("lr-body").querySelectorAll(".lr-pick")) if (o !== pk) { o.hidden = true; o.closest(".lr-item").classList.remove("lr-big"); }
+      it.classList.add("lr-big"); pk.hidden = false;
+      it.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
     for (const pk of $("lr-body").querySelectorAll(".lr-pick")) pk.onclick = (e) => {
       const a = e.target.closest("button")?.dataset.a, it = pk.closest(".lr-item");
-      pk.hidden = true;
+      pk.hidden = true; it.classList.remove("lr-big");
       if (a === "v") lrPlay(it);
       if (a === "s") { lrStop(); lrSlides(it.dataset.lr, +it.dataset.sl); }
     };
@@ -3911,13 +3929,16 @@ window.addEventListener("error", function (e) {
       `<div class="sl-stage" id="sl-stage"><div class="sl-track" id="sl-track"></div>` +
       `<button type="button" class="sl-arrow sl-prev" id="sl-prev" aria-label="前のスライド">‹</button><button type="button" class="sl-arrow sl-next" id="sl-next" aria-label="次のスライド">›</button>` +
       `<button type="button" class="sl-big" id="sl-rot"></button></div>` +
-      `<div class="sl-foot"><button type="button" id="sl-x">閉じる</button></div>`;
+      `<div class="sl-foot"><button type="button" id="sl-x">閉じる</button></div>` +
+      `<div class="sl-grid" id="sl-grid" hidden><div class="sl-grid-top"><b>スライドの一覧</b><button type="button" id="sl-gx">閉じる</button></div><div class="sl-grid-list" id="sl-grid-list"></div></div>`;
     document.body.appendChild(v);
     $("sl-prev").onclick = () => slGo(SL.i - 1);
     $("sl-next").onclick = () => slGo(SL.i + 1);
     $("sl-x").onclick = slClose;
+    $("sl-gx").onclick = slClose;
+    $("sl-grid-list").onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; slGrid(false); slGo(Number(b.dataset.i), true); };
     // held wide by hand, the mark closes (the phone itself is what was turned)
-    $("sl-rot").onclick = () => { if (!SL.rot && (slLand() || SL.tilt)) { slClose(); return; } SL.rot = !SL.rot; slFit(); if (slPC()) slPcBig(SL.rot); };
+    $("sl-rot").onclick = () => { if (!SL.rot && (slLand() || SL.tilt)) { slGrid(true); return; } SL.rot = !SL.rot; slFit(); if (slPC()) slPcBig(SL.rot); };
     // an iPhone tells the new size late after turning: fit again a little later too
     // an iPhone turned wide can leave the page zoomed out (small): put the scale back to 1 after the turn
     const unzoom = () => { const m = document.querySelector('meta[name="viewport"]'); if (!m || /maximum-scale=5/.test(m.content)) return; const c = m.content; m.content = c.replace("minimum-scale=1,", "minimum-scale=1.0,"); setTimeout(() => { m.content = c; }, 120); };
@@ -3937,9 +3958,17 @@ window.addEventListener("error", function (e) {
     Object.assign(SL, { f, n, i: 0 });
     $("sl-h").textContent = t;
     $("sl-track").innerHTML = Array.from({ length: n }, (_, i) => `<div class="sl-cell"><img class="sl-page" alt="スライド ${i + 1}" width="1600" height="900" draggable="false" data-src="${LR_BASE}${f}-s/${String(i + 1).padStart(2, "0")}.jpg"></div>`).join("");
-    v.hidden = false; SL.tilt = 0; slFit(); slGo(0, true); slTiltOn();
+    slGrid(false); v.hidden = false; SL.tilt = 0; slFit(); slGo(0, true); slTiltOn();
   }
-  function slClose() { const v = $("sl-view"); if (!v) return; if (slPC()) slPcBig(false); v.hidden = true; $("sl-track").innerHTML = ""; SL.rot = false; SL.tilt = 0; slTiltOff(); slFit(); }
+  // every slide small; tap one to see it big again
+  function slGrid(on) {
+    const g = $("sl-grid"); if (!g) return;
+    if (on) {
+      $("sl-grid-list").innerHTML = Array.from({ length: SL.n }, (_, i) => `<button type="button" data-i="${i}"${i === SL.i ? ' class="on"' : ""} aria-label="スライド ${i + 1}"><img alt="" loading="lazy" width="160" height="90" draggable="false" src="${LR_BASE}${SL.f}-s/${String(i + 1).padStart(2, "0")}.jpg"><span>${i + 1}</span></button>`).join("");
+      g.hidden = false; g.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+    } else { g.hidden = true; $("sl-grid-list").innerHTML = ""; }
+  }
+  function slClose() { const v = $("sl-view"); if (!v) return; slGrid(false); if (slPC()) slPcBig(false); v.hidden = true; $("sl-track").innerHTML = ""; SL.rot = false; SL.tilt = 0; slTiltOff(); slFit(); }
   // 2026-12-21 the owner: a phone tilted sideways shows the slide full. The app keeps the screen upright (the manifest
   // says portrait), so the page does not turn by itself: the phone's gravity says how it is held. tilt 1: the top to
   // the left (the viewer turned a quarter clockwise), -1: the top to the right, 0: upright. iPhone asks once
@@ -3977,7 +4006,7 @@ window.addEventListener("error", function (e) {
     v.classList.toggle("sl-rot", slTurned() && slDir() === 1); v.classList.toggle("sl-rot2", slTurned() && slDir() === -1);
     v.classList.toggle("sl-full", SL.rot || !!SL.tilt || slLand());
     v.style.setProperty("--sw", innerWidth + "px"); v.style.setProperty("--sh", innerHeight + "px");
-    const r = $("sl-rot"), full = SL.rot || !!SL.tilt || slLand(); r.innerHTML = full ? SL_SMALL : SL_BIG; r.setAttribute("aria-label", SL.rot ? (slPC() ? "もとの大きさにもどす" : "縦画面にもどす") : full ? "閉じる" : slPC() ? "大きく見る" : "横画面で大きく見る");
+    const r = $("sl-rot"), full = SL.rot || !!SL.tilt || slLand(); r.innerHTML = full ? SL_SMALL : SL_BIG; r.setAttribute("aria-label", SL.rot ? (slPC() ? "もとの大きさにもどす" : "縦画面にもどす") : full ? "スライドの一覧" : slPC() ? "大きく見る" : "横画面で大きく見る");
     // the mark sits on the slide's upper left corner (the slide is 16:9, in the middle of the stage)
     const st = $("sl-stage"), w = st.clientWidth, h = st.clientHeight, sh = Math.min(h, w * 9 / 16), sw = sh * 16 / 9;
     st.style.setProperty("--gx", (w - sw) / 2 + "px"); st.style.setProperty("--gy", (h - sh) / 2 + "px");
@@ -7309,7 +7338,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.39.4", APP_DATE = "2026-12-21";
+  const APP_VER = "2.41.0", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
