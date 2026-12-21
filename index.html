@@ -1668,6 +1668,9 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .sl-arrow[hidden] { display: none; }
 /* 横画面: only the slide, as big as it goes */
 .sl-view.sl-full { grid-template-rows: 1fr; }
+/* 2026-12-21: wide, the slide goes from the top to the bottom edge (the home bar may lie over its bottom a little); the
+   notch side keeps its room */
+.sl-view.sl-full { padding-top: 0; padding-bottom: 0; }
 /* nothing past the screen's edge while the slides are open (an iPhone zooms out to show it after a turn) */
 html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overflow: hidden; }
 .sl-full .sl-bar, .sl-full .sl-foot { display: none; }
@@ -7306,7 +7309,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.39.3", APP_DATE = "2026-12-21";
+  const APP_VER = "2.39.4", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
