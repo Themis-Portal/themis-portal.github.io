@@ -1654,14 +1654,14 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .sl-bar span { flex: none; font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; }
 .sl-stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .sl-track { display: flex; height: 100%; transition: transform .28s ease; will-change: transform; }
-.sl-cell { flex: 0 0 100%; display: grid; place-items: start center; overflow: hidden; }
+.sl-cell { flex: 0 0 100%; display: grid; place-items: center; overflow: hidden; }
 .sl-page { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #100d16; -webkit-user-drag: none; pointer-events: none; }
-.sl-arrow { position: absolute; top: var(--ay, 50%); transform: translateY(-50%); width: 40px; height: 56px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
-.sl-arrow[hidden], .sl-zoomed .sl-arrow { display: none; }
+.sl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 56px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.sl-arrow[hidden] { display: none; }
+.sl-big { position: absolute; right: calc(var(--gx, 0px) + 8px); bottom: calc(var(--gy, 0px) + 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; cursor: pointer; }
 .sl-prev { left: 6px; } .sl-next { right: 6px; }
 .sl-foot { display: flex; gap: 8px; padding: 8px 12px 12px; }
 .sl-foot button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-.sl-foot #sl-out, .sl-foot #sl-in { flex: 0 0 52px; font-size: 22px; }
 .sl-foot #sl-x { background: #fff; color: #1a1424; }
 #p-train { display: grid; gap: 12px; }
 #p-train[hidden] { display: none; }
@@ -3861,23 +3861,23 @@ window.addEventListener("error", function (e) {
     if (t) t.hidden = false;
     it.classList.remove("lr-on");
   }
-  // the slides open full screen, one at a time: a swipe (or ‹ ›) turns the page, two fingers / a double tap / ＋ zoom in,
-  // and 横画面 turns the whole viewer sideways (the app itself stays upright, so the phone is simply turned)
-  const SL = { f: "", n: 0, i: 0, s: 1, tx: 0, ty: 0, rot: false };
+  // the slides open full screen, one at a time, in the middle: a swipe (or ‹ ›) turns the page,
+  // and the mark on the slide turns the whole viewer sideways (the app itself stays upright, so the phone is simply turned)
+  const SL = { f: "", n: 0, i: 0, rot: false };
+  const SL_BIG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+  const SL_SMALL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"/></svg>';
   function slEl() {
     let v = $("sl-view");
     if (v) return v;
     v = document.createElement("div"); v.id = "sl-view"; v.className = "sl-view"; v.hidden = true;
     v.innerHTML = `<div class="sl-bar"><b id="sl-h"></b><span id="sl-n"></span></div>` +
       `<div class="sl-stage" id="sl-stage"><div class="sl-track" id="sl-track"></div>` +
-      `<button type="button" class="sl-arrow sl-prev" id="sl-prev" aria-label="前のスライド">‹</button><button type="button" class="sl-arrow sl-next" id="sl-next" aria-label="次のスライド">›</button></div>` +
-      `<div class="sl-foot"><button type="button" id="sl-out" aria-label="小さくする">−</button><button type="button" id="sl-in" aria-label="大きくする">＋</button>` +
-      `<button type="button" id="sl-rot">横画面</button><button type="button" id="sl-x">閉じる</button></div>`;
+      `<button type="button" class="sl-arrow sl-prev" id="sl-prev" aria-label="前のスライド">‹</button><button type="button" class="sl-arrow sl-next" id="sl-next" aria-label="次のスライド">›</button>` +
+      `<button type="button" class="sl-big" id="sl-rot"></button></div>` +
+      `<div class="sl-foot"><button type="button" id="sl-x">閉じる</button></div>`;
     document.body.appendChild(v);
     $("sl-prev").onclick = () => slGo(SL.i - 1);
     $("sl-next").onclick = () => slGo(SL.i + 1);
-    $("sl-in").onclick = () => slZoom(SL.s * 1.6);
-    $("sl-out").onclick = () => slZoom(SL.s / 1.6);
     $("sl-x").onclick = slClose;
     $("sl-rot").onclick = () => { SL.rot = !SL.rot; slFit(); };
     addEventListener("resize", () => { if (!v.hidden) slFit(); });
@@ -3903,13 +3903,13 @@ window.addEventListener("error", function (e) {
     const v = $("sl-view"); if (!v) return;
     v.classList.toggle("sl-rot", slTurned());
     v.style.setProperty("--sw", innerWidth + "px"); v.style.setProperty("--sh", innerHeight + "px");
-    $("sl-rot").textContent = SL.rot ? "縦画面" : "横画面";
-    const st = $("sl-stage"); st.style.setProperty("--ay", Math.min(st.clientHeight, st.clientWidth * 9 / 16) / 2 + "px");
-    slZoom(1);
+    const r = $("sl-rot"); r.innerHTML = SL.rot ? SL_SMALL : SL_BIG; r.setAttribute("aria-label", SL.rot ? "縦画面にもどす" : "横画面で大きく見る");
+    // the mark sits on the slide's lower right corner (the slide is 16:9, in the middle of the stage)
+    const st = $("sl-stage"), w = st.clientWidth, h = st.clientHeight, sh = Math.min(h, w * 9 / 16), sw = sh * 16 / 9;
+    st.style.setProperty("--gx", (w - sw) / 2 + "px"); st.style.setProperty("--gy", (h - sh) / 2 + "px");
   }
   function slGo(k, now) {
     k = Math.max(0, Math.min(SL.n - 1, k));
-    if (k !== SL.i) slZoom(1);
     SL.i = k;
     const imgs = $("sl-track").children;
     for (let j = k - 1; j <= k + 1; j++) { const im = imgs[j]?.firstChild; if (im && !im.src) im.src = im.dataset.src; }
@@ -3917,85 +3917,24 @@ window.addEventListener("error", function (e) {
     $("sl-n").textContent = `${k + 1} / ${SL.n}`;
     $("sl-prev").hidden = k === 0; $("sl-next").hidden = k === SL.n - 1;
   }
-  // the zoom of the slide in view: s from 1 to 4, moved by tx/ty (kept so the picture's edge never comes inside the screen)
-  function slZoom(s, cx = 0, cy = 0) {
-    const im = $("sl-track")?.children[SL.i]?.firstChild;
-    s = Math.max(1, Math.min(4, s));
-    if (s < 1.05) s = 1;
-    const k = s / SL.s;
-    SL.tx = cx - k * (cx - SL.tx); SL.ty = cy - k * (cy - SL.ty); SL.s = s;
-    slPan(im);
-  }
-  // where the middle of the picture is, measured from the middle of the stage
-  function slOff(im) {
-    const st = $("sl-stage"), c = im?.parentNode;
-    return im ? { x: im.offsetLeft - c.offsetLeft + im.offsetWidth / 2 - st.clientWidth / 2, y: im.offsetTop - c.offsetTop + im.offsetHeight / 2 - st.clientHeight / 2 } : { x: 0, y: 0 };
-  }
-  function slPan(im) {
-    if (!im) return;
-    // the picture sits at the top of the stage, so its middle (o) may be above the stage's middle
-    const st = $("sl-stage"), o = slOff(im), lim = (o, half, room) => { const a = room / 2 - half - o, b = half - room / 2 - o; return [Math.min(a, b), Math.max(a, b)]; };
-    const [x0, x1] = lim(o.x, im.offsetWidth * SL.s / 2, st.clientWidth), [y0, y1] = lim(o.y, im.offsetHeight * SL.s / 2, st.clientHeight);
-    SL.tx = Math.max(x0, Math.min(x1, SL.tx)); SL.ty = Math.max(y0, Math.min(y1, SL.ty));
-    if (SL.s === 1) SL.tx = SL.ty = 0;
-    im.style.transform = SL.s === 1 ? "" : `translate(${SL.tx}px, ${SL.ty}px) scale(${SL.s})`;
-    $("sl-stage").classList.toggle("sl-zoomed", SL.s > 1);
-  }
-  // fingers and the mouse: one drag turns the page (or moves a zoomed slide), two fingers zoom, a double tap zooms in or back
+  // a finger (or the mouse) dragged sideways turns the page
   function slTouch(st) {
-    const P = new Map();
-    let one = null, two = null, lastTap = 0;
-    // a point on the stage, measured from its middle (and turned back when the viewer is turned)
-    const pt = (e) => {
-      const x = slTurned() ? e.clientY : e.clientX, y = slTurned() ? innerWidth - e.clientX : e.clientY;
-      // …and from the middle of the picture, which zooms about its own middle
-      const o = slOff($("sl-track").children[SL.i]?.firstChild);
-      return { x: x - st.clientWidth / 2 - (slTurned() ? 0 : st.getBoundingClientRect().left) - o.x, y: y - st.clientHeight / 2 - (slTurned() ? st.offsetTop : st.getBoundingClientRect().top) - o.y };
-    };
-    const startOne = (p) => { one = { x: p.x, y: p.y, tx: SL.tx, ty: SL.ty, t: Date.now(), moved: false, dx: 0 }; };
+    let one = null;
+    const px = (e) => slTurned() ? e.clientY : e.clientX;
     st.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
+      // a second finger: not a swipe, so the page stays
+      if (one) { if (e.pointerId !== one.id) { one = null; slSlide(0); } return; }
       try { st.setPointerCapture(e.pointerId); } catch {}
-      P.set(e.pointerId, pt(e));
-      if (P.size === 1) startOne(pt(e));
-      if (P.size === 2) {
-        const [a, b] = [...P.values()];
-        two = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: SL.s, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, tx: SL.tx, ty: SL.ty };
-        one = null; slSlide(0);
-      }
+      one = { id: e.pointerId, x: px(e), t: Date.now(), dx: 0 };
     });
     st.addEventListener("pointermove", (e) => {
-      if (!P.has(e.pointerId)) return;
-      P.set(e.pointerId, pt(e));
-      const im = $("sl-track").children[SL.i]?.firstChild;
-      if (two && P.size >= 2) {
-        const [a, b] = [...P.values()], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        const s = Math.max(1, Math.min(4, two.s * Math.hypot(a.x - b.x, a.y - b.y) / two.d)), k = s / two.s;
-        SL.s = s; SL.tx = m.x - k * (two.m.x - two.tx); SL.ty = m.y - k * (two.m.y - two.ty);
-        slPan(im); return;
-      }
-      if (!one) return;
-      const p = pt(e), dx = p.x - one.x, dy = p.y - one.y;
-      if (Math.hypot(dx, dy) > 8) one.moved = true;
-      if (SL.s > 1) { SL.tx = one.tx + dx; SL.ty = one.ty + dy; slPan(im); }
-      else { one.dx = dx; slSlide(dx); }
+      if (!one || e.pointerId !== one.id) return;
+      one.dx = px(e) - one.x; slSlide(one.dx);
     });
     const end = (e) => {
-      if (!P.has(e.pointerId)) return;
-      P.delete(e.pointerId);
-      if (two) {
-        if (P.size < 2) { two = null; if (SL.s < 1.05) slZoom(1); if (P.size === 1) { startOne([...P.values()][0]); one.moved = true; } }
-        return;
-      }
-      if (!one) return;
+      if (!one || e.pointerId !== one.id) return;
       const o = one; one = null;
-      if (!o.moved) {
-        const now = Date.now();
-        if (now - lastTap < 320) { lastTap = 0; if (SL.s > 1) slZoom(1); else slZoom(2.5, o.x, o.y); }
-        else lastTap = now;
-        return;
-      }
-      if (SL.s > 1) return;
       const w = st.clientWidth, fast = Math.abs(o.dx) / Math.max(1, Date.now() - o.t) > 0.4 && Math.abs(o.dx) > 30;
       slSlide(0);
       if (o.dx < -w * 0.18 || (fast && o.dx < 0)) slGo(SL.i + 1); else if (o.dx > w * 0.18 || (fast && o.dx > 0)) slGo(SL.i - 1); else slGo(SL.i);
@@ -7251,7 +7190,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.34.0", APP_DATE = "2026-12-21";
+  const APP_VER = "2.34.1", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
