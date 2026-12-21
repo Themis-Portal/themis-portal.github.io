@@ -1649,8 +1649,14 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .sl-view { position: fixed; inset: 0; z-index: 9200; background: #0b0910; color: #fff; display: grid; grid-template-rows: auto 1fr auto; overscroll-behavior: contain;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .sl-view[hidden] { display: none; }
-.sl-view.sl-rot { inset: auto; top: 0; left: var(--sw); width: var(--sh); height: var(--sw); transform: rotate(90deg); transform-origin: 0 0; padding: 0 env(safe-area-inset-bottom, 0px) 0 env(safe-area-inset-top, 0px); }
-.sl-view.sl-rot2 { inset: auto; top: var(--sh); left: 0; width: var(--sh); height: var(--sw); transform: rotate(-90deg); transform-origin: 0 0; padding: 0 env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+/* 2026-12-21: sized by the screen itself (vw/vh), not by numbers the page sets later, and only while the page is
+   upright: an iPhone that turns the page wide by itself never sees the turned viewer bigger than the screen even for a
+   moment (that made the whole page zoom out, small) */
+@media (orientation: portrait) {
+  .sl-view.sl-rot { inset: auto; top: 0; left: 100vw; width: 100vh; height: 100vw; transform: rotate(90deg); transform-origin: 0 0; padding: 0 env(safe-area-inset-bottom, 0px) 0 env(safe-area-inset-top, 0px); }
+  .sl-view.sl-rot2 { inset: auto; top: 100vh; left: 0; width: 100vh; height: 100vw; transform: rotate(-90deg); transform-origin: 0 0; padding: 0 env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+}
+.sl-view { contain: strict; }
 .sl-bar { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px 6px; min-width: 0; }
 .sl-bar b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sl-bar span { flex: none; font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; }
@@ -3911,7 +3917,7 @@ window.addEventListener("error", function (e) {
     $("sl-rot").onclick = () => { if (!SL.rot && (slLand() || SL.tilt)) { slClose(); return; } SL.rot = !SL.rot; slFit(); if (slPC()) slPcBig(SL.rot); };
     // an iPhone tells the new size late after turning: fit again a little later too
     // an iPhone turned wide can leave the page zoomed out (small): put the scale back to 1 after the turn
-    const unzoom = () => { const m = document.querySelector('meta[name="viewport"]'); if (!m || /maximum-scale=5/.test(m.content)) return; const c = m.content; m.content = c.replace("minimum-scale=1,", "minimum-scale=1.0,"); requestAnimationFrame(() => { m.content = c; }); };
+    const unzoom = () => { const m = document.querySelector('meta[name="viewport"]'); if (!m || /maximum-scale=5/.test(m.content)) return; const c = m.content; m.content = c.replace("minimum-scale=1,", "minimum-scale=1.0,"); setTimeout(() => { m.content = c; }, 120); };
     const refit = () => { if (v.hidden) return; if (SL.tilt && slWide()) SL.tilt = 0; slFit(); unzoom(); };
     addEventListener("resize", () => { refit(); setTimeout(refit, 150); setTimeout(refit, 500); });
     addEventListener("orientationchange", () => { setTimeout(refit, 150); setTimeout(refit, 500); });
@@ -7300,7 +7306,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.39.2", APP_DATE = "2026-12-21";
+  const APP_VER = "2.39.3", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
