@@ -1644,7 +1644,25 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .lr-pick button { min-height: 36px; border: 0; border-radius: 8px; background: #fff; color: #1d1530; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
 .lr-pick button + button { background: var(--c); color: #fff; }
 .lr-item:has(.lr-pick:not([hidden])) .lr-sl { visibility: hidden; }
-.sl-page { display: block; width: 100%; height: auto; border-radius: 4px; background: #100d16; }
+.got-ptsum { white-space: nowrap; }
+.sl-view { position: fixed; inset: 0; z-index: 9200; background: #0b0910; color: #fff; display: grid; grid-template-rows: auto 1fr auto; overscroll-behavior: contain;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.sl-view[hidden] { display: none; }
+.sl-view.sl-rot { inset: auto; top: 0; left: var(--sw); width: var(--sh); height: var(--sw); transform: rotate(90deg); transform-origin: 0 0; padding: 0 env(safe-area-inset-bottom, 0px) 0 env(safe-area-inset-top, 0px); }
+.sl-bar { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px 6px; min-width: 0; }
+.sl-bar b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-bar span { flex: none; font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; }
+.sl-stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sl-track { display: flex; height: 100%; transition: transform .28s ease; will-change: transform; }
+.sl-cell { flex: 0 0 100%; display: grid; place-items: start center; overflow: hidden; }
+.sl-page { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #100d16; -webkit-user-drag: none; pointer-events: none; }
+.sl-arrow { position: absolute; top: var(--ay, 50%); transform: translateY(-50%); width: 40px; height: 56px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.sl-arrow[hidden], .sl-zoomed .sl-arrow { display: none; }
+.sl-prev { left: 6px; } .sl-next { right: 6px; }
+.sl-foot { display: flex; gap: 8px; padding: 8px 12px 12px; }
+.sl-foot button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.sl-foot #sl-out, .sl-foot #sl-in { flex: 0 0 52px; font-size: 22px; }
+.sl-foot #sl-x { background: #fff; color: #1a1424; }
 #p-train { display: grid; gap: 12px; }
 #p-train[hidden] { display: none; }
 .trn-card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; }
@@ -3287,7 +3305,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div class="got-box wide tei-only" id="f-got"></div>
       <label class="f wide res"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">ひとこと（任意）</span><textarea id="f-result" maxlength="500" rows="3" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
       <div class="sec wide">メモ</div>
-      <label class="f wide">Themisへの連絡事項など（任意）<textarea id="f-memo" maxlength="200" rows="2" placeholder="例：電車の遅延で10分遅れて到着しました"></textarea></label>
+      <label class="f wide">Themisへの連絡事項など（任意）<textarea id="f-memo" maxlength="200" rows="2" placeholder="例：電車の遅れで10分遅刻しました"></textarea></label>
     </div>
     <div class="modal-actions">
       <div>
@@ -3779,7 +3797,7 @@ window.addEventListener("error", function (e) {
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
     // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
-    ["はじめに", "app", "アプリの使い方", 349, 18], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
+    ["はじめに", "app", "アプリの使い方", 333, 17], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
     ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528, 19], ["docomo", "docomo-dcard", "dカードのすすめ方", 457, 15], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472, 19], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315, 16],
     ["au", "au-plan", "auのプランとすすめ方", 514, 19], ["au", "au-card", "au PAY カードのすすめ方", 341, 15], ["au", "au-hikari", "auひかりのすすめ方", 644, 28], ["au", "au-denki", "auでんきのすすめ方", 303, 15], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305, 16], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296, 16],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471, 18], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374, 14], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487, 18], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341, 15], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317, 16], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312, 16],
@@ -3843,14 +3861,153 @@ window.addEventListener("error", function (e) {
     if (t) t.hidden = false;
     it.classList.remove("lr-on");
   }
-  // the slides open in the PDF viewer (fingers may zoom in there), one picture per slide, top to bottom
+  // the slides open full screen, one at a time: a swipe (or ‹ ›) turns the page, two fingers / a double tap / ＋ zoom in,
+  // and 横画面 turns the whole viewer sideways (the app itself stays upright, so the phone is simply turned)
+  const SL = { f: "", n: 0, i: 0, s: 1, tx: 0, ty: 0, rot: false };
+  function slEl() {
+    let v = $("sl-view");
+    if (v) return v;
+    v = document.createElement("div"); v.id = "sl-view"; v.className = "sl-view"; v.hidden = true;
+    v.innerHTML = `<div class="sl-bar"><b id="sl-h"></b><span id="sl-n"></span></div>` +
+      `<div class="sl-stage" id="sl-stage"><div class="sl-track" id="sl-track"></div>` +
+      `<button type="button" class="sl-arrow sl-prev" id="sl-prev" aria-label="前のスライド">‹</button><button type="button" class="sl-arrow sl-next" id="sl-next" aria-label="次のスライド">›</button></div>` +
+      `<div class="sl-foot"><button type="button" id="sl-out" aria-label="小さくする">−</button><button type="button" id="sl-in" aria-label="大きくする">＋</button>` +
+      `<button type="button" id="sl-rot">横画面</button><button type="button" id="sl-x">閉じる</button></div>`;
+    document.body.appendChild(v);
+    $("sl-prev").onclick = () => slGo(SL.i - 1);
+    $("sl-next").onclick = () => slGo(SL.i + 1);
+    $("sl-in").onclick = () => slZoom(SL.s * 1.6);
+    $("sl-out").onclick = () => slZoom(SL.s / 1.6);
+    $("sl-x").onclick = slClose;
+    $("sl-rot").onclick = () => { SL.rot = !SL.rot; slFit(); };
+    addEventListener("resize", () => { if (!v.hidden) slFit(); });
+    document.addEventListener("keydown", (e) => {
+      if (v.hidden) return;
+      if (e.key === "ArrowRight") slGo(SL.i + 1); else if (e.key === "ArrowLeft") slGo(SL.i - 1); else if (e.key === "Escape") slClose(); else return;
+      e.preventDefault();
+    });
+    slTouch($("sl-stage"));
+    return v;
+  }
   function lrSlides(f, n) {
-    const t = (LR_VIDEOS.find((v) => v[1] === f) || [])[2] || "スライド";
-    $("pdf-h").textContent = t + "（スライド）"; $("pdf-msg").textContent = "";
-    $("pdf-save").hidden = true; pdfShown = null; $("pdf-view").dataset.turn = "";
-    $("pdf-pages").innerHTML = Array.from({ length: n }, (_, i) => `<img class="sl-page" alt="スライド ${i + 1}" loading="lazy" width="1600" height="900" src="${LR_BASE}${f}-s/${String(i + 1).padStart(2, "0")}.jpg">`).join("");
-    $("pdf-pages").scrollTop = 0;
-    $("pdf-view").hidden = false; allowZoom(true);
+    const v = slEl(), t = (LR_VIDEOS.find((x) => x[1] === f) || [])[2] || "スライド";
+    Object.assign(SL, { f, n, i: 0 });
+    $("sl-h").textContent = t;
+    $("sl-track").innerHTML = Array.from({ length: n }, (_, i) => `<div class="sl-cell"><img class="sl-page" alt="スライド ${i + 1}" width="1600" height="900" draggable="false" data-src="${LR_BASE}${f}-s/${String(i + 1).padStart(2, "0")}.jpg"></div>`).join("");
+    v.hidden = false; slFit(); slGo(0, true);
+  }
+  function slClose() { const v = $("sl-view"); if (!v) return; v.hidden = true; $("sl-track").innerHTML = ""; SL.rot = false; slFit(); }
+  // turned: the viewer is laid out wide (the phone's height) and rotated a quarter turn; a phone already held wide needs no turn
+  const slTurned = () => SL.rot && innerHeight > innerWidth;
+  function slFit() {
+    const v = $("sl-view"); if (!v) return;
+    v.classList.toggle("sl-rot", slTurned());
+    v.style.setProperty("--sw", innerWidth + "px"); v.style.setProperty("--sh", innerHeight + "px");
+    $("sl-rot").textContent = SL.rot ? "縦画面" : "横画面";
+    const st = $("sl-stage"); st.style.setProperty("--ay", Math.min(st.clientHeight, st.clientWidth * 9 / 16) / 2 + "px");
+    slZoom(1);
+  }
+  function slGo(k, now) {
+    k = Math.max(0, Math.min(SL.n - 1, k));
+    if (k !== SL.i) slZoom(1);
+    SL.i = k;
+    const imgs = $("sl-track").children;
+    for (let j = k - 1; j <= k + 1; j++) { const im = imgs[j]?.firstChild; if (im && !im.src) im.src = im.dataset.src; }
+    const tr = $("sl-track"); tr.style.transition = now ? "none" : ""; tr.style.transform = `translateX(${-k * 100}%)`;
+    $("sl-n").textContent = `${k + 1} / ${SL.n}`;
+    $("sl-prev").hidden = k === 0; $("sl-next").hidden = k === SL.n - 1;
+  }
+  // the zoom of the slide in view: s from 1 to 4, moved by tx/ty (kept so the picture's edge never comes inside the screen)
+  function slZoom(s, cx = 0, cy = 0) {
+    const im = $("sl-track")?.children[SL.i]?.firstChild;
+    s = Math.max(1, Math.min(4, s));
+    if (s < 1.05) s = 1;
+    const k = s / SL.s;
+    SL.tx = cx - k * (cx - SL.tx); SL.ty = cy - k * (cy - SL.ty); SL.s = s;
+    slPan(im);
+  }
+  // where the middle of the picture is, measured from the middle of the stage
+  function slOff(im) {
+    const st = $("sl-stage"), c = im?.parentNode;
+    return im ? { x: im.offsetLeft - c.offsetLeft + im.offsetWidth / 2 - st.clientWidth / 2, y: im.offsetTop - c.offsetTop + im.offsetHeight / 2 - st.clientHeight / 2 } : { x: 0, y: 0 };
+  }
+  function slPan(im) {
+    if (!im) return;
+    // the picture sits at the top of the stage, so its middle (o) may be above the stage's middle
+    const st = $("sl-stage"), o = slOff(im), lim = (o, half, room) => { const a = room / 2 - half - o, b = half - room / 2 - o; return [Math.min(a, b), Math.max(a, b)]; };
+    const [x0, x1] = lim(o.x, im.offsetWidth * SL.s / 2, st.clientWidth), [y0, y1] = lim(o.y, im.offsetHeight * SL.s / 2, st.clientHeight);
+    SL.tx = Math.max(x0, Math.min(x1, SL.tx)); SL.ty = Math.max(y0, Math.min(y1, SL.ty));
+    if (SL.s === 1) SL.tx = SL.ty = 0;
+    im.style.transform = SL.s === 1 ? "" : `translate(${SL.tx}px, ${SL.ty}px) scale(${SL.s})`;
+    $("sl-stage").classList.toggle("sl-zoomed", SL.s > 1);
+  }
+  // fingers and the mouse: one drag turns the page (or moves a zoomed slide), two fingers zoom, a double tap zooms in or back
+  function slTouch(st) {
+    const P = new Map();
+    let one = null, two = null, lastTap = 0;
+    // a point on the stage, measured from its middle (and turned back when the viewer is turned)
+    const pt = (e) => {
+      const x = slTurned() ? e.clientY : e.clientX, y = slTurned() ? innerWidth - e.clientX : e.clientY;
+      // …and from the middle of the picture, which zooms about its own middle
+      const o = slOff($("sl-track").children[SL.i]?.firstChild);
+      return { x: x - st.clientWidth / 2 - (slTurned() ? 0 : st.getBoundingClientRect().left) - o.x, y: y - st.clientHeight / 2 - (slTurned() ? st.offsetTop : st.getBoundingClientRect().top) - o.y };
+    };
+    const startOne = (p) => { one = { x: p.x, y: p.y, tx: SL.tx, ty: SL.ty, t: Date.now(), moved: false, dx: 0 }; };
+    st.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      try { st.setPointerCapture(e.pointerId); } catch {}
+      P.set(e.pointerId, pt(e));
+      if (P.size === 1) startOne(pt(e));
+      if (P.size === 2) {
+        const [a, b] = [...P.values()];
+        two = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: SL.s, m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, tx: SL.tx, ty: SL.ty };
+        one = null; slSlide(0);
+      }
+    });
+    st.addEventListener("pointermove", (e) => {
+      if (!P.has(e.pointerId)) return;
+      P.set(e.pointerId, pt(e));
+      const im = $("sl-track").children[SL.i]?.firstChild;
+      if (two && P.size >= 2) {
+        const [a, b] = [...P.values()], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const s = Math.max(1, Math.min(4, two.s * Math.hypot(a.x - b.x, a.y - b.y) / two.d)), k = s / two.s;
+        SL.s = s; SL.tx = m.x - k * (two.m.x - two.tx); SL.ty = m.y - k * (two.m.y - two.ty);
+        slPan(im); return;
+      }
+      if (!one) return;
+      const p = pt(e), dx = p.x - one.x, dy = p.y - one.y;
+      if (Math.hypot(dx, dy) > 8) one.moved = true;
+      if (SL.s > 1) { SL.tx = one.tx + dx; SL.ty = one.ty + dy; slPan(im); }
+      else { one.dx = dx; slSlide(dx); }
+    });
+    const end = (e) => {
+      if (!P.has(e.pointerId)) return;
+      P.delete(e.pointerId);
+      if (two) {
+        if (P.size < 2) { two = null; if (SL.s < 1.05) slZoom(1); if (P.size === 1) { startOne([...P.values()][0]); one.moved = true; } }
+        return;
+      }
+      if (!one) return;
+      const o = one; one = null;
+      if (!o.moved) {
+        const now = Date.now();
+        if (now - lastTap < 320) { lastTap = 0; if (SL.s > 1) slZoom(1); else slZoom(2.5, o.x, o.y); }
+        else lastTap = now;
+        return;
+      }
+      if (SL.s > 1) return;
+      const w = st.clientWidth, fast = Math.abs(o.dx) / Math.max(1, Date.now() - o.t) > 0.4 && Math.abs(o.dx) > 30;
+      slSlide(0);
+      if (o.dx < -w * 0.18 || (fast && o.dx < 0)) slGo(SL.i + 1); else if (o.dx > w * 0.18 || (fast && o.dx > 0)) slGo(SL.i - 1); else slGo(SL.i);
+    };
+    st.addEventListener("pointerup", end); st.addEventListener("pointercancel", end);
+  }
+  // the track follows the finger while a page is being turned (dx 0 lets it settle with its slide)
+  function slSlide(dx) {
+    const tr = $("sl-track");
+    const edge = (SL.i === 0 && dx > 0) || (SL.i === SL.n - 1 && dx < 0);
+    tr.style.transition = dx ? "none" : "";
+    tr.style.transform = `translateX(calc(${-SL.i * 100}% + ${edge ? dx / 3 : dx}px))`;
   }
 
   // ---- tabs + month ----
@@ -6492,7 +6649,7 @@ window.addEventListener("error", function (e) {
               `<button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(o)}を1つ減らす">−</button><b class="num">${n}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(o)}を1つ増やす">＋</button></div></div>`;
           }).join("") + `<div class="got-add"><input type="text" id="got-oname" maxlength="30" placeholder="商材の名前（例：ウォーターサーバー）" aria-label="その他商材の名前"><button type="button" class="btn" id="got-oadd">追加</button></div></div>`
         : `<p class="hint">この日の会社を選んでください。</p><div class="chips">` + Object.entries(GOT_CAR).map(([v, t]) => `<button type="button" class="chip" data-gcar="${v}">${t}</button>`).join("") + `</div>`) +
-      `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items && ptOn() ? `　ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b>` : ""}</p>`;
+      `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items && ptOn() ? `　<span class="got-ptsum">ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b></span>` : ""}</p>`;
     for (const b of box.querySelectorAll("[data-gk]")) b.onclick = () => { const k = b.dataset.gk; g.got[k] = Math.max(0, Math.min(99, (g.got[k] || 0) + Number(b.dataset.d))); gotPaint(box); };
     for (const b of box.querySelectorAll("[data-role]")) b.onclick = () => {
       const v = b.dataset.role, next = has(v) ? g.roles.filter((x) => x !== v) : GOT_ROLES.map(([k]) => k).filter((k) => k === v || has(k));
@@ -7094,7 +7251,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.33.0", APP_DATE = "2026-12-21";
+  const APP_VER = "2.34.0", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
