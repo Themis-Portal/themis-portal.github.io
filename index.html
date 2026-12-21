@@ -1661,6 +1661,8 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .sl-arrow[hidden] { display: none; }
 /* 横画面: only the slide, as big as it goes */
 .sl-view.sl-full { grid-template-rows: 1fr; }
+/* nothing past the screen's edge while the slides are open (an iPhone zooms out to show it after a turn) */
+html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overflow: hidden; }
 .sl-full .sl-bar, .sl-full .sl-foot { display: none; }
 .sl-big { position: absolute; left: calc(var(--gx, 0px) + 8px); top: calc(var(--gy, 0px) + 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; cursor: pointer; }
 .sl-prev { left: 6px; } .sl-next { right: 6px; }
@@ -2581,7 +2583,7 @@ html.ios-app body::after { content: ""; position: fixed; left: 0; right: 0; top:
 .mc-sum div { border: 1px solid rgb(196 168 255 / .18); border-radius: 14px; padding: 8px 10px; background: rgb(255 255 255 / .04); display: grid; gap: 2px; }
 .mc-sum span { font-size: 11px; color: var(--ink-soft); }
 .mc-sum b { font-family: var(--f-num); font-size: 18px; font-variant-numeric: tabular-nums; }
-.mc-list { display: grid; gap: 6px; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.mc-list { display: grid; gap: 8px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .mc-day { font: inherit; color: var(--ink); text-align: left; cursor: pointer; display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 2px 10px;
   padding: 9px 12px; border-radius: 14px; border: 1px solid rgb(196 168 255 / .16); background: rgb(255 255 255 / .04); }
 .mc-day.warn { border-color: rgb(240 142 118 / .55); }
@@ -2592,6 +2594,27 @@ html.ios-app body::after { content: ""; position: fixed; left: 0; right: 0; top:
 .mc-s span { font-family: var(--f-num); font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .mc-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 .mc-go-in { color: #b9a4ff; font-size: 16px; }
+/* the month as a calendar (勤務の確認, and the 請求書 before it is sent): each day's mark, then the 遅刻 / 早退 days */
+.mc-sum.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mc-sum .bad b { color: #ff9a8a; }
+.mcc-wd, .mcc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.mcc-wd div { text-align: center; font-size: 11px; color: var(--ink-soft); padding: 2px 0; }
+.mcc-wd div:first-child { color: #ff9a8a; } .mcc-wd div:last-child { color: #9fb6ff; }
+.mcc-c { font: inherit; color: var(--ink); min-width: 0; min-height: 50px; padding: 4px 2px; border-radius: 10px; border: 1px solid rgb(196 168 255 / .12); background: rgb(255 255 255 / .03);
+  display: grid; align-content: start; justify-items: center; gap: 2px; }
+button.mcc-c { cursor: pointer; }
+.mcc-c.blank { visibility: hidden; }
+.mcc-c b { font-family: var(--f-num); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mcc-c i { font-style: normal; font-size: 10px; font-weight: 800; line-height: 1.2; border-radius: 6px; padding: 1px 4px; white-space: nowrap; }
+.mcc-c .k-w { background: rgb(110 220 160 / .2); color: #8ff0bd; }
+.mcc-c .k-l, .mcc-c .k-e { background: rgb(255 120 100 / .22); color: #ffb3a6; }
+.mcc-c .k-a { background: rgb(255 255 255 / .1); color: var(--ink-soft); }
+.mcc-c .k-n { background: rgb(255 200 90 / .2); color: #ffd77a; }
+.mcc-c .k-p { color: #b9a4ff; }
+.mcc-c.warn { border-color: rgb(240 142 118 / .55); }
+.mcc-lines { margin: 0; display: grid; gap: 4px; font-size: 13px; }
+.mcc-lines p { margin: 0; } .mcc-lines span { color: #ffb3a6; font-weight: 800; margin-right: 6px; }
+#ask-extra:not([hidden]) { display: grid; gap: 10px; margin: 4px 0 12px; }
 .mc-empty { margin: 0; padding: 14px; border-radius: 14px; border: 1px dashed rgb(196 168 255 / .25); font-size: 13px; color: var(--ink-soft); }
 
 /* 提案: the questions as rows of chips, then the result (カンペ or お客さま用) */
@@ -3247,7 +3270,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <p class="hint" id="mc-lead"></p>
       <div class="mc-sum" id="mc-sum"></div>
       <div class="mc-list" id="mc-list"></div>
-      <p class="hint mc-note" id="mc-note" hidden>「打刻なし」の日は、予定の時間で数えています。ちがうときは、その日を押して直してください。</p>
+      <p class="hint mc-note" id="mc-note" hidden>「未打刻」の日は、予定の時間で数えています。ちがうときは、その日を押して直してください。</p>
       <div class="modal-actions">
         <button type="button" class="btn" id="mc-later">あとで</button>
         <div><button type="button" class="btn primary" id="mc-send">提出する</button></div>
@@ -3268,6 +3291,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ask-h">
     <h3 id="ask-h"></h3>
     <p class="hint" id="ask-body"></p>
+    <div id="ask-extra" hidden></div>
     <div class="modal-actions">
       <button type="button" class="btn" id="ask-no">やめる</button>
       <div><button type="button" class="btn primary" id="ask-yes"></button></div>
@@ -3292,6 +3316,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div class="work-now wide pl-f" id="f-work" aria-live="polite"></div>
       <label class="check wide pl-f" id="f-early-box"><input type="checkbox" id="f-early"> 早退</label>
       <label class="f wide pl-f" id="f-early-wrap" hidden>早退理由<input type="text" id="f-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
+      <label class="check wide pl-f" id="f-adjust-box"><input type="checkbox" id="f-adjust"> 残業調整（店舗の指示で遅刻・早退）</label>
       <div class="sec wide sec-row"><span>交通機関</span><button type="button" class="tool fold-btn" id="f-trtoggle" aria-expanded="false" aria-label="開く"></button></div>
       <p class="foldsum wide" id="f-trsum"></p>
       <div class="f wide tr-f">交通機関（複数選べます）<div class="chips" id="f-transport" role="group" aria-label="交通機関"></div></div>
@@ -3326,11 +3351,12 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   <form class="modal" id="res-form" novalidate>
     <h3>今日の稼働実績</h3>
     <p class="hint r-sub" id="r-sub"></p>
-    <p class="r-tp">提出すると <b>成果ポイント分のTP</b><small>（遅刻・早退無し・稼働8時間以上の日）</small></p>
+    <p class="r-tp">提出すると <b>成果ポイント分のTP</b><small>（遅刻・早退無し・稼働8時間以上の日。残業調整の日も付きます）</small></p>
     <div class="got-box tei-only" id="r-got"></div>
     <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
     <label class="check"><input type="checkbox" id="r-early"> 早退</label>
     <label class="f" id="r-early-wrap" hidden>早退理由<input type="text" id="r-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
+    <label class="check"><input type="checkbox" id="r-adjust"> 残業調整（店舗の指示で遅刻・早退）</label>
     <div class="modal-actions">
       <span></span>
       <div>
@@ -3800,7 +3826,7 @@ window.addEventListener("error", function (e) {
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
     // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
-    ["はじめに", "app", "アプリの使い方", 333, 17], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
+    ["はじめに", "app", "アプリの使い方", 343, 17], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
     ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528, 19], ["docomo", "docomo-dcard", "dカードのすすめ方", 457, 15], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472, 19], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315, 16],
     ["au", "au-plan", "auのプランとすすめ方", 514, 19], ["au", "au-card", "au PAY カードのすすめ方", 341, 15], ["au", "au-hikari", "auひかりのすすめ方", 644, 28], ["au", "au-denki", "auでんきのすすめ方", 303, 15], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305, 16], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296, 16],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471, 18], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374, 14], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487, 18], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341, 15], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317, 16], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312, 16],
@@ -3885,7 +3911,9 @@ window.addEventListener("error", function (e) {
     // held wide by hand, the mark closes (the phone itself is what was turned)
     $("sl-rot").onclick = () => { if (!SL.rot && (slLand() || SL.tilt)) { slClose(); return; } SL.rot = !SL.rot; slFit(); if (slPC()) slPcBig(SL.rot); };
     // an iPhone tells the new size late after turning: fit again a little later too
-    const refit = () => { if (v.hidden) return; if (SL.tilt && slWide()) SL.tilt = 0; slFit(); };
+    // an iPhone turned wide can leave the page zoomed out (small): put the scale back to 1 after the turn
+    const unzoom = () => { const m = document.querySelector('meta[name="viewport"]'); if (!m || /maximum-scale=5/.test(m.content)) return; const c = m.content; m.content = c.replace("minimum-scale=1,", "minimum-scale=1.0,"); requestAnimationFrame(() => { m.content = c; }); };
+    const refit = () => { if (v.hidden) return; if (SL.tilt && slWide()) SL.tilt = 0; slFit(); unzoom(); };
     addEventListener("resize", () => { refit(); setTimeout(refit, 150); setTimeout(refit, 500); });
     addEventListener("orientationchange", () => { setTimeout(refit, 150); setTimeout(refit, 500); });
     document.addEventListener("keydown", (e) => {
@@ -4346,7 +4374,7 @@ window.addEventListener("error", function (e) {
     const fx = document.createElement("div");
     fx.className = "tp-fx miss"; fx.setAttribute("role", "alertdialog");
     fx.innerHTML = `<div class="tp-fx-card"><span class="tp-fx-coin">TP</span><h3>${head}</h3><p>${body}</p>` +
-      `<p class="tp-fx-rule">TPがもらえる日：遅刻・早退無し・稼働8時間以上で、稼働実績を提出した日（成果ポイント分）</p>` +
+      `<p class="tp-fx-rule">TPがもらえる日：遅刻・早退無し・稼働8時間以上で、稼働実績を提出した日（成果ポイント分）。残業調整の日も付きます</p>` +
       `<button type="button" class="btn primary">分かりました</button></div>`;
     document.body.appendChild(fx);
     fx.querySelector("button").onclick = () => fx.remove();
@@ -5671,7 +5699,7 @@ window.addEventListener("error", function (e) {
   function allowZoom(on) {
     zoomOK = on;
     // putting maximum-scale back also snaps a zoomed-in page back to normal size
-    if (VP) VP.content = on ? VP_BASE + ", maximum-scale=5" : VP_BASE + ", maximum-scale=1, user-scalable=no";
+    if (VP) VP.content = on ? VP_BASE + ", maximum-scale=5" : VP_BASE + ", minimum-scale=1, maximum-scale=1, user-scalable=no";
   }
   for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, (e) => { if (!zoomOK) e.preventDefault(); }, { passive: false });
   document.addEventListener("touchmove", (e) => { if (!zoomOK && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -5801,7 +5829,9 @@ window.addEventListener("error", function (e) {
       return;
     }
     const [y, m] = ym.split("-").map(Number);
-    if (!await ask(`${y}年${m}月分の請求書を提出しますか？`, `ご請求金額 ${yen(v.total)}。この内容の請求書PDFがThemisに届きます。`, "提出する")) return;
+    // the month's days as a calendar under the question (the owner, 2026-12-21: 出勤の日数と遅刻・早退を見てから出す)
+    const c = mcCal(ym, false);
+    if (!await ask(`${y}年${m}月分の請求書を提出しますか？`, `ご請求金額 ${yen(v.total)}。この内容の請求書PDFがThemisに届きます。\n${m}月の勤務も確かめてください。`, "提出する", false, undefined, c.sum + c.cal)) return;
     $("a-submit").disabled = true; invMsg("");
     busyOn("請求書を提出しています", "PDFを作って、Themisに送っています");
     try {
@@ -5929,7 +5959,7 @@ window.addEventListener("error", function (e) {
     r.autoAsked = true; r.autoReason = a ? "残業" : "打刻忘れ";
     persist("m-" + ymOf(key));
     openSheet(key);
-    msg(a ? "退勤の時刻を実際の時刻に直して、稼働実績を保存してください。TPも付きます。" : "退勤の時刻を、実際に退勤した時刻に直して保存してください。");
+    msg(a ? "退勤の時刻を実際の時刻に直して、稼働実績を保存してください。TPも付きます。" : "退勤の時刻を、実際に退勤した時刻に直して、稼働実績を保存してください。打刻を忘れた日も、TPが付きます。");
   }
 
   // 勤務の確認: from 21:00 on the last day of the month everyone but
@@ -5966,32 +5996,55 @@ window.addEventListener("error", function (e) {
     $("mc-sheet").hidden = false;
     $("mc-list").scrollTop = 0;
   }
-  function paintMcList() {
-    const ym = mcYm, now = Date.now(), today = dayKey(new Date());
-    const rows = monthRows(ym).filter((x) => x.r && (x.r.in || x.r.absent || x.r.store || x.r.planIn));
-    const worked = rows.filter((x) => x.r.in && !x.r.absent);
-    const total = worked.reduce((s, x) => s + (x.r.out ? workMin(x.r, now) : 0), 0), abs = rows.filter((x) => x.r.absent).length;
-    $("mc-sum").innerHTML = [["出勤", `${worked.length}日`], ["稼働", dur(total)], ["欠勤", `${abs}日`]].map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join("");
-    const tag = (cls, t) => `<span class="st st-${cls}">${t}</span>`;
+  // 2026-12-21 the owner: the month as a calendar, so how many days were worked and when 遅刻 / 早退 happened is seen
+  // at a glance; shown before a 請求書 is sent too. 遅刻: the 出勤 key more than 5 minutes past the planned start (as for
+  // TP); 早退: the day's 早退 check
+  const mcLate = (key, r) => {
+    if (!r || r.absent || r.fromPlan || !r.planIn || !r.in || r.adjust) return false;
+    return (r.punchIn || r.in) > atTime(key, r.planIn) + 5 * 60000;
+  };
+  function mcCal(ym, tap) {
+    const now = Date.now(), today = dayKey(new Date()), all = monthRows(ym);
+    const has = (r) => r && (r.in || r.absent || r.store || r.planIn);
+    const worked = all.filter((x) => has(x.r) && x.r.in && !x.r.absent);
+    const late = worked.filter((x) => mcLate(x.key, x.r)), early = worked.filter((x) => x.r.early && !x.r.adjust), adj = worked.filter((x) => x.r.adjust);
+    const abs = all.filter((x) => x.r && x.r.absent);
+    const day = (x) => `${x.date.getMonth() + 1}/${x.date.getDate()}（${WD[x.date.getDay()]}）`;
+    const sum = `<div class="mc-sum four">` + [["出勤", `${worked.length}日`], ["遅刻", `${late.length}回`, late.length], ["早退", `${early.length}回`, early.length], ["欠勤", `${abs.length}日`]]
+      .map(([t, v, bad]) => `<div${bad ? ` class="bad"` : ""}><span>${t}</span><b>${v}</b></div>`).join("") + `</div>`;
     let noPunch = false;
-    const sig = ym + JSON.stringify(rows.map((x) => [x.key, x.r]));
+    const cells = Array.from({ length: all[0].date.getDay() }, () => `<span class="mcc-c blank"></span>`).concat(all.map((x) => {
+      const { key, date, r } = x, marks = [];
+      if (has(r)) {
+        if (r.absent) marks.push(["a", "欠勤"]);
+        else if (r.fromPlan) { marks.push(["n", "未打刻"]); noPunch = true; }
+        else if (r.in && !r.out && key < today) marks.push(["n", "未退勤"]);
+        else if (r.in) marks.push(["w", "出勤"]);
+        else if (key >= today) marks.push(["p", "予定"]);
+        if (mcLate(key, r)) marks.push(["l", "遅刻"]);
+        if (r.early && !r.absent && !r.adjust) marks.push(["e", "早退"]);
+        if (r.adjust && r.in && !r.absent) marks.push(["a", "調整"]);
+        if (r.autoOut) marks.push(["n", "自動"]);
+      }
+      const warn = marks.some(([k]) => k === "n"), inner = `<b>${date.getDate()}</b>${marks.map(([k, t]) => `<i class="k-${k}">${t}</i>`).join("")}`;
+      const label = `${date.getMonth() + 1}月${date.getDate()}日${marks.length ? " " + marks.map((m) => m[1]).join("・") : ""}`;
+      return tap ? `<button type="button" class="mcc-c${warn ? " warn" : ""}" data-mc="${key}" aria-label="${label}">${inner}</button>`
+        : `<span class="mcc-c${warn ? " warn" : ""}" aria-label="${label}">${inner}</span>`;
+    })).join("");
+    const lines = [["遅刻", late], ["早退", early], ["残業調整", adj]].filter(([, l]) => l.length).map(([t, l]) => `<p><span>${t}</span>${l.map(day).join("、")}</p>`).join("");
+    return {
+      sum, noPunch, any: all.some((x) => has(x.r)),
+      cal: `<div class="mcc-wd" aria-hidden="true">${WD.map((w) => `<div>${w}</div>`).join("")}</div><div class="mcc-grid">${cells}</div>` + (lines ? `<div class="mcc-lines">${lines}</div>` : ""),
+    };
+  }
+  function paintMcList() {
+    const ym = mcYm, c = mcCal(ym, true);
+    const sig = ym + c.sum + c.cal;
     if ($("mc-list").dataset.sig === sig) return;   // drawn only when something changed (the list keeps its scroll)
     $("mc-list").dataset.sig = sig;
-    $("mc-list").innerHTML = rows.length ? rows.map(({ key, date, r }) => {
-      const tags = [], warn = r.fromPlan || (r.in && !r.out && key < today) || r.autoOut;
-      if (r.absent) tags.push(tag("abs", "欠勤"));
-      else if (r.fromPlan) { tags.push(tag("late", "打刻なし")); noPunch = true; }
-      else if (r.in && !r.out && key < today) tags.push(tag("late", "退勤なし"));
-      if (r.autoOut) tags.push(tag("late", "自動退勤"));
-      if (r.early && !r.absent) tags.push(tag("abs", "早退"));
-      if (!r.in && !r.absent && key >= today) tags.push(tag("plan", "予定"));
-      const times = r.absent ? "" : r.in ? `${hm(r.in)}〜${r.out ? hm(r.out) : "--:--"}${r.out ? `　実働 ${dur(workMin(r, now))}` : ""}` : r.planIn ? `予定 ${r.planIn}〜${r.planOut || ""}` : "";
-      return `<button type="button" class="mc-day${warn ? " warn" : ""}" data-mc="${key}">` +
-        `<span class="mc-d">${date.getMonth() + 1}/${date.getDate()}<small>（${WD[date.getDay()]}）</small></span>` +
-        `<span class="mc-s"><b>${esc(r.store || "店舗なし")}</b>${times ? `<span>${esc(times)}</span>` : ""}</span>` +
-        `<span class="mc-tags">${tags.join("")}<span class="mc-go-in" aria-hidden="true">›</span></span></button>`;
-    }).join("") : `<p class="mc-empty">${mcMonth(ym)}の勤務の記録はありません。働いた日があれば「あとで」を押して、シフト表でその日を押して入れてください。</p>`;
-    $("mc-note").hidden = !noPunch;
+    $("mc-sum").outerHTML = c.sum.replace(`<div class="mc-sum four">`, `<div class="mc-sum four" id="mc-sum">`);
+    $("mc-list").innerHTML = c.cal + (c.any ? "" : `<p class="mc-empty">${mcMonth(ym)}の勤務の記録はありません。働いた日があれば「あとで」を押して、カレンダーでその日を押して入れてください。</p>`);
+    $("mc-note").hidden = !c.noPunch;
     for (const b of $("mc-list").querySelectorAll("[data-mc]")) b.onclick = () => openSheet(b.dataset.mc);
   }
   // put off: asked again at the next start of the app (the line on ホーム opens it before then)
@@ -6149,7 +6202,7 @@ window.addEventListener("error", function (e) {
           (r?.in && r.planIn && !r.fromPlan && key >= today ? `<span class="pl">予定 ${esc(r.planIn)}–${esc(r.planOut || "")}</span>` : "") +
           (r?.in ? `<span class="tm">${shown}${r.out ? "" : '<span class="live">勤務中</span>'}</span>`
             : (r?.store || r?.planIn) && key >= today ? `<span class="plan"><span class="pw">予定</span>${r.planIn ? span(r.planIn, r.planOut) : ""}</span>` : "") +
-          (r?.early && r?.in ? `<span class="el">早退</span>` : "") +
+          (r?.in && (r?.early || r?.adjust) ? `<span class="el">${r.adjust ? "調整" : "早退"}</span>` : "") +
           // a day with no shift yet shows the mark sent as シフト希望 (🚄 遠方可 / ○ / △)
           (!r?.in && !r?.store && !r?.planIn && !r?.absent && hopes[key] ? `<span class="hp hp-${{ "○遠": "far", "△": "maybe" }[hopes[key]] || "ok"}">${{ "○遠": `<i class="ico ico-train" aria-hidden="true"></i>`, "△": "△" }[hopes[key]] || "○"}<small>希望</small></span>` : "") +
           (r?.transport || r?.km != null ? `<span class="tr">${esc(r.transport || "")}${r.rideWith ? `（${esc(r.rideWith)}）` : ""}${r.km != null ? ` ${r.km}km` : ""}</span>` : "") +
@@ -6352,8 +6405,10 @@ window.addEventListener("error", function (e) {
     $("f-got").style.display = ahead ? "none" : "";
     $("f-early").checked = !!r?.early;
     $("f-early-reason").value = r?.earlyReason || "";
+    $("f-adjust").checked = !!r?.adjust;
     // 早退 and 実働 belong to a day that is over: clocked out, a past day, or a plan whose time has passed
     $("f-early-box").hidden = !(r?.out || actual.out || (eff?.fromPlan && eff.out));
+    $("f-adjust-box").hidden = $("f-early-box").hidden;
     syncEarly();
     // a new day starts from the last store and route entered, since most shifts repeat
     const last = doc("billing").lastShift || {}, src = r || last;
@@ -6517,6 +6572,8 @@ window.addEventListener("error", function (e) {
       memo: $("f-memo").value.trim(),
       early: inMs != null && $("f-early").checked,
       earlyReason: inMs != null && $("f-early").checked ? $("f-early-reason").value.trim() : "",
+      // 2026-12-21 the owner: a 遅刻・早退 the store asked for (残業調整): counted as neither, and TP as on a full day
+      adjust: inMs != null && $("f-adjust").checked,
       // the key presses (for TP) and Themis's mark on a shift it put in stay as they were
       punchIn: prev?.punchIn, punchOut: prev?.punchOut, adminPlan: prev?.adminPlan,
       got: prev?.got, roles: prev?.roles, role: prev?.role, gotAt: prev?.gotAt,
@@ -6693,6 +6750,7 @@ window.addEventListener("error", function (e) {
     $("r-early").checked = !!r?.early || leftEarly(key, r?.planIn, r?.planOut, r?.out);
     $("r-early-reason").value = r?.earlyReason || "";
     $("r-early-wrap").hidden = !$("r-early").checked;
+    $("r-adjust").checked = !!r?.adjust;
     if (gotOn()) { gotStart(r, doc("billing").lastShift?.carrier); gotPaint($("r-got")); }
     $("res-sheet").hidden = false; $("res-sheet").querySelector(".modal").scrollTop = 0;
     focusIfMouse($("r-text"));
@@ -6708,6 +6766,7 @@ window.addEventListener("error", function (e) {
     if (gotOn()) { r.memo = $("r-text").value.trim(); gotSave(r); } else r.result = $("r-text").value.trim();
     r.early = $("r-early").checked;
     r.earlyReason = r.early ? $("r-early-reason").value.trim() : "";
+    r.adjust = $("r-adjust").checked;
     $("res-sheet").hidden = true;
     render();
     msg(hasResult(r) ? "稼働実績を保存しました。" : "稼働実績は空のまま保存しました。");
@@ -7243,7 +7302,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.37.1", APP_DATE = "2026-12-21";
+  const APP_VER = "2.39.0", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7726,10 +7785,12 @@ window.addEventListener("error", function (e) {
   // resolves true for the OK button, false for やめる or a tap outside the box
   // noText: the other button's words (戻る when left out); a tap outside the box answers null
   const ASK_NO = $("ask-no").textContent;
-  function ask(title, body, okText, danger, noText) {
+  function ask(title, body, okText, danger, noText, extra) {
     // noText null: only the one button, and a tap beside the box does not close it (a question that must be answered)
+    // extra: HTML shown under the words (the month's calendar before a 請求書 is sent)
     const only = noText === null;
-    $("ask-h").textContent = title; $("ask-body").textContent = body; $("ask-no").textContent = noText || ASK_NO;
+    $("ask-h").textContent = title; $("ask-body").textContent = body;
+    $("ask-extra").innerHTML = extra || ""; $("ask-extra").hidden = !extra; $("ask-no").textContent = noText || ASK_NO;
     $("ask-no").hidden = only; $("ask-yes").style.gridColumn = only ? "1 / -1" : "";
     $("ask-yes").textContent = okText; $("ask-yes").className = `btn ${danger ? "danger armed" : "primary"}`;
     $("ask-sheet").querySelector(".modal").classList.toggle("danger", !!danger);
@@ -8116,7 +8177,7 @@ window.addEventListener("error", function (e) {
     const plan = adData.owner ? `<button type="button" class="btn primary ad-plan" data-plan="${key}">${r && (r[DH.store] || r[DH.pIn]) ? "シフトを変更" : "シフトを入力"}</button>` : "";
     const title = `<h3 class="ad-h3">${mo}月${d}日（${WD[wd]}）${holidayName(key) ? `<small>${esc(holidayName(key))}</small>` : ""}</h3>`;
     if (!r) return title + `<p class="hint">この日の記録はありません。</p>` + (wkGot?.[key] ? gotDayBox(wkGot[key]) : "") + plan;
-    const items = [["区分", `${r[DH.kind]}${r[DH.early] ? "・早退" : ""}`], ["稼働店舗", r[DH.store]], ["予定", r[DH.pIn] ? `${r[DH.pIn]}–${r[DH.pOut]}` : ""],
+    const items = [["区分", `${r[DH.kind]}${r[DH.early] ? "・" + r[DH.early] : ""}`], ["稼働店舗", r[DH.store]], ["予定", r[DH.pIn] ? `${r[DH.pIn]}–${r[DH.pOut]}` : ""],
       ["起床", r[DH.wake]], ["出発", r[DH.dep]], ["出勤", r[DH.in]], ["退勤", r[DH.out]], ["稼働", r[DH.work]],
       ["交通機関", r[DH.transport]], ["同乗者", r[DH.ride]], ["距離", r[DH.km] ? `${r[DH.km]} km` : ""],
       ["欠勤理由", r[DH.absWhy]], ["早退理由", r[DH.earlyWhy]], ["メモ", r[DH.memo]]].filter(([, v]) => v);
