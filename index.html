@@ -3124,7 +3124,6 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <p class="inv-need" id="inv-need" role="status" hidden></p>
       <div class="actions">
         <button type="button" class="btn okay" id="a-submit">提出する</button>
-        <button type="button" class="btn okay" id="a-paid" hidden>入金を確認しました</button>
         <button type="button" class="btn" id="a-pdf" hidden>請求書PDFを見る・保存する</button>
         <button type="button" class="btn danger" id="a-undo" hidden>提出を取り消す</button>
       </div>
@@ -3883,7 +3882,8 @@ window.addEventListener("error", function (e) {
     $("sl-prev").onclick = () => slGo(SL.i - 1);
     $("sl-next").onclick = () => slGo(SL.i + 1);
     $("sl-x").onclick = slClose;
-    $("sl-rot").onclick = () => { SL.rot = !SL.rot; slFit(); };
+    // held wide by hand, the mark closes (the phone itself is what was turned)
+    $("sl-rot").onclick = () => { if (!SL.rot && slLand()) { slClose(); return; } SL.rot = !SL.rot; slFit(); };
     addEventListener("resize", () => { if (!v.hidden) slFit(); });
     document.addEventListener("keydown", (e) => {
       if (v.hidden) return;
@@ -3903,11 +3903,13 @@ window.addEventListener("error", function (e) {
   function slClose() { const v = $("sl-view"); if (!v) return; v.hidden = true; $("sl-track").innerHTML = ""; SL.rot = false; slFit(); }
   // turned: the viewer is laid out wide (the phone's height) and rotated a quarter turn; a phone already held wide needs no turn
   const slTurned = () => SL.rot && innerHeight > innerWidth;
+  // a phone turned wide by hand: the same full view (on a computer the screen is always wide, so not there)
+  const slLand = () => innerWidth > innerHeight && matchMedia("(pointer: coarse)").matches;
   function slFit() {
     const v = $("sl-view"); if (!v) return;
-    v.classList.toggle("sl-rot", slTurned()); v.classList.toggle("sl-full", SL.rot);
+    v.classList.toggle("sl-rot", slTurned()); v.classList.toggle("sl-full", SL.rot || slLand());
     v.style.setProperty("--sw", innerWidth + "px"); v.style.setProperty("--sh", innerHeight + "px");
-    const r = $("sl-rot"); r.innerHTML = SL.rot ? SL_SMALL : SL_BIG; r.setAttribute("aria-label", SL.rot ? "縦画面にもどす" : "横画面で大きく見る");
+    const r = $("sl-rot"), full = SL.rot || slLand(); r.innerHTML = full ? SL_SMALL : SL_BIG; r.setAttribute("aria-label", SL.rot ? "縦画面にもどす" : full ? "閉じる" : "横画面で大きく見る");
     // the mark sits on the slide's lower right corner (the slide is 16:9, in the middle of the stage)
     const st = $("sl-stage"), w = st.clientWidth, h = st.clientHeight, sh = Math.min(h, w * 9 / 16), sw = sh * 16 / 9;
     st.style.setProperty("--gx", (w - sw) / 2 + "px"); st.style.setProperty("--gy", (h - sh) / 2 + "px");
@@ -5582,7 +5584,7 @@ window.addEventListener("error", function (e) {
     const st = inv.status || "draft", [y, m] = ym.split("-").map(Number);
     $("inv-title").textContent = `${y}年${m}月分の請求書`;
     const pill = $("inv-status"); pill.dataset.s = st;
-    pill.textContent = st === "paid" ? (inv.confirmedOn ? "入金確認済み" : `入金されました（${jDate(inv.paidOn)}）`) : st === "submitted" ? `提出済み（${jDate(inv.submittedOn)}）` : "";
+    pill.textContent = st === "paid" ? `入金されました（${jDate(inv.paidOn)}）` : st === "submitted" ? `提出済み（${jDate(inv.submittedOn)}）` : "";
     pill.hidden = st === "draft";   // a draft needs no label; only 提出済み / 入金済み are shown
     // nothing to see until Themis has set the amount
     const noAmt = st === "draft" && inv.fixedAmount == null;
@@ -5590,8 +5592,8 @@ window.addEventListener("error", function (e) {
     for (const el of $("p-inv").children) if (!el.matches(".inv-head, #inv-locked, #pyt-card, #past-card")) el.style.display = noAmt ? "none" : "";
     const locked = st !== "draft";
     $("fs-set").disabled = locked;
-    // Themis marks the payment; the member then confirms the money arrived. A paid invoice can no longer be withdrawn
-    $("a-submit").hidden = locked; $("a-paid").hidden = !(st === "paid" && !inv.confirmedOn); $("a-undo").hidden = st !== "submitted" || !!inv.past;
+    // Themis marks the payment (2026-12-21 the owner: the member no longer confirms it). A paid invoice can no longer be withdrawn
+    $("a-submit").hidden = locked; $("a-undo").hidden = st !== "submitted" || !!inv.past;
     // the invoice as sent can be opened and kept by the person too
     $("a-pdf").hidden = !(locked && inv.pdfUrl);
     paintPs();
@@ -5769,13 +5771,6 @@ window.addEventListener("error", function (e) {
       busyOff();
       invMsg(e?.message ? `提出できませんでした。${e.message}` : "提出できませんでした。通信状況を確認して、もう一度押してください。");
     } finally { renderInvoice(); }
-  };
-  $("a-paid").onclick = async () => {
-    const ym = viewYm(), inv = doc("inv-" + ym);
-    $("a-paid").disabled = true;
-    try { inv.confirmedOn = await call("api_confirmPaid", ym); renderInvoice(); invMsg("入金を確認しました。ありがとうございました。"); }
-    catch (e) { invMsg(errText(e)); }
-    finally { $("a-paid").disabled = false; }
   };
   let undoArmed = false;
   $("a-undo").onclick = async () => {
@@ -7194,7 +7189,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.34.2", APP_DATE = "2026-12-21";
+  const APP_VER = "2.35.0", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -7406,6 +7401,7 @@ window.addEventListener("error", function (e) {
   // 2026-12-09 the owner: one column, in this order; 管理・運営・タスク are worked from the bar at the foot. 運営 only for 運営
   const PICKS = [["app", "通常アプリ", "打刻・シフト・請求書"], ["kanri", "管理", "今日・勤怠・週末・問い合わせ"],
     ["task", "タスク", "やること・期限・進捗（毎朝LINEのグループに流れます）"], ["unei", "運営", "報酬・給与・他社請求・メンバー・ポイント・お知らせ", 1]];
+  const pickSub = (p) => (p[0] === "unei" && !window.TC_REP ? "他社請求・メンバー・ポイント・お知らせ" : p[2]);
   const PICK_ICON = {
     app: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     kanri: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>',
@@ -7436,7 +7432,7 @@ window.addEventListener("error", function (e) {
   $("xm-logout").onclick = () => $("logout").click();
   function paintPick() {
     $("pick-grid").innerHTML = PICKS.filter((x) => !x[3] || window.TC_OWNER)
-      .map(([k, t, d]) => `<button type="button" class="pick-card" data-pick="${k}">${pickSvg(k)}<b>${t}</b><span>${d}</span></button>`).join("");
+      .map((p) => `<button type="button" class="pick-card" data-pick="${p[0]}">${pickSvg(p[0])}<b>${p[1]}</b><span>${pickSub(p)}</span></button>`).join("");
     for (const b of $("pick-grid").querySelectorAll("[data-pick]")) b.onclick = () => pickGo(b.dataset.pick);
   }
   function goMode(to) {
@@ -7472,7 +7468,7 @@ window.addEventListener("error", function (e) {
     nav.hidden = !on || !window.TC_PICK;
     if (nav.hidden) return;
     const cur = pickOn === "menu" ? "menu" : on === "task" ? taskView : adTab, btn = (k, t) => `<button type="button" data-x="${k}"${k === cur ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${XICON[k]}</svg><span>${t}</span></button>`;
-    nav.firstElementChild.innerHTML = XTABS[on].map(([k, t]) => btn(k, t)).join("") + btn("menu", "メニュー");
+    nav.firstElementChild.innerHTML = XTABS[on].filter(([k]) => k !== "inv" || window.TC_REP).map(([k, t]) => btn(k, t)).join("") + btn("menu", "メニュー");
     // a red mark on 問い合わせ while some wait for an answer
     nav.querySelector('[data-x="ask"]')?.classList.toggle("has-new", (inbox.askOpen || 0) > 0);
     for (const b of nav.querySelectorAll("[data-x]")) b.onclick = () => {
@@ -7721,7 +7717,7 @@ window.addEventListener("error", function (e) {
     const sp = spaceOf(adTab);
     adLast[sp] = adTab;
     for (const b of $("ad-tabs").querySelectorAll("button")) {
-      b.hidden = spaceOf(b.dataset.t) !== sp || (sp === "unei" && !window.TC_OWNER);
+      b.hidden = spaceOf(b.dataset.t) !== sp || (sp === "unei" && !window.TC_OWNER) || (b.dataset.t === "inv" && !window.TC_REP);
       b.setAttribute("aria-selected", b.dataset.t === adTab);
     }
     for (const b of $("ad-space").querySelectorAll("button")) b.setAttribute("aria-selected", b.dataset.s === sp);
@@ -7756,6 +7752,8 @@ window.addEventListener("error", function (e) {
     if (adTab === "got") { adTab = "work"; adPerson = null; }   // 2026-11-08 the 成果 tab was folded into 勤怠
     // 2026-12-16 the owner: 売上 off the 運営画面, お知らせ (with 「お知らせを出す」) back in its place
     if (adTab === "sales") adTab = "inv";
+    // 2026-12-21 the owner: 報酬・給与 is shown to 代表 only (運営 starts on 他社請求)
+    if (adTab === "inv" && !window.TC_REP) adTab = "bills";
     paintAdTabs();
     const monthly = adTab === "work" || adTab === "inv" || adTab === "hope";
     // 2026-12-05 the owner asked for 他社請求 month by month: the same ‹ › as the other tabs, by the month of the work (「11月分」)
@@ -8218,17 +8216,17 @@ window.addEventListener("error", function (e) {
     const stOf = (m) => {
       const r = byName[m.name];
       if (!r || r[4] === "下書き") return worked.has(m.name) || (r && r[10]) ? "none" : "nobill";
-      return r[4] === "提出済み" ? "sent" : r[9] ? "ok" : "paid";
+      return r[4] === "提出済み" ? "sent" : "paid";
     };
     const cnt = (k) => live.filter((m) => !m.test && stOf(m) === k).length;
-    const label = { nobill: "請求なし", none: "未提出", sent: "提出済み", paid: "入金完了・本人の確認待ち", ok: "本人が入金を確認済み" };
+    const label = { nobill: "請求なし", none: "未提出", sent: "提出済み", paid: "入金完了" };
     $("ad-body").innerHTML = `<div id="iv-past"></div><div id="iv-fix"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
-      `<div class="ad-stats">` + [["未提出", "none"], ["提出済み", "sent"], ["確認待ち", "paid"], ["確認済み", "ok"]]
+      `<div class="ad-stats">` + [["未提出", "none"], ["提出済み", "sent"], ["入金完了", "paid"]]
         .map(([t, k]) => `<div class="ad-stat${k === "sent" && cnt(k) ? " warn" : ""}"><span>${t}</span><b class="num">${cnt(k)}</b></div>`).join("") + `</div>` +
       byWork(live).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
         const r = byName[m.name], k = stOf(m);
         return `<div class="ad-card${k === "nobill" ? " dim" : ""}" data-id="${esc(m.id)}" data-name="${esc(m.name)}">` +
-          `<div class="ad-card-h"><span>${numName(i, m.name)}</span><span class="st st-${{ nobill: "none", none: "late", sent: "work", paid: "late", ok: "done" }[k]}">${label[k]}</span></div>` +
+          `<div class="ad-card-h"><span>${numName(i, m.name)}</span><span class="st st-${{ nobill: "none", none: "late", sent: "work", paid: "done" }[k]}">${label[k]}</span></div>` +
           // whose phone does not take the notices: they see the red dot only once they open the app
           ((k === "none" || k === "nobill") && !m.push ? `<p class="hint">通知オフ：スマホに通知が届きません（アプリを開くと赤い丸で気づけます）</p>` : "") +
           (k === "none" || k === "nobill"
@@ -8237,7 +8235,7 @@ window.addEventListener("error", function (e) {
               : `<div class="ad-amount"><input type="number" min="0" step="1" inputmode="numeric" placeholder="例：200000" value="${esc(adAmtTyped[ym + m.id] ?? (r?.[10] || ""))}" aria-label="${esc(m.name)}さんの請求金額（税込）">` +
                 `<span>円（税込）</span><button type="button" class="tool" data-amount>金額を確定</button></div>`)
             : `<div class="ad-acts">${r[7] ? `<button type="button" class="tool" data-pdf>請求書PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` : ""}` +
-            (k === "sent" ? `<button type="button" class="tool" data-unsubmit>提出を取り消す</button><button type="button" class="btn primary sm" data-paid>入金完了</button>` : `<span class="hint">入金 ${esc(r[6])}${r[9] ? `・確認 ${esc(r[9].slice(0, 10))}` : ""}</span><button type="button" class="tool" data-unpaid>取り消す</button>`) + `</div>`) +
+            (k === "sent" ? `<button type="button" class="tool" data-unsubmit>提出を取り消す</button><button type="button" class="btn primary sm" data-paid>入金完了</button>` : `<span class="hint">入金 ${esc(r[6])}</span><button type="button" class="tool" data-unpaid>取り消す</button>`) + `</div>`) +
           `</div>`;
       }).join("") + `</div>`).join("");
     const card = (b) => b.closest(".ad-card");
@@ -8249,7 +8247,7 @@ window.addEventListener("error", function (e) {
     for (const b of $("ad-body").querySelectorAll("[data-paid],[data-unpaid]")) b.onclick = () => {
       const c = card(b), paid = b.hasAttribute("data-paid"), name = c.dataset.name;
       adDialog(paid ? "入金完了" : "入金完了の取り消し",
-        paid ? `<p>${esc(name)}さんの${esc(ymLabel(ym))}分の入金を完了にします。<br>${esc(name)}さんに、入金を確認するよう知らせが出ます。</p>`
+        paid ? `<p>${esc(name)}さんの${esc(ymLabel(ym))}分の入金を完了にします。</p>`
           : `<p>${esc(name)}さんの${esc(ymLabel(ym))}分の入金完了を取り消して、「提出済み」に戻します。</p>`,
         paid ? "入金完了にする" : "取り消す", async () => {
           await call("api_adminSetPaid", c.dataset.id, ym, paid);
@@ -9502,8 +9500,6 @@ window.addEventListener("error", function (e) {
     fillForms(true); render();
     showMode();   // restoreView below switches straight back to the admin screen in the same step, so nothing flashes
     if (!needsSetup()) {
-      const paid = [prev, cur].filter((ym) => doc("inv-" + ym).status === "paid" && !doc("inv-" + ym).confirmedOn);
-      if (paid.length) msg(`${paid.map((ym) => Number(ym.slice(5))).join("・")}月分の入金が完了しました。メニューの「請求書」で金額を確かめて「入金を確認しました」を押してください。`);
       // 2026-12-09 the owner: an admin starts on the screen picker (unless a reload puts back the screen left)
       if (!restoreView() && window.TC_ADMIN && window.TC_PICK && !viewPicked) showPick();
       setTimeout(askAutoOut, 800);   // a day clocked out by itself since last time: asked about now
