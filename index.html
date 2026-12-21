@@ -3883,6 +3883,12 @@ window.addEventListener("error", function (e) {
     for (const b of $("lr-body").querySelectorAll(".lr-tab")) b.onclick = () => { if (b.dataset.g === lrSel) return; lrStop(); lrSel = b.dataset.g; try { localStorage.setItem("tc_lrsel", lrSel); } catch (e) {} renderLearn(); };
   }
   // 2026-12-21 the owner: the picked company stays after the app is opened again (it went back to はじめに)
+  // 2026-12-21 the owner: a tap anywhere outside the big card puts it back small
+  document.addEventListener("click", (e) => {
+    const big = document.querySelector(".lr-item.lr-big");
+    if (!big || big.contains(e.target)) return;
+    big.classList.remove("lr-big"); const pk = big.querySelector(".lr-pick"); if (pk) pk.hidden = true;
+  });
   let lrSel = (() => { try { return localStorage.getItem("tc_lrsel") || ""; } catch (e) { return ""; } })();
   // the title on the cover breaks only between words: before すすめ方 / やり方 / やること and before （…）
   const lrTitle = (t) => esc(t).replace(/(の|と)(すすめ方|やり方|やること|納め方)/g, "$1<wbr>$2").replace(/（/g, "<wbr>（");
@@ -7320,7 +7326,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.41.1", APP_DATE = "2026-12-21";
+  const APP_VER = "2.41.2", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
