@@ -1636,6 +1636,15 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .lr-play::after { content: ""; position: absolute; left: 9px; top: 7px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
 .lr-dur { position: absolute; right: 6px; bottom: 10px; padding: 0 5px; border-radius: 5px; background: rgb(0 0 0 / .7); color: #fff; font-size: 10px; font-weight: 700; }
 .lr-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
+/* 稼働前研修 have slides too: a tap on the cover asks 動画 or スライド, over the cover itself */
+.lr-item { position: relative; }
+.lr-sl { position: absolute; left: 6px; top: 6px; padding: 1px 6px; border-radius: 5px; background: rgb(0 0 0 / .6); color: #fff; font-size: 9px; font-weight: 700; }
+.lr-pick { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; display: grid; align-content: center; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgb(14 10 24 / .9); z-index: 1; }
+.lr-pick[hidden] { display: none; }
+.lr-pick button { min-height: 36px; border: 0; border-radius: 8px; background: #fff; color: #1d1530; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.lr-pick button + button { background: var(--c); color: #fff; }
+.lr-item:has(.lr-pick:not([hidden])) .lr-sl { visibility: hidden; }
+.sl-page { display: block; width: 100%; height: auto; border-radius: 4px; background: #100d16; }
 #p-train { display: grid; gap: 12px; }
 #p-train[hidden] { display: none; }
 .trn-card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; }
@@ -3769,11 +3778,12 @@ window.addEventListener("error", function (e) {
   const LR_BASE = "https://themis-portal.github.io/kenshu/";
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
-    ["はじめに", "app", "アプリの使い方", 349], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170], ["はじめに", "tax", "税金の納め方とやること", 408], ["はじめに", "shinkoku", "確定申告のやり方", 233],
-    ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528], ["docomo", "docomo-dcard", "dカードのすすめ方", 457], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315],
-    ["au", "au-plan", "auのプランとすすめ方", 514], ["au", "au-card", "au PAY カードのすすめ方", 341], ["au", "au-hikari", "auひかりのすすめ方", 644], ["au", "au-denki", "auでんきのすすめ方", 303], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296],
-    ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312],
-    ["端末", "galaxy", "Galaxyのすすめ方", 374], ["端末", "pixel", "Pixelのすすめ方", 330], ["端末", "iphone", "iPhoneのすすめ方", 353],
+    // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
+    ["はじめに", "app", "アプリの使い方", 349, 18], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
+    ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528, 19], ["docomo", "docomo-dcard", "dカードのすすめ方", 457, 15], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472, 19], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315, 16],
+    ["au", "au-plan", "auのプランとすすめ方", 514, 19], ["au", "au-card", "au PAY カードのすすめ方", 341, 15], ["au", "au-hikari", "auひかりのすすめ方", 644, 28], ["au", "au-denki", "auでんきのすすめ方", 303, 15], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305, 16], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296, 16],
+    ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471, 18], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374, 14], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487, 18], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341, 15], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317, 16], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312, 16],
+    ["端末", "galaxy", "Galaxyのすすめ方", 374, 19], ["端末", "pixel", "Pixelのすすめ方", 330, 18], ["端末", "iphone", "iPhoneのすすめ方", 353, 17],
   ];
   let lrOpen = null;
   function renderLearn() {
@@ -3784,13 +3794,27 @@ window.addEventListener("error", function (e) {
     // the groups (はじめに, docomo, …) are tabs side by side in each company's color; the picked one shows its videos as
     // cards with the cover picture, and tapping the cover plays the video in its place
     const vs = list.filter((v) => v[0] === lrSel);
-    $("lr-body").innerHTML = `<h4 class="bl-h lr-h">研修資料</h4><p class="hint lr-hint"><span>上で会社を選んで、</span><span>動画の画像をタップすると再生します。</span></p>` +
+    $("lr-body").innerHTML = `<h4 class="bl-h lr-h">研修資料</h4><p class="hint lr-hint"><span>上で会社を選んで、</span><span>画像をタップすると見られます。</span></p>` +
       `<div class="lr-tabs" role="tablist">` + groups.map((g) => `<button type="button" class="lr-tab" role="tab" data-g="${esc(g)}" data-c="${LR_COLOR[g] || "base"}" aria-selected="${g === lrSel}">${esc(g)}<small>${list.filter((v) => v[0] === g).length}本</small></button>`).join("") + `</div>` +
-      `<div class="lr-list" data-c="${LR_COLOR[lrSel] || "base"}">` + vs.map(([, f, t, s]) =>
-        `<div class="lr-item" data-lr="${f}"><button type="button" class="lr-thumb" aria-label="${esc(t)}を再生"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
-        `<i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button></div>`).join("") + `</div>`;
+      `<div class="lr-list" data-c="${LR_COLOR[lrSel] || "base"}">` + vs.map(([, f, t, s, n]) =>
+        `<div class="lr-item" data-lr="${f}"${n ? ` data-sl="${n}"` : ""}><button type="button" class="lr-thumb" aria-label="${esc(t)}${n ? "を開く" : "を再生"}"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
+        (n ? `<span class="lr-sl">動画・スライド</span>` : "") +
+        `<i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button>` +
+        (n ? `<div class="lr-pick" hidden><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button></div>` : "") + `</div>`).join("") + `</div>`;
     lrOpen = null;
-    for (const b of $("lr-body").querySelectorAll(".lr-thumb")) b.onclick = () => lrPlay(b.closest(".lr-item"));
+    // a cover with slides asks which one first; a tap on the dark space around the two buttons puts the question away
+    for (const b of $("lr-body").querySelectorAll(".lr-thumb")) b.onclick = () => {
+      const it = b.closest(".lr-item"), pk = it.querySelector(".lr-pick");
+      if (!pk) { lrPlay(it); return; }
+      for (const o of $("lr-body").querySelectorAll(".lr-pick")) if (o !== pk) o.hidden = true;
+      pk.hidden = false;
+    };
+    for (const pk of $("lr-body").querySelectorAll(".lr-pick")) pk.onclick = (e) => {
+      const a = e.target.closest("button")?.dataset.a, it = pk.closest(".lr-item");
+      pk.hidden = true;
+      if (a === "v") lrPlay(it);
+      if (a === "s") { lrStop(); lrSlides(it.dataset.lr, +it.dataset.sl); }
+    };
     for (const b of $("lr-body").querySelectorAll(".lr-tab")) b.onclick = () => { if (b.dataset.g === lrSel) return; lrStop(); lrSel = b.dataset.g; renderLearn(); };
   }
   let lrSel = "";
@@ -3818,6 +3842,15 @@ window.addEventListener("error", function (e) {
     const t = it.querySelector(".lr-thumb");
     if (t) t.hidden = false;
     it.classList.remove("lr-on");
+  }
+  // the slides open in the PDF viewer (fingers may zoom in there), one picture per slide, top to bottom
+  function lrSlides(f, n) {
+    const t = (LR_VIDEOS.find((v) => v[1] === f) || [])[2] || "スライド";
+    $("pdf-h").textContent = t + "（スライド）"; $("pdf-msg").textContent = "";
+    $("pdf-save").hidden = true; pdfShown = null; $("pdf-view").dataset.turn = "";
+    $("pdf-pages").innerHTML = Array.from({ length: n }, (_, i) => `<img class="sl-page" alt="スライド ${i + 1}" loading="lazy" width="1600" height="900" src="${LR_BASE}${f}-s/${String(i + 1).padStart(2, "0")}.jpg">`).join("");
+    $("pdf-pages").scrollTop = 0;
+    $("pdf-view").hidden = false; allowZoom(true);
   }
 
   // ---- tabs + month ----
@@ -7061,7 +7094,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.32.0", APP_DATE = "2026-12-21";
+  const APP_VER = "2.33.0", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8318,7 +8351,7 @@ window.addEventListener("error", function (e) {
   // load: () => the PDF's bytes (from the owner's Drive, or made on this page)
   async function viewPdf(title, load, fname) {
     $("pdf-h").textContent = title; $("pdf-pages").innerHTML = ""; $("pdf-msg").textContent = "読み込んでいます…";
-    $("pdf-view").hidden = false; $("pdf-save").disabled = true; pdfShown = null; allowZoom(true);
+    $("pdf-view").hidden = false; $("pdf-save").disabled = true; $("pdf-save").hidden = false; pdfShown = null; allowZoom(true);
     const turn = $("pdf-view").dataset.turn = String(Date.now());
     try {
       const [bytes] = await Promise.all([load(), pdfLib()]);
@@ -8349,7 +8382,7 @@ window.addEventListener("error", function (e) {
   // the viewer sits in the page's scroller, under the bottom bar (which then covered its foot): it is moved to the
   // body, so it covers the whole screen like the other sheets
   document.body.appendChild($("pdf-view"));
-  const closePdf = () => { $("pdf-view").hidden = true; allowZoom(false); $("pdf-view").dataset.turn = ""; $("pdf-pages").innerHTML = ""; pdfShown = null; };
+  const closePdf = () => { $("pdf-view").hidden = true; $("pdf-save").hidden = false; allowZoom(false); $("pdf-view").dataset.turn = ""; $("pdf-pages").innerHTML = ""; pdfShown = null; };
   $("pdf-close").onclick = closePdf;
   // a tap outside the pages (the dark backdrop, or the grey space around a page) closes it too
   $("pdf-view").onclick = (e) => { if (e.target === $("pdf-view") || e.target === $("pdf-pages")) closePdf(); };
