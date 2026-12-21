@@ -1658,6 +1658,10 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .sl-page { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #100d16; -webkit-user-drag: none; pointer-events: none; }
 .sl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 56px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
 .sl-arrow[hidden] { display: none; }
+/* 横画面: only the slide, as big as it goes; the mark moves to the left */
+.sl-view.sl-full { grid-template-rows: 1fr; }
+.sl-full .sl-bar, .sl-full .sl-foot { display: none; }
+.sl-full .sl-big { right: auto; left: calc(var(--gx, 0px) + 8px); }
 .sl-big { position: absolute; right: calc(var(--gx, 0px) + 8px); bottom: calc(var(--gy, 0px) + 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; cursor: pointer; }
 .sl-prev { left: 6px; } .sl-next { right: 6px; }
 .sl-foot { display: flex; gap: 8px; padding: 8px 12px 12px; }
@@ -3901,7 +3905,7 @@ window.addEventListener("error", function (e) {
   const slTurned = () => SL.rot && innerHeight > innerWidth;
   function slFit() {
     const v = $("sl-view"); if (!v) return;
-    v.classList.toggle("sl-rot", slTurned());
+    v.classList.toggle("sl-rot", slTurned()); v.classList.toggle("sl-full", SL.rot);
     v.style.setProperty("--sw", innerWidth + "px"); v.style.setProperty("--sh", innerHeight + "px");
     const r = $("sl-rot"); r.innerHTML = SL.rot ? SL_SMALL : SL_BIG; r.setAttribute("aria-label", SL.rot ? "縦画面にもどす" : "横画面で大きく見る");
     // the mark sits on the slide's lower right corner (the slide is 16:9, in the middle of the stage)
@@ -7190,7 +7194,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.34.1", APP_DATE = "2026-12-21";
+  const APP_VER = "2.34.2", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
