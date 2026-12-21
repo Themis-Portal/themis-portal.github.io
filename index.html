@@ -3884,7 +3884,10 @@ window.addEventListener("error", function (e) {
     $("sl-x").onclick = slClose;
     // held wide by hand, the mark closes (the phone itself is what was turned)
     $("sl-rot").onclick = () => { if (!SL.rot && (slLand() || SL.tilt)) { slClose(); return; } SL.rot = !SL.rot; slFit(); if (slPC()) slPcBig(SL.rot); };
-    addEventListener("resize", () => { if (!v.hidden) slFit(); });
+    // an iPhone tells the new size late after turning: fit again a little later too
+    const refit = () => { if (v.hidden) return; if (SL.tilt && slWide()) SL.tilt = 0; slFit(); };
+    addEventListener("resize", () => { refit(); setTimeout(refit, 150); setTimeout(refit, 500); });
+    addEventListener("orientationchange", () => { setTimeout(refit, 150); setTimeout(refit, 500); });
     document.addEventListener("keydown", (e) => {
       if (v.hidden) return;
       if (e.key === "ArrowRight") slGo(SL.i + 1); else if (e.key === "ArrowLeft") slGo(SL.i - 1); else if (e.key === "Escape") slClose(); else return;
@@ -3910,16 +3913,23 @@ window.addEventListener("error", function (e) {
     const g = e.accelerationIncludingGravity; if (!g || g.x == null) return;
     // iPhone reports gravity the other way round from Android
     const x = SL_IOS ? -g.x : g.x, y = Math.abs(g.y || 0), ax = Math.abs(x);
-    let t = SL.tilt;
+    let t = SL.want == null ? SL.tilt : SL.want;
     if (ax > 6.5 && ax > y + 3) t = x > 0 ? 1 : -1; else if (y > 6.5 && y > ax + 3) t = 0;
-    if (t !== SL.tilt) { SL.tilt = t; slFit(); }
+    if (t === (SL.want == null ? SL.tilt : SL.want)) return;
+    clearTimeout(SL.tw); SL.want = t;
+    // upright again: at once. Sideways: wait for the phone to turn the page by itself (an iPhone, or a browser that is
+    // not locked upright, turns it wide); only a page that stayed upright is turned here — turning both made it a mess
+    if (!t) { SL.want = null; if (SL.tilt) { SL.tilt = 0; slFit(); } return; }
+    SL.tw = setTimeout(() => { SL.want = null; if (slWide()) return; SL.tilt = t; slFit(); }, 700);
   }
+  // the page itself is wide (the phone turned it)
+  const slWide = () => innerWidth > innerHeight;
   function slTiltOn() {
     const go = () => addEventListener("devicemotion", slMotion);
     const ask = window.DeviceMotionEvent && DeviceMotionEvent.requestPermission;
     if (ask) DeviceMotionEvent.requestPermission().then((s) => { if (s === "granted") go(); }).catch(() => {}); else go();
   }
-  function slTiltOff() { removeEventListener("devicemotion", slMotion); }
+  function slTiltOff() { removeEventListener("devicemotion", slMotion); clearTimeout(SL.tw); SL.want = null; }
   // turned: the viewer is laid out wide (the phone's height) and rotated a quarter turn; a phone already held wide needs no turn
   const slTurned = () => (SL.rot || !!SL.tilt) && innerHeight > innerWidth;
   // which way: as the phone is tilted, else clockwise (the mark)
@@ -7233,7 +7243,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.37.0", APP_DATE = "2026-12-21";
+  const APP_VER = "2.37.1", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
