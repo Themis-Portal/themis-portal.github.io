@@ -4605,13 +4605,13 @@ window.addEventListener("error", function (e) {
       return `<div class="cel-card${c.me ? " me" : ""}"><span class="cel-ic" aria-hidden="true">${icon}</span>` +
         (c.me
           ? `<div class="cel-t"><b>${c.kind === "birth" ? "お誕生日" : what}おめでとうございます！</b><small>みんなから「おめでとう」が <b class="num">${c.count}</b>件 届いています</small></div>`
-          : `<div class="cel-t"><b><span class="nm-pill${yrCls(c.name)}">${esc(c.name)}</span>さんの${what}</b><small>${c.count ? `${c.count}人がおめでとうを送りました` : `おめでとうで${c.tp || 10}TPが届きます`}</small></div>` +
+          : `<div class="cel-t"><b><span class="nm-pill${yrCls(c.name)}">${esc(c.name)}</span>さんの${what}</b><small>${c.count ? `${c.count}人がおめでとうを送りました` : (c.tp ? `おめでとうで${c.tp}TPが届きます` : "おめでとうを送りましょう")}</small></div>` +
             (c.sent ? `<span class="cel-sent">✓ 送りました</span>` : `<button type="button" class="btn primary cel-go" data-congrats="${esc(c.id)}"><i class="ico ico-party" aria-hidden="true"></i>おめでとう</button>`)) + `</div>`;
     }).join("");
     for (const b of box.querySelectorAll("[data-congrats]")) b.onclick = async () => {
       const c = celebs.find((x) => x.id === b.dataset.congrats);
       busyOn("おめでとうを送っています");
-      try { celebs = JSON.parse(await call("api_congrats", c.id)); busyOff(); paintCelebs(); sendFx("party", "おめでとうを送りました", `${c.name}さんに ${c.tp || 10}TP`); }
+      try { celebs = JSON.parse(await call("api_congrats", c.id)); busyOff(); paintCelebs(); sendFx("party", "おめでとうを送りました", c.tp ? `${c.name}さんに ${c.tp}TP` : `${c.name}さんに届きました`); }
       catch (e) { busyOff(); msg(errText(e)); }
     };
   }
@@ -7300,7 +7300,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.39.1", APP_DATE = "2026-12-21";
+  const APP_VER = "2.39.2", APP_DATE = "2026-12-21";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
