@@ -1652,6 +1652,31 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .lr-big .lr-pick { gap: 10px; padding: 14px clamp(16px, 12%, 80px); background: rgb(14 10 24 / .82); }
 .lr-big .lr-pick button { min-height: 46px; font-size: 15px; border-radius: 10px; }
 .lr-pick-t { margin: 0 0 2px; text-align: center; font-size: 15px; font-weight: 900; line-height: 1.35; color: #fff; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+/* three to choose from: lower buttons, so they stay inside the card */
+.lr-pick:has([data-a="q"]) { gap: 5px; }
+.lr-big .lr-pick:has([data-a="q"]) { gap: 8px; padding-block: 8px; }
+.lr-big .lr-pick:has([data-a="q"]) button { min-height: 40px; }
+.lr-pick button[data-a="q"] { background: #ffd77a; color: #1d1530; }
+.qz-view { position: fixed; inset: 0; z-index: 9200; display: grid; grid-template-rows: auto 1fr; background: #0f0b19; color: #fff; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.qz-view[hidden] { display: none; }
+html:has(.qz-view:not([hidden])), html:has(.qz-view:not([hidden])) body { overflow: hidden; }
+.qz-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid rgb(255 255 255 / .12); }
+.qz-bar b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qz-bar button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.qz-body { overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 620px; margin: 0 auto; padding: 22px 18px 32px; outline: none; }
+.qz-n { font-size: 14px; font-weight: 700; color: #ffd77a; font-variant-numeric: tabular-nums; }
+.qz-q { margin: 8px 0 20px; font-size: 20px; line-height: 1.5; font-weight: 900; color: #fff; }
+.qz-cs { display: grid; gap: 10px; }
+.qz-cs button { min-height: 56px; padding: 12px 16px; border: 2px solid #4b3f78; border-radius: 14px; background: #211a36; color: #fff; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; }
+.qz-cs button:disabled { cursor: default; opacity: 1; }
+.qz-cs .ok { background: #164a38; border-color: #7be0b4; } .qz-cs .ng { background: #5a1f3a; border-color: #ff8db4; } .qz-cs button.off { opacity: .5; }
+.qz-why { margin: 18px 0; padding: 14px 16px; border-radius: 14px; background: #1b1530; border-left: 5px solid #7be0b4; }
+.qz-why.ng { border-left-color: #ff8db4; }
+.qz-why b { font-size: 17px; color: #7be0b4; } .qz-why.ng b { color: #ff8db4; }
+.qz-why p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: #e8e2f6; }
+.qz-go, .qz-sub { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.qz-go { background: #8b6bff; color: #fff; } .qz-sub { margin-top: 10px; background: rgb(255 255 255 / .14); color: #fff; }
+.qz-end { padding: 40px 0 30px; text-align: center; } .qz-end strong { display: block; margin: 8px 0 14px; font-size: 28px; font-weight: 900; color: #ffd77a; } .qz-end p { margin: 0; font-size: 15px; line-height: 1.7; }
 .got-ptsum { white-space: nowrap; }
 .sl-view { position: fixed; inset: 0; z-index: 9200; background: #0b0910; color: #fff; display: grid; grid-template-rows: auto 1fr auto; overscroll-behavior: contain;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
@@ -3841,12 +3866,51 @@ window.addEventListener("error", function (e) {
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
     // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
-    ["はじめに", "app", "アプリの使い方", 343, 17], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 427, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 303, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 309, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
+    ["はじめに", "app", "アプリの使い方", 366, 18], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 359, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 269, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 266, 6], ["はじめに", "tax", "税金の納め方とやること", 447, 17], ["はじめに", "shinkoku", "確定申告のやり方", 261, 14],
     ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528, 19], ["docomo", "docomo-dcard", "dカードのすすめ方", 457, 15], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472, 19], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315, 16],
     ["au", "au-plan", "auのプランとすすめ方", 514, 19], ["au", "au-card", "au PAY カードのすすめ方", 341, 15], ["au", "au-hikari", "auひかりのすすめ方", 644, 28], ["au", "au-denki", "auでんきのすすめ方", 303, 15], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305, 16], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296, 16],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471, 18], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374, 14], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487, 18], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341, 15], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317, 16], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312, 16],
     ["端末", "galaxy", "Galaxyのすすめ方", 374, 19], ["端末", "pixel", "Pixelのすすめ方", 330, 18], ["端末", "iphone", "iPhoneのすすめ方", 353, 17],
   ];
+  // 2026-12-22 the owner: 動画・スライド・問題 apart (the quizzes left the videos). [question, choices (the first is right; shown shuffled), why]
+  const LR_QUIZ = {
+    kiso: [
+      ["UQ mobile は、どの会社のブランド？",["KDDI","ソフトバンク","ドコモ"],"au と UQ mobile が KDDI、ワイモバイルがソフトバンクのブランドです。"],
+      ["今の電話番号のまま、別の携帯会社に乗り換えることを、何と言う？",["MNP","機種変更","契約変更"],"「携帯の番号を持ち運べる」という意味です。"],
+      ["データ容量（ギガ）を使い切ると、どうなる？",["通信がとても遅くなる","電話番号が変わる","契約が終わる"],"動画が止まりやすくなります。次の月になると、また使えます。"],
+      ["12万円の携帯を24回払いで買い、1年たって乗り換えた。残りの6万円は？",["前の会社に払い続ける","払わなくてよくなる","新しい会社が必ず払う"],"まだ払っていない残りを「端末残債」と言います。乗り換えの前に、残りを確かめます。"],
+      ["番号はそのままで乗り換えて、新しい携帯も買う契約は？",["端末MNP","SIM MNP","端末新規"],"携帯は買わずに、番号そのままで乗り換えるのは SIM MNP です。"]],
+    sekkyaku: [
+      ["「携帯安くなりますよ！」とすぐに言うのは、なぜ悪い？",["根拠がないから","声が大きいから","言葉が短いから"],"安くなるかは、今の料金を聞くまでわかりません。"],
+      ["良い声のかけ方は、どの順番？",["挨拶 → 何の話か → 答えやすい質問","料金 → 挨拶 → 契約の話","質問 → 契約の話 → 挨拶"],"最後は「今の携帯料金には、ご満足されていますか？」のような、答えやすい質問です。"],
+      ["聞き方（ヒアリング）で、一番大事なことは？",["お客様の悩みや希望を理解する","商品をたくさん紹介する","早く契約してもらう"],"売ることより、お客様を理解することが先です。"],
+      ["料金の提案で、必ず確かめることは？",["割引が終わった後の料金","店舗の売上","ほかのお客様の料金"],"最初にかかるお金と、割引の条件も一緒に伝えます。"],
+      ["お客様が迷っています。どうする？",["急かさず、何が心配かを聞く","今日だけですと急かす","手続きを始めてしまう"],"納得していただいてから、手続きに進みます。"]],
+    kadou: [
+      ["遅刻しそう。いつ連絡する？",["わかった時点で、すぐ","店舗に着いてから","次の日"],"着く時間の目安も伝えます。"],
+      ["お客様の質問の答えがわからない。何と言う？",["「確認します」","「たぶん大丈夫です」","「わかりません」とだけ言う"],"うその説明や、確かめていないことの言い切りは、してはいけません。"],
+      ["お客様の暗証番号は、だれが入力する？",["お客様自身","スタッフ","店舗責任者"],"スタッフは、メモにも残しません。"],
+      ["お客様に「値引きして」と言われた。どうする？",["約束せずに、店舗の判断を待つ","その場で約束する","聞こえないふりをする"],"許可なく、値引きや特別な対応を約束してはいけません。"],
+      ["取引先から、直接、条件の話をされた。どうする？",["必ず会社を通す","その場で決める","だれにも言わない"],"取引先と個人的に条件の話をしてはいけません。"]],
+    app: [
+      ["出勤のボタンが押せない。まず確かめることは？",["シフトの予定を入れたか","ランキングの順位","TPの残り"],"予定が入っていないと、出勤は押せません。"],
+      ["出勤は、予定の時間から何分以内に押す？",["5分以内","30分以内","1時間以内"],"店舗に着いたら、すぐに押しましょう。"],
+      ["きのう、打刻を忘れた。どうする？",["カレンダーでその日を押して、時間を直す","そのままにする","今日の出勤を2回押す"],"時間を直して稼働実績を保存すると、TPも付きます。"],
+      ["月末の「勤務の確認」は、いつ出る？",["最後の日の、夜9時から","毎週月曜日","25日の朝"],"提出するまで、アプリを開くたびに出ます。"],
+      ["TPを請求書に使えるのは、いつ？",["請求書の金額が決まってから、提出する前まで","提出したあと","いつでも"],"1,000TPずつ使えます。1TPは1円です。"]],
+    tax: [
+      ["業務委託の人の税金の手続きは、だれがする？",["自分で確定申告をする","会社が年末調整をする","市役所が全部する"],"会社員は会社が年末調整をしますが、業務委託は自分で申告します。"],
+      ["報酬が月30万円。源泉を引いて、振り込まれるのは？",["281,622円","300,000円","269,370円"],"(30万円 − 12万円) × 10.21% ＝ 18,378円が引かれます。"],
+      ["仕事の日に、1人で食べたお昼ごはんは、経費になる？",["ならない","なる","半分だけなる"],"取引先との打ち合わせの飲食代は、だれと・何のためかをメモしておきます。"],
+      ["領収書は、どうする？",["取っておく（5年）","申告したら捨てる","写真を見せて捨てる"],"お金の出入りの記録は7年です。"],
+      ["家に、住民税の納付書が届いた。どうする？",["期限までに払う","そのままにする","会社に渡す"],"6月ごろに届きます。コンビニやスマホの決済アプリでも払えます。"]],
+    shinkoku: [
+      ["確定申告の期間は？",["2月16日〜3月15日","4月1日〜4月30日","12月1日〜12月31日"],"税金が足りない人は、3月15日までに払います。"],
+      ["売上に入れるのは、どの金額？",["源泉を引く前の金額","振り込まれた金額","経費を引いた金額"],"支払調書の「支払金額」を見ます。"],
+      ["払った国民健康保険と国民年金は、どこに入れる？",["社会保険料控除","経費","売上"],"経費ではありません。控除に入れると、税金が少なくなります。"],
+      ["業務委託の報酬は、どの収入の種類？",["事業所得（営業等）","給与","公的年金など"],"ほかに会社員の給料もある人は、「給与」にもチェックをつけます。"],
+      ["申告を送ったあと、必ずすることは？",["控えのPDFを保存する","支払調書を捨てる","もう一度送る"],"部屋を借りる時などに、収入の証明になります。"]],
+  };
   let lrOpen = null;
   function renderLearn() {
     // 社員 are not on 業務委託, so the tax videos under はじめに are not theirs (アプリの使い方 and the 3 稼働前研修 are for everyone)
@@ -3860,9 +3924,9 @@ window.addEventListener("error", function (e) {
       `<div class="lr-tabs" role="tablist">` + groups.map((g) => `<button type="button" class="lr-tab" role="tab" data-g="${esc(g)}" data-c="${LR_COLOR[g] || "base"}" aria-selected="${g === lrSel}">${esc(g)}<small>${list.filter((v) => v[0] === g).length}本</small></button>`).join("") + `</div>` +
       `<div class="lr-list" data-c="${LR_COLOR[lrSel] || "base"}">` + vs.map(([, f, t, s, n]) =>
         `<div class="lr-item" data-lr="${f}"${n ? ` data-sl="${n}"` : ""}><button type="button" class="lr-thumb" aria-label="${esc(t)}${n ? "を開く" : "を再生"}"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
-        (n ? `<span class="lr-sl">動画・スライド</span>` : "") +
+        (n ? `<span class="lr-sl">動画・スライド${LR_QUIZ[f] ? "・問題" : ""}</span>` : "") +
         `<i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button>` +
-        (n ? `<div class="lr-pick" hidden><p class="lr-pick-t">${lrTitle(t)}</p><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button></div>` : "") + `</div>`).join("") + `</div>`;
+        (n ? `<div class="lr-pick" hidden><p class="lr-pick-t">${lrTitle(t)}</p><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button>${LR_QUIZ[f] ? `<button type="button" data-a="q">問題を解く</button>` : ""}</div>` : "") + `</div>`).join("") + `</div>`;
     lrOpen = null;
     // a cover with slides asks which one first; a tap on the dark space around the two buttons puts the question away
     for (const b of $("lr-body").querySelectorAll(".lr-thumb")) b.onclick = () => {
@@ -3879,6 +3943,7 @@ window.addEventListener("error", function (e) {
       pk.hidden = true; it.classList.remove("lr-big");
       if (a === "v") lrPlay(it);
       if (a === "s") { lrStop(); lrSlides(it.dataset.lr, +it.dataset.sl); }
+      if (a === "q") { lrStop(); qzOpen(it.dataset.lr); }
     };
     for (const b of $("lr-body").querySelectorAll(".lr-tab")) b.onclick = () => { if (b.dataset.g === lrSel) return; lrStop(); lrSel = b.dataset.g; try { localStorage.setItem("tc_lrsel", lrSel); } catch (e) {} renderLearn(); };
   }
@@ -3914,6 +3979,44 @@ window.addEventListener("error", function (e) {
     const t = it.querySelector(".lr-thumb");
     if (t) t.hidden = false;
     it.classList.remove("lr-on");
+  }
+  // 問題: one question at a time over the whole screen; the answer and why come at the tap, the score at the end (kept nowhere)
+  const QZ = { f: "", i: 0, ok: 0 };
+  function qzOpen(f) {
+    let v = $("qz-view");
+    if (!v) {
+      v = document.createElement("div"); v.id = "qz-view"; v.className = "qz-view"; v.hidden = true;
+      v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-labelledby", "qz-h");
+      v.innerHTML = `<div class="qz-bar"><b id="qz-h"></b><button type="button" id="qz-x">閉じる</button></div><div class="qz-body" id="qz-body" tabindex="-1"></div>`;
+      document.body.appendChild(v);
+      $("qz-x").onclick = qzClose;
+      document.addEventListener("keydown", (e) => { if (!v.hidden && e.key === "Escape") qzClose(); });
+    }
+    Object.assign(QZ, { f, i: 0, ok: 0 });
+    $("qz-h").textContent = (LR_VIDEOS.find((x) => x[1] === f) || [])[2] || "問題";
+    v.hidden = false; qzShow();
+  }
+  function qzClose() { $("qz-view").hidden = true; $("qz-body").innerHTML = ""; }
+  function qzShow() {
+    const qs = LR_QUIZ[QZ.f], b = $("qz-body"), q = qs[QZ.i];
+    if (!q) {
+      const all = QZ.ok === qs.length;
+      b.innerHTML = `<div class="qz-end"><p>結果</p><strong>${qs.length}問中 ${QZ.ok}問 正解</strong><p>${all ? "全問正解です。お疲れさまでした！" : "まちがえた所は、動画やスライドで見直しましょう。"}</p></div><button type="button" class="qz-go" id="qz-again">もう一度</button><button type="button" class="qz-sub" id="qz-end">閉じる</button>`;
+      $("qz-again").onclick = () => { QZ.i = QZ.ok = 0; qzShow(); }; $("qz-end").onclick = qzClose;
+      b.scrollTop = 0; b.focus(); return;
+    }
+    const [t, cs, why] = q, order = cs.map((_, k) => k);
+    for (let k = order.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [order[k], order[r]] = [order[r], order[k]]; }
+    b.innerHTML = `<div class="qz-n">${QZ.i + 1} / ${qs.length}</div><h4 class="qz-q">${esc(t)}</h4><div class="qz-cs">${order.map((k) => `<button type="button" data-k="${k}">${esc(cs[k])}</button>`).join("")}</div><div id="qz-a" aria-live="polite"></div>`;
+    b.scrollTop = 0; b.focus();
+    for (const c of b.querySelectorAll("[data-k]")) c.onclick = () => {
+      const right = c.dataset.k === "0";
+      if (right) QZ.ok++;
+      for (const o of b.querySelectorAll("[data-k]")) { o.disabled = true; o.classList.add(o.dataset.k === "0" ? "ok" : o === c ? "ng" : "off"); }
+      $("qz-a").innerHTML = `<div class="qz-why ${right ? "ok" : "ng"}"><b>${right ? "○ 正解" : "× ちがいます"}</b><p>${right ? "" : `答えは「${esc(cs[0])}」です。<br>`}${esc(why)}</p></div><button type="button" class="qz-go" id="qz-next">${QZ.i + 1 < qs.length ? "次の問題" : "結果を見る"}</button>`;
+      $("qz-next").onclick = () => { QZ.i++; qzShow(); };
+      $("qz-next").scrollIntoView({ block: "nearest" });
+    };
   }
   // the slides open full screen, one at a time, in the middle: a swipe (or ‹ ›) turns the page,
   // and the mark on the slide turns the whole viewer sideways (the app itself stays upright, so the phone is simply turned)
@@ -7326,7 +7429,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.41.4", APP_DATE = "2026-12-22";
+  const APP_VER = "2.42.0", APP_DATE = "2026-12-22";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
