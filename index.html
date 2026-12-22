@@ -5144,10 +5144,15 @@ window.addEventListener("error", function (e) {
       let best = "gold";
       if (c.cardBest && now.card !== "gold") {
         const mk = (k, pt, fee) => { const save = total(ps, now) - total(ps, { ...now, card: k }), per = [...new Set(ps.map((p) => k === "gold" ? p.cardG : p.cardN))], name = k === "gold" ? c.card : teiCardBase(c);
-          return { k: "card", kind: k, name, save, pt, fee, note: k === "gold" ? c.noteGold : c.noteBase,
-            talk: `支払いを${name}にすると、スマホ代が${ps.length > 1 ? "1人" : ""}月${per.map(en).join("か")}安くなります。${fee ? "" : "年会費は無料です。"}` }; };
+          return { k: "card", kind: k, more: now.card === "base", name, save, pt, fee, note: k === "gold" ? c.noteGold : c.noteBase,
+            talk: `支払いを${name}にすると、` + [per.some(Boolean) ? `スマホ代が${ps.length > 1 ? "1人" : ""}月${per.filter(Boolean).map(en).join("か")}安くなります。` : "",
+              k === "gold" && back("gold") ? `${c.name}の料金の${I.c === "au" ? "最大" : ""}${c.cardRate}%がポイントでもどります。` : ""].filter(Boolean).join("") + (fee ? "" : "年会費は無料です。") }; };
+        // points a month on the customer's own bill (and the 光 they have), before tax and by whole 1,000 yen
+        const back = (k) => { const rate = k === "gold" ? c.cardRate : c.baseRate || 0, t = (x) => Math.floor(x / 1000 + 1e-6) * 10 * rate;
+          return (ps[0].noPt ? 0 : t(teiNet(ps[0], n, { ...now, card: k }) / 1.1)) + (now.h ? t(c.netMin || 0) : 0); };
         const p0 = ps[0], poiN = p0.tag === "poi" ? Math.min(spend * p0.poiN / 100, p0.capN || Infinity) : 0;
-        const gold = mk("gold", Math.round(pts(p0) - poiN), c.cardFee), base = mk("base", 0, 0), y = (x) => (x.save + x.pt) * 12 - x.fee;
+        const had = now.card === "base" ? back("base") : 0;
+        const gold = mk("gold", Math.round(pts(p0) - poiN) + back("gold") - had, c.cardFee), base = mk("base", back("base") - had, 0), y = (x) => (x.save + x.pt) * 12 - x.fee;
         const win = y(gold) > y(base) ? gold : base;
         best = win.kind;
         if (y(win) > 0) extras.push(win);
@@ -5233,7 +5238,7 @@ window.addEventListener("error", function (e) {
   // the card in full: its discount and points a year, less the 年会費, so the fee is never a surprise
   function teiCardRows(x) {
     return (x.save > 0 ? `<p><span>料金の割引</span><b class="num">年 ${en(x.save * 12)}</b></p>` : "") +
-      (x.pt || !x.kind ? `<p><span>${x.kind ? "買い物のポイントの増え" : "ポイント"}</span><b class="num">年 約${en(x.pt * 12)}</b></p>` : "") + `<p><span>年会費</span><b class="num">${x.fee ? `− ${en(x.fee)}` : "無料"}</b></p>` +
+      (x.pt || !x.kind ? `<p><span>${x.more ? "ポイントの増え" : "ポイント"}</span><b class="num">年 約${en(x.pt * 12)}</b></p>` : "") + `<p><span>年会費</span><b class="num">${x.fee ? `− ${en(x.fee)}` : "無料"}</b></p>` +
       `<p class="net ${x.year > 0 ? "ok" : "ng"}"><span>差し引き</span><b class="num">${x.year > 0 ? `年 約${en(x.year)} おトク` : `年 約${en(-x.year)} マイナス`}</b></p>`;
   }
   // お客さま用: a plan (the main one, or the sub brand) as large plain numbers, with no word of the カンペ
@@ -5275,7 +5280,7 @@ window.addEventListener("error", function (e) {
       (now ? `<dt>今の料金とくらべて</dt><dd class="num ${diff >= 0 ? "ok" : "ng"}">${diff >= 0 ? `月 ${en(diff)} 安い` : `月 ${en(-diff)} 高い`}</dd>` : "") + `</dl>` +
       (!isAlt && r.poi ? `<p class="tc-val">ポイント 月 約${en(r.poi.pts)} − 月額の差 ${en(r.poi.more)} ＝ 月 約${en(r.poi.pts - r.poi.more)} おトク</p>` +
         `<p class="tc-memo">ポイントのない「${esc(r.poi.plain)}」より月額は${en(r.poi.more)}高いけれど、買い物のポイントで取り返せる。</p>` : "") +
-      memos.map((m) => `<p class="tc-memo">${esc(m)}</p>`).join("") + (I.card === "gold" && r.c.cardWarn ? `<p class="tc-memo ng">${esc(r.c.cardWarn)}</p>` : "") + `</div>` +
+      memos.map((m) => `<p class="tc-memo">${esc(m)}</p>`).join("") + (I.card === "gold" && r.c.cardWarn && (!r.c.cardRate || v.plan.noPt) ? `<p class="tc-memo ng">${esc(r.c.cardWarn)}</p>` : "") + `</div>` +
       (call ? `<div class="tei-card tei-call"><p class="tc-k">電話のオプション</p><p class="tc-name">${call.name}</p><p class="tc-val">月 ${en(call.price)}（上の料金に入っています）</p><p class="tc-talk">「${esc(call.talk)}」</p></div>` : "") +
       v.extras.slice(0, 3).map((x, i) => `<div class="tei-card"><p class="tc-k">副商材 ${i + 1}</p><p class="tc-name">${esc(x.name)}</p>` +
         (x.k === "card" ? `<div class="tc-card">${teiCardRows(x)}</div>` +
@@ -7555,7 +7560,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.44.2", APP_DATE = "2026-12-23";
+  const APP_VER = "2.44.3", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
