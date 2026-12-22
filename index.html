@@ -3841,7 +3841,7 @@ window.addEventListener("error", function (e) {
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
     // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
-    ["はじめに", "app", "アプリの使い方", 343, 17], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 224, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
+    ["はじめに", "app", "アプリの使い方", 343, 17], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 377, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 303, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 170, 6], ["はじめに", "tax", "税金の納め方とやること", 408, 16], ["はじめに", "shinkoku", "確定申告のやり方", 233, 13],
     ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528, 19], ["docomo", "docomo-dcard", "dカードのすすめ方", 457, 15], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472, 19], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315, 16],
     ["au", "au-plan", "auのプランとすすめ方", 514, 19], ["au", "au-card", "au PAY カードのすすめ方", 341, 15], ["au", "au-hikari", "auひかりのすすめ方", 644, 28], ["au", "au-denki", "auでんきのすすめ方", 303, 15], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305, 16], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296, 16],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471, 18], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374, 14], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487, 18], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341, 15], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317, 16], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312, 16],
@@ -7326,7 +7326,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.41.2", APP_DATE = "2026-12-21";
+  const APP_VER = "2.41.3", APP_DATE = "2026-12-22";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
