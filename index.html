@@ -1636,6 +1636,10 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .lr-play { position: absolute; left: 6px; bottom: 9px; width: 24px; height: 24px; border-radius: 50%; background: rgb(0 0 0 / .55); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .85); }
 .lr-play::after { content: ""; position: absolute; left: 9px; top: 7px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
 .lr-dur { position: absolute; right: 6px; bottom: 10px; padding: 0 5px; border-radius: 5px; background: rgb(0 0 0 / .7); color: #fff; font-size: 10px; font-weight: 700; }
+/* 2026-12-22 the owner: the best score of the 問題, on the cover */
+.lr-score { position: absolute; right: 6px; top: 6px; padding: 1px 6px; border-radius: 5px; background: #ffd77a; color: #1d1530; font-size: 10px; line-height: 1.4; font-weight: 900; font-variant-numeric: tabular-nums; }
+.lr-score.all { background: #7be0b4; }
+.lr-item:has(.lr-pick:not([hidden])) .lr-score { visibility: hidden; }
 .lr-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
 /* 稼働前研修 have slides too: a tap on the cover asks 動画 or スライド, over the cover itself */
 .lr-item { position: relative; }
@@ -3866,8 +3870,8 @@ window.addEventListener("error", function (e) {
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
     // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
-    ["はじめに", "app", "アプリの使い方", 366, 18], ["はじめに", "kadou", "稼働前研修 禁止事項・注意事項", 359, 9], ["はじめに", "kiso", "稼働前研修 携帯販売の基礎知識", 269, 6], ["はじめに", "sekkyaku", "稼働前研修 接客の基本", 266, 6], ["はじめに", "tax", "税金の納め方とやること", 447, 17], ["はじめに", "shinkoku", "確定申告のやり方", 261, 14],
-    ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 528, 19], ["docomo", "docomo-dcard", "dカードのすすめ方", 457, 15], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 472, 19], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 343, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 315, 16],
+    ["はじめに", "app", "アプリの使い方", 366, 18], ["はじめに", "kadou", "禁止事項・注意事項", 359, 9], ["はじめに", "kiso", "携帯販売の基礎知識", 269, 6], ["はじめに", "sekkyaku", "接客の基本", 266, 6], ["はじめに", "tax", "税金の納め方とやること", 447, 17], ["はじめに", "shinkoku", "確定申告のやり方", 261, 14],
+    ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 563, 21], ["docomo", "docomo-dcard", "dカードのすすめ方", 482, 16], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 489, 21], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 369, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 365, 18],
     ["au", "au-plan", "auのプランとすすめ方", 514, 19], ["au", "au-card", "au PAY カードのすすめ方", 341, 15], ["au", "au-hikari", "auひかりのすすめ方", 644, 28], ["au", "au-denki", "auでんきのすすめ方", 303, 15], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 305, 16], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 296, 16],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 471, 18], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 374, 14], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 487, 18], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 341, 15], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 317, 16], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 312, 16],
     ["端末", "galaxy", "Galaxyのすすめ方", 374, 19], ["端末", "pixel", "Pixelのすすめ方", 330, 18], ["端末", "iphone", "iPhoneのすすめ方", 353, 17],
@@ -3904,6 +3908,36 @@ window.addEventListener("error", function (e) {
       ["仕事の日に、1人で食べたお昼ごはんは、経費になる？",["ならない","なる","半分だけなる"],"取引先との打ち合わせの飲食代は、だれと・何のためかをメモしておきます。"],
       ["領収書は、どうする？",["取っておく（5年）","申告したら捨てる","写真を見せて捨てる"],"お金の出入りの記録は7年です。"],
       ["家に、住民税の納付書が届いた。どうする？",["期限までに払う","そのままにする","会社に渡す"],"6月ごろに届きます。コンビニやスマホの決済アプリでも払えます。"]],
+    "docomo-plan": [
+      ["「いちばんいいプランは？」と聞かれた。最初にすることは？",["データ量・人数・電話の使い方を聞く","ドコモ MAX をすすめる","いちばん安いプランを言う"],"使い方を聞いてから、合うプランを出します。"],
+      ["データが少ない人に合うのは？",["ドコモ mini2","ドコモ MAX","ドコモ ポイ活 MAX"],"6GBまで3,278円、12GBまで4,598円です。"],
+      ["ドコモ MAX で、3GBより多く使った月の料金は？（割引前）",["8,448円","5,698円","11,748円"],"1GBまで5,698円、3GBまで6,798円、それより多いと8,448円です。"],
+      ["ahamo で使えないものは？",["みんなドコモ割などの割引","5分以内の国内通話無料","データの上限設定"],"5分以内の国内通話は無料でついています。上限設定も無料です。"],
+      ["プラン変更をすると、料金はいつから変わる？",["来月の料金から","今月のはじめから","1年後から"],"今月の分は、前のプランのままです。"]],
+    "docomo-dcard": [
+      ["dカード GOLD で、ドコモの料金のポイントは何％？",["10%","1%","5%"],"税抜1,000円ごとに100ポイントです。対象外のプランもあります。"],
+      ["10%のポイントの対象外のプランは？",["ahamo","ドコモ MAX","ドコモ ポイ活 MAX"],"ahamo・ドコモ mini・mini2・irumo は対象外です。"],
+      ["年会費 11,000円の元が取れる目安は？（税抜のドコモの料金）",["月 約9,200円をこえる","月 約3,000円をこえる","月 約5,000円をこえる"],"9,200円 × 10% ＝ 約920ポイント。年会費は月にすると約917円です。"],
+      ["「審査は通りますか？」と聞かれた。何と答える？",["結果はカード会社が決めます","必ず通ります","たぶん大丈夫です"],"審査の結果は、約束できません。"],
+      ["年会費を払いたくない人には？",["年会費無料の dカード","dカード PLATINUM","無理に GOLD をすすめる"],"2027年からは、前の年に一度も使わないと、年会費1,650円がかかります。それも伝えます。"]],
+    "docomo-hikari": [
+      ["ドコモ光 1ギガ・戸建（2年定期・タイプA）の月額は？",["5,720円","4,400円","6,380円"],"4,400円はマンション、6,380円は10ギガです。"],
+      ["ドコモ光セット割は、スマホ1回線で月いくら引き？",["1,210円","550円","110円"],"同じファミリー割引のグループなら、家族も1人ずつ安くなります。"],
+      ["3人家族・戸建で、スマホの割引を引いた実質の金額は？",["2,090円","5,720円","3,630円"],"5,720円 − 1,210円 × 3人 ＝ 2,090円。光の請求は5,720円のままです。"],
+      ["工事料を分割で払っている途中で、解約するとどうなる？",["残りをまとめて払う","残りはなくなる","ポイントだけ続く"],"特典のポイントも、そこで終わりです。"],
+      ["乗り換えの人の、今のネットの解約金は？",["特典で dポイントが戻る（証明書を出す）","必ず現金で戻る","何もしなくても戻る"],"最大10万ポイントです。証明書を出す手続きがいります。"]],
+    "docomo-denki": [
+      ["「でんき代は安くなりますか？」と聞かれた。言ってはいけないのは？",["必ず安くなります","今と同じくらいです","ポイントと割引で戻ります"],"燃料が高い時は、今より高くなることもあります。"],
+      ["Green は、Basic より基本料金がいくら高い？（東京・関西の案内）",["月 500円","月 110円","同じ"],"そのかわり、ポイントが多くもらえます。"],
+      ["でんき代が月1万円、dカード GOLD、6%のエリア。おトクなのは？",["Basic","Green","どちらも同じ"],"Green は7,200ポイントから6,000円を引いて1,200ポイント分。Basic は2,400ポイントです。"],
+      ["ドコモでんきに変えると、停電しやすくなる？",["ならない。電線は同じ","なる","雨の日だけなる"],"変わるのは、契約する会社です。"],
+      ["申し込みの時、見てもらうものは？",["検針票か、今の電力会社のアプリ","スマホの箱","家の契約書"],"お客様番号、供給地点特定番号、名義、アンペアを確かめます。"]],
+    "docomo-raku": [
+      ["お年寄りのお客様が来た。最初にすることは？",["困っていることを聞く","らくらくスマホをすぐすすめる","家族とだけ話す"],"年齢で決めつけません。話すのは、使う本人にします。"],
+      ["らくらくスマートフォンの画面の特長は？",["押した時に反応する","触れなくても動く","2つに折れる"],"触れただけでは動かないので、まちがえて押しにくいです。"],
+      ["迷惑電話について、正しい伝え方は？",["全部は防げないので、家族とも話しておきましょう","全部防げます","もう電話は来ません"],"電話帳にない番号は、迷惑電話かもしれないと画面に出ます。"],
+      ["アプリやゲームをたくさん使いたい人には？",["ふつうのスマホも見せる","らくらくスマホだけを見せる","ガラケーをすすめる"],"使い方に合わせて選びます。"],
+      ["登録の入力は、だれがする？",["お客様本人","スタッフ","店舗責任者"],"暗証番号やパスワードも、聞いてはいけません。"]],
     shinkoku: [
       ["確定申告の期間は？",["2月16日〜3月15日","4月1日〜4月30日","12月1日〜12月31日"],"税金が足りない人は、3月15日までに払います。"],
       ["売上に入れるのは、どの金額？",["源泉を引く前の金額","振り込まれた金額","経費を引いた金額"],"支払調書の「支払金額」を見ます。"],
@@ -3925,7 +3959,7 @@ window.addEventListener("error", function (e) {
       `<div class="lr-list" data-c="${LR_COLOR[lrSel] || "base"}">` + vs.map(([, f, t, s, n]) =>
         `<div class="lr-item" data-lr="${f}"${n ? ` data-sl="${n}"` : ""}><button type="button" class="lr-thumb" aria-label="${esc(t)}${n ? "を開く" : "を再生"}"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
         (n ? `<span class="lr-sl">動画・スライド${LR_QUIZ[f] ? "・問題" : ""}</span>` : "") +
-        `<i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button>` +
+        `<span class="lr-scbox">${qzBadge(f)}</span><i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button>` +
         (n ? `<div class="lr-pick" hidden><p class="lr-pick-t">${lrTitle(t)}</p><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button>${LR_QUIZ[f] ? `<button type="button" data-a="q">問題を解く</button>` : ""}</div>` : "") + `</div>`).join("") + `</div>`;
     lrOpen = null;
     // a cover with slides asks which one first; a tap on the dark space around the two buttons puts the question away
@@ -3980,8 +4014,22 @@ window.addEventListener("error", function (e) {
     if (t) t.hidden = false;
     it.classList.remove("lr-on");
   }
-  // 問題: one question at a time over the whole screen; the answer and why come at the tap, the score at the end (kept nowhere)
-  const QZ = { f: "", i: 0, ok: 0 };
+  // 問題: one question at a time over the whole screen; the answer and why come at the tap, the score at the end.
+  // The best score of each is kept on this phone only (under the signed-in person) and shown on the cover
+  const QZ = { f: "", i: 0, ok: 0 }, QZ_KEY = "tc_quiz";
+  const qzScores = () => { try { const c = JSON.parse(localStorage.getItem(QZ_KEY) || "null"); return c && CRED && c.tok === CRED.split(".")[0] ? c.v || {} : {}; } catch (e) { return {}; } };
+  function qzKeep(f, ok) {
+    const v = qzScores();
+    if (!(ok > (v[f] ?? -1))) return;
+    v[f] = ok;
+    try { localStorage.setItem(QZ_KEY, JSON.stringify({ tok: CRED.split(".")[0], v })); } catch (e) {}
+    const b = $("lr-body").querySelector(`.lr-item[data-lr="${f}"] .lr-scbox`);
+    if (b) b.innerHTML = qzBadge(f);
+  }
+  function qzBadge(f) {
+    const n = (LR_QUIZ[f] || []).length, ok = qzScores()[f];
+    return n && ok != null ? `<span class="lr-score${ok >= n ? " all" : ""}" aria-label="問題 ${n}問中 ${Math.min(ok, n)}問 正解">${Math.min(ok, n)}/${n}</span>` : "";
+  }
   function qzOpen(f) {
     let v = $("qz-view");
     if (!v) {
@@ -4001,6 +4049,7 @@ window.addEventListener("error", function (e) {
     const qs = LR_QUIZ[QZ.f], b = $("qz-body"), q = qs[QZ.i];
     if (!q) {
       const all = QZ.ok === qs.length;
+      qzKeep(QZ.f, QZ.ok);
       b.innerHTML = `<div class="qz-end"><p>結果</p><strong>${qs.length}問中 ${QZ.ok}問 正解</strong><p>${all ? "全問正解です。お疲れさまでした！" : "まちがえた所は、動画やスライドで見直しましょう。"}</p></div><button type="button" class="qz-go" id="qz-again">もう一度</button><button type="button" class="qz-sub" id="qz-end">閉じる</button>`;
       $("qz-again").onclick = () => { QZ.i = QZ.ok = 0; qzShow(); }; $("qz-end").onclick = qzClose;
       b.scrollTop = 0; b.focus(); return;
@@ -7429,7 +7478,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.42.0", APP_DATE = "2026-12-22";
+  const APP_VER = "2.43.0", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
