@@ -3026,6 +3026,98 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   #admin .ad-amount .tool { padding: 0 12px; }
   #admin .pcal-c.k-plan .pcal-t { font-size: 9px; letter-spacing: -.05em; text-overflow: clip; }
 }
+/* ==== 仕上げ 5 (2026-12-23): 運営の画面（今日・メンバー・ポイント・お知らせ・問い合わせ・スキル） ==== */
+#admin :is(input, textarea)::placeholder, #ad-dlg input::placeholder { color: #8f86a8; -webkit-text-fill-color: #8f86a8; opacity: 1; }
+#admin :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: var(--r-in); }
+#admin .ad-body > .bl-h { margin: 8px 0 -4px; }
+#admin .ad-body > :first-child:is(.bl-h), #admin .adn-post > .bl-h:first-child { margin-top: 0; }
+#admin .ad-back .tool { min-height: 40px; padding: 0 16px; }
+#admin .check input { width: 20px; height: 20px; flex: none; accent-color: #9b6bff; }
+/* 今日: one line for a person with no plan; the punches done stand out from the ones to come */
+#admin .ad-card:has(> .ad-card-h:only-child) { padding-bottom: 0; }
+#admin .st { font-size: 12px; }
+#admin .today-plan { font-size: 15px; }
+#admin .today-plan span { font-size: 13px; }
+#admin .today-punch div { border-radius: 10px; padding: 8px 4px; background: rgb(255 255 255 / .035); border: 1px solid transparent; }
+#admin .today-punch div.on { background: rgb(155 107 255 / .14); border-color: rgb(196 168 255 / .28); }
+#admin .today-punch span { font-size: 12px; }
+#admin .today-punch b { font-size: 16px; }
+#admin .today-punch .on b { color: #efe8ff; }
+/* メンバー: the open card, larger to read and to tap */
+#admin .ad-sum { min-height: 44px; align-content: center; }
+#admin .ad-fold.open .ad-sum { min-height: 32px; margin-bottom: -6px; }
+#admin .ad-sum-l { font-size: 13px; }
+#admin .ad-seg { background: rgb(0 0 0 / .28); border-color: rgb(196 168 255 / .2); }
+#admin .ad-seg input:checked + span { color: #fff; background: linear-gradient(135deg, #9b6bff, #6b41e6); }
+#admin .ad-card .ad-seg span { padding: 7px 12px; font-size: 13px; line-height: 1.4; }
+#admin .ad-card .ad-kv { grid-template-columns: 4.6em minmax(0, 1fr); gap: 4px 10px; }
+#admin .ad-card .ad-kv dt { font-size: 13px; }
+#admin .ad-card .ad-kv dd { min-height: 36px; font-size: 14px; }
+#admin .ad-card .ad-kv .tool { min-height: 36px; padding: 0 14px; font-size: 13px; }
+#admin .ad-card .check { font-size: 13px; gap: 8px; min-height: 36px; color: var(--ink); }
+#admin .ad-card .check input { width: 20px; height: 20px; accent-color: #9b6bff; }
+#admin .ad-card .ad-id { font-size: 14px; margin: 0; color: var(--ink); min-height: 36px; }
+#admin .ad-id-lb { font-size: 11px; padding: 0 6px; }
+#admin .ad-copy { min-height: 36px; padding: 0 10px; font-size: 13px; font-weight: 700; color: #b9a4ff; }
+#admin .ad-signed { font-size: 13px; }
+#admin .ad-add .f { font-size: 13px; }
+#admin .ad-add .ad-seg { border-radius: var(--r-in); }
+#admin .ad-add .ad-seg span { border-radius: 10px; padding: 9px 4px; font-size: 14px; }
+#admin .ad-add-h { min-height: 50px; }
+#admin .ad-add-go .hint { font-size: 13px; }
+#admin .ad-add-go .btn { align-self: stretch; min-height: 48px; }
+/* ポイント: the people in the same glass as the rest (they were blue), and a log that can be read */
+#admin .tp-mem { border-radius: var(--r-in); border-color: rgb(196 168 255 / .2); background: linear-gradient(160deg, rgb(155 107 255 / .16), rgb(155 107 255 / .05)); box-shadow: none; }
+#admin .tp-mem b i { font-size: 11px; color: #b9a4ff; -webkit-text-fill-color: #b9a4ff; }
+#admin :is(.tp-list, .tl-list, .adn-list, .nt-list) { border-radius: var(--r-box); }
+#admin .tp-list > div { padding: 14px; font-size: 15px; gap: 12px; }
+#admin .tp-list > div > span:first-child { flex: 1 1 100%; }
+#admin .tp-list .muted { font-size: 13px; }
+#admin .tp-list .ad-acts { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; width: 100%; margin: 0; padding: 0; border: 0; }
+#admin .tp-list .tool { min-height: 42px; font-size: 14px; font-weight: 700; }
+#admin .tl-row { grid-template-columns: 42px minmax(0, 1fr) auto; padding: 10px 14px; }
+#admin .tl-at { font-size: 12px; line-height: 1.35; }
+#admin .tl-mid b { font-size: 14px; }
+#admin .tl-mid small { font-size: 12px; text-wrap: pretty; }
+#admin .tl-n { font-size: 16px; }
+#admin .ad-pager .tool { min-height: 42px; padding: 0 18px; }
+/* お知らせ */
+#admin .nt-form { gap: 14px; }
+#admin .nt-form .f { font-size: 13px; }
+#admin .nt-form .btn { justify-self: stretch; min-height: 48px; }
+#admin .adn-post .hint { margin: -6px 0 0; font-size: 13px; }
+#admin .adn-post > .bl-h { margin-bottom: 0; }
+#admin .adn-open { padding: 11px 14px; gap: 2px; }
+#admin .adn-open b { font-size: 14px; }
+#admin .adn-open .nt-tag, #admin .nt-list .nt-tag { font-size: 11px; }
+#admin .adn-at { font-size: 12px; }
+#admin .adn-del { min-height: 38px; padding: 0 14px; font-size: 13px; }
+/* 問い合わせ: the whole subject on its own line, the time beside the last words (未回答 says it, no dot) */
+#admin .nt-list .nt-item { padding: 14px 16px; gap: 6px 10px; }
+#admin .nt-list .nt-item b { grid-column: 1 / -1; white-space: normal; line-height: 1.5; }
+#admin .nt-list .nt-item.unread b::before { display: none; }
+#admin .nt-list .nt-item .nt-sub { grid-column: 1; grid-row: 2; font-size: 13px; }
+#admin .nt-list .nt-item .nt-at { grid-column: 2; grid-row: 2; font-size: 12px; }
+#admin .nt-msg .nt-who { font-size: 12px; }
+#admin .nt-msg p { font-size: 15px; }
+/* スキル */
+#admin .sk-top .btn { flex: 1; min-height: 48px; }
+#admin .sk-row { border-radius: var(--r-in); padding: 12px; }
+#admin .sk-row b { font-size: 15px; }
+#admin .sk-btns .tool { min-height: 40px; font-size: 13px; font-weight: 700; }
+#admin .sk-form > .bl-h { margin: 10px 0 -2px; }
+#admin .sk-box { border-radius: var(--r-box); padding: 16px 14px; }
+#admin .sk-form .f { font-size: 13px; }
+#admin .sk-form .tool { min-height: 42px; padding: 0 16px; }
+#admin .sk-car-h b { font-size: 16px; }
+#admin .sk-car-h small { font-size: 13px; }
+#admin .sk-kind > span { font-size: 14px; }
+#admin .sk-kind .chip { width: 40px; height: 40px; padding: 0; font-size: 15px; }
+#admin .sk-acts .btn { min-height: 48px; }
+@media (max-width: 380px) {
+  #admin .ad-card .ad-seg span { padding: 7px 10px; }
+  #admin .sk-kind .chip { width: 38px; }
+}
 </style>
 <!-- the opening screen only when the app is newly opened: decided before anything is drawn, so a reload shows nothing of it -->
 <script>(function () {
@@ -4720,7 +4812,7 @@ window.addEventListener("error", function (e) {
   const noticeFormHTML = () =>
     `<label class="f">題名<input type="text" id="nt-title" maxlength="60" placeholder="例：年末年始の稼働について"></label>` +
     `<label class="f">内容<textarea id="nt-text" rows="6" maxlength="2000"></textarea></label>` +
-    `<label class="check"><input type="checkbox" id="nt-imp"> 重要（「確認しました」を押すまで未読のまま）</label>` +
+    `<label class="check"><input type="checkbox" id="nt-imp"> 重要（確認を押すまで未読のまま）</label>` +
     `<label class="f">読んだ人に付与するTP（なしは空欄）<input type="number" id="nt-reward" inputmode="numeric" min="0" max="10000" step="1" placeholder="0"></label>` +
     `<label class="f">TPの受け取り期限<select id="nt-period"><option value="week">1週間</option><option value="month">1カ月</option><option value="year">1年</option></select></label>` +
     `<button type="submit" class="btn primary">お知らせを出す</button>`;
@@ -7869,7 +7961,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.47.3", APP_DATE = "2026-12-23";
+  const APP_VER = "2.47.4", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8562,7 +8654,7 @@ window.addEventListener("error", function (e) {
     $("ad-body").innerHTML =
       `<h2 class="ad-h">${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）</h2>` +
       `<div class="ad-stats row3">` +
-      [["予定", list.length - count("none")], ["勤務中", count("work")], ["退勤済み", count("done")], ["移動中・起床済み", count("move") + count("wake")], ["未出勤", count("late")], ["欠勤", count("abs")]]
+      [["予定", list.length - count("none")], ["勤務中", count("work")], ["退勤済み", count("done")], ["起床・移動中", count("move") + count("wake")], ["未出勤", count("late")], ["欠勤", count("abs")]]
         .map(([t, n], i) => `<div class="ad-stat${i === 4 && n ? " warn" : ""}"><span>${t}</span><b class="num">${n}</b></div>`).join("") +
       `</div>` +
       // one card per person: status, store and plan on top, then the four punches side by side
@@ -9239,7 +9331,7 @@ window.addEventListener("error", function (e) {
         `<div class="f">業務委託契約書${askChk(true, 'id="ad-ask"')}</div>` +
         // off: a テスト用 account (left out of the ランキング, the 獲得ログ, ありがとう, the お祝い and the costs)
         `<div class="f">ランキング<label class="check"><input type="checkbox" id="ad-rank" checked> ランキングに反映する（外すとテスト用）</label></div>` +
-        `<div class="ad-add-go"><p class="hint">ログインIDと仮パスワードは自動で作られます。追加したあとに出る画面からコピーして、本人に伝えてください。</p>` +
+        `<div class="ad-add-go"><p class="hint">追加すると、ログインIDと仮パスワードが出ます。<br>コピーして、本人に伝えてください。</p>` +
         `<span class="hint perr ad-add-err" id="ad-add-err" role="alert"></span>` +
         `<button type="submit" class="btn primary" id="ad-add-btn">追加</button></div></form>` : "") +
       byWork(list).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
@@ -9830,7 +9922,7 @@ window.addEventListener("error", function (e) {
     for (const b of $("ad-body").querySelectorAll("[data-give]")) b.onclick = () => {
       const who = d.members.find((m) => m.id === b.dataset.give);
       adDialog(`${who.name}さんにポイントを付与`,
-        `<p>マイナスを入れると減らせます。付与履歴に残ります。</p><div class="fields">` +
+        `<p>マイナスを入れると減らせます。<br>付与履歴に残ります。</p><div class="fields">` +
         `<label class="f">ポイント（TP）<input type="number" id="tg-n" inputmode="numeric" step="1" placeholder="100"></label>` +
         `<label class="f">理由<input type="text" id="tg-why" maxlength="60" placeholder="例：店舗表彰"></label></div>`, "付与する", async () => {
           const n = Math.trunc(Number($("tg-n").value)), why = $("tg-why").value.trim();
