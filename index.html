@@ -2856,6 +2856,63 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 .tp-hist-r b.minus { color: var(--ink-soft); }
 .tp-hist-r b small { margin-left: 2px; font-size: 11px; }
 .tp-hist-none { margin: 0; font-size: 13px; color: var(--ink-soft); }
+/* ==== 仕上げ 2 (2026-12-23): シフト・広場・マイページ・請求書 ==== */
+#member-ui :is(.tf-panel, .totals, .cal, .inv-head, .inv-locked, .fs-card, .sx-prof) { border-radius: var(--r-box); }
+#member-ui :is(.sx-tiles > div, .sx-big > div, .sx-stores li, .rk-list li, .tp-feed li) { border-radius: var(--r-in); }
+/* the plain buttons: glass like the rest, not black blocks */
+#member-ui :is(.btn, .tool):not(.primary):not(.okay):not(.danger):not(.st-fix) { color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); border-radius: 999px; box-shadow: none; }
+.shifts .shift-today:not(.empty) .st-fix { min-height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13px; color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); box-shadow: none; }
+/* the month: larger to tap */
+#member-ui .month-nav button { min-width: 40px; min-height: 40px; border-radius: var(--r-in); }
+#member-ui .month-nav b { font-size: 16px; min-width: 6.6em; letter-spacing: .02em; }
+@media (max-width: 380px) {
+  #member-ui .month-nav button { min-width: 36px; padding: 6px 9px; }
+  #member-ui .month-nav b { font-size: 15px; min-width: 6.4em; letter-spacing: 0; }
+  #member-ui .month-nav .m-hope { font-size: 12px; }
+  #member-ui .hope-brush button { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+}
+#member-ui .month-nav #m-next { margin-right: 2px; }
+#member-ui .bl-h { font-size: 16px; letter-spacing: .04em; }
+/* シフト */
+#p-card .totals { display: grid; grid-template-columns: 1fr .8fr 1.25fr; gap: 0; padding: 10px 4px; text-align: center; font-size: 12px; }
+#p-card .totals span + span { border-left: 1px solid rgb(196 168 255 / .14); }
+#p-card .totals span { white-space: nowrap; }
+#p-card .totals b { margin: 0 2px 0 4px; font-size: 18px; }
+@media (max-width: 560px) {
+  #p-card .cal-wd div { font-size: 11px; }
+  #p-card .day { min-height: 66px; padding: 3px 2px 4px 4px; border-radius: 8px; gap: 1px; }
+  #p-card .day .dn { font-size: 12px; }
+  #p-card .day .store { font-size: 9px; line-height: 1.25; letter-spacing: -.02em; font-weight: 600; }
+  #p-card .day :is(.tm, .plan) { font-size: 10px; line-height: 1.15; }
+  #p-card .day :is(.np, .ab, .el) { font-size: 9.5px; line-height: 1.2; }
+}
+/* 広場 */
+.rk-h b, .tf-h b { font-size: 16px; }
+.rk-h { align-items: center; }
+.rk-h span { font-size: 12px; }
+.tp-feed { gap: 6px; }
+.tp-feed li { min-height: 44px; }
+.tf-at { font-size: 11px; }
+.tf-why { font-size: 11px; }
+.tf-tp { font-size: 14px; }
+.tf-tp small, .rk-list li b small { font-size: 11px; }
+/* マイページ */
+.sx-big > div { align-content: start; padding: 12px 10px; }
+.sx-big span, .sx-tiles span { font-size: 12px; }
+.sx-diff { font-size: 11px !important; line-height: 1.4; }
+.sx-diff i { display: block; font-style: normal; font-weight: 700; white-space: nowrap; }
+.sx-diff.down { color: var(--ink-soft) !important; }
+.sx-stores li .num { font-size: 13px; }
+.sx-prof { padding: 18px; }
+/* ‹ 戻る stays on top while scrolling: solid, so the numbers under it do not show through */
+#member-ui .sub-back > button { background: linear-gradient(160deg, #3a2a68, #1f1a38) !important; }
+/* 請求書 */
+.set-h { padding-top: 12px; }
+#member-ui :is(.inv-need, .inv-actions .btn, #a-submit, .is-box, .set-sum) { border-radius: var(--r-in); }
+#member-ui .inv-head h2 { font-size: 18px; }
+#member-ui .fs-card > .fs-h { font-size: 16px; }
+#member-ui .pyt-btns .btn { min-height: 44px; padding: 0 20px; font-weight: 700; }
+.inv-locked { color: var(--ink); background: rgb(155 107 255 / .1) !important; border: 1px solid rgb(155 107 255 / .28) !important; }
 </style>
 <!-- the opening screen only when the app is newly opened: decided before anything is drawn, so a reload shows nothing of it -->
 <script>(function () {
@@ -3202,7 +3259,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <h2 id="inv-title">—</h2>
       <span class="pill" id="inv-status" data-s="draft" hidden></span>
     </div>
-    <p class="inv-locked" id="inv-locked" hidden>この月の請求金額は、まだThemisが設定していません。<br>設定されると、ここで請求書を確認して提出できるようになります。</p>
+    <p class="inv-locked" id="inv-locked" hidden>請求金額は、まだ決まっていません。<br>決まると、ここから提出できます。</p>
 
     <div class="forms">
       <fieldset id="fs-set"><div class="fs-card">
@@ -3261,7 +3318,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <!-- 支払調書: a year of what Themis paid, for the person's own 確定申告 (shown whatever the month above) -->
     <div class="fs-card pyt-card" id="past-card">
       <h3 class="fs-h">これまでの請求書</h3>
-      <p class="hint">提出した請求書のPDFを、月ごとに見て保存できます。</p>
+      <p class="hint">提出した請求書のPDFを、月ごとに見られます。</p>
       <div class="pyt-btns" id="past-btns"><button type="button" class="btn" id="past-load">一覧を出す</button></div>
     </div>
     <div class="fs-card pyt-card" id="pyt-card">
@@ -5076,7 +5133,7 @@ window.addEventListener("error", function (e) {
       if (k > today || !r || (!r.in && !r.absent) || (k === today && r.in && !r.out)) continue;
       if (dayKept(r, k)) best = Math.max(best, ++run); else run = 0;
     }
-    const diff = (a, b, unit) => (last.have ? `<span class="sx-diff${a - b < 0 ? " down" : ""}">先月より ${a - b >= 0 ? "+" : "−"}${Math.abs(a - b)}${unit}</span>` : "");
+    const diff = (a, b, unit) => (last.have ? `<span class="sx-diff${a - b < 0 ? " down" : ""}">先月より<i>${a - b >= 0 ? "+" : "−"}${Math.abs(a - b)}${unit}</i></span>` : "");
     // this month's 今日の成果, added up (for now 代表 only)
     const gotDays = gotOn() ? cur.rows.filter((x) => x.r.gotAt) : [], gotSum = {};
     for (const x of gotDays) for (const [k, n] of Object.entries(x.r.got || {})) gotSum[k] = (gotSum[k] || 0) + n;
@@ -7699,7 +7756,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.47.0", APP_DATE = "2026-12-23";
+  const APP_VER = "2.47.1", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
