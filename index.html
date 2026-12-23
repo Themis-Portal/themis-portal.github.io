@@ -2799,6 +2799,63 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 .tei-seg button[aria-selected="true"] { background: #fff; color: #1d1830; box-shadow: 0 1px 4px rgb(0 0 0 / .12); }
 .tei-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #e7e1f5; color: #5a5470; font-size: 22px; line-height: 1; }
 .tei-guest .tg-row span small { display: block; font-size: 11px; }
+/* ==== 仕上げ (2026-12-23): one corner for the large boxes, one for what sits inside them ==== */
+#member-ui { --r-box: 22px; --r-in: 14px; }
+#member-ui :is(.tp-card, .sx-hero, .rk-panel, .tp-feed-box) { border-radius: var(--r-box); }
+#member-ui :is(.key, .tp-in, .tp-row .btn, .lr-tab, .lr-thumb, .lr-cover, .k-noplan) { border-radius: var(--r-in); }
+/* 未読のお知らせ: a quiet glass pill; only the number is red */
+.nt-unread { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; color: var(--ink) !important;
+  background: rgb(255 255 255 / .06) !important; border: 1px solid rgb(196 168 255 / .22) !important; }
+.nt-unread b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin: 0; border-radius: 999px; font-size: 12px; line-height: 1; color: #fff; background: #e5373d; }
+.nt-chev { width: 7px; height: 7px; border: solid #b9a4ff; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+/* お祝い: the same corner as the boxes under it; on a narrow phone the line breaks after the name, never cut short */
+.celebs .cel-card { border-radius: var(--r-box); }
+.cel-t > b { white-space: normal; }
+.cel-w { white-space: nowrap; }
+.cel-t small { font-size: 12px; }
+/* a day with no plan: one low row, the way to put one in at its right */
+.shifts .shift-today.empty:not(.absent) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 14px 14px 14px 18px; }
+.shift-today.empty:not(.absent) :is(.st-label, .st-store) { grid-column: 1; }
+.shift-today.empty:not(.absent) .st-label { grid-row: 1; }
+.shift-today.empty:not(.absent) .st-store { grid-row: 2; font-size: 15px; font-weight: 600; color: var(--ink-soft) !important; text-shadow: none; }
+.shift-today.empty:not(.absent) .st-foot { grid-column: 2; grid-row: 1 / span 2; }
+.shift-today.empty:not(.absent) :is(.st-trn, .st-done) { grid-column: 1 / -1; }
+.shifts .shift-today.empty:not(.absent) .st-fix { min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 13px; color: #efe8ff; background: rgb(155 107 255 / .2); border: 1px solid rgb(196 168 255 / .4); box-shadow: none; }
+.shifts .shift-today.big.empty:not(.absent) .st-fix { color: #0b0814; background: var(--lit) border-box; border-color: transparent; }
+/* the punch keys that cannot be pressed yet stay readable; with no plan they are lower, with the reason just over them */
+.clock .key:disabled { opacity: 1; color: rgb(236 235 245 / .56); background: rgb(255 255 255 / .03); border-color: rgb(255 255 255 / .1); }
+.clock .key small, .clock .today dt { font-size: 11px; }
+.clock:has(.k-noplan:not([hidden])) .keys { order: 2; }
+.clock:has(.k-noplan:not([hidden])) .key { min-height: 56px; padding-block: 8px; }
+.clock:has(.k-noplan:not([hidden])) .today { display: none; }
+.k-noplan { margin: 0; padding: 10px 14px; font-size: 13px; color: #e9ddff; background: rgb(155 107 255 / .14); border: 1px solid rgb(155 107 255 / .3); }
+.shift-today.empty:not(.absent) .st-label { white-space: nowrap; letter-spacing: .08em !important; }
+.clock .date { white-space: nowrap; font-size: 13px; letter-spacing: 0; }
+.nt-home :is(.nt-tag, .nt-at) { font-size: 11px !important; }
+.nt-home .nt-sub { font-size: 12px !important; }
+.lr-dur, .lr-score { font-size: 11px !important; }
+.lr-sl { font-size: 10px !important; }
+/* 研修: the company name on a small cover lay under the tags; the title alone is enough there */
+.lr-item:not(.lr-big):not(.lr-on) .lr-cover small { display: none; }
+.lr-item:not(.lr-big):not(.lr-on) .lr-cover { padding-top: 26px; }
+#tp-amt::-webkit-input-placeholder { color: rgb(236 235 245 / .5) !important; }
+/* ポイント */
+#p-point .btn.primary:disabled { opacity: 1; color: rgb(236 235 245 / .56) !important; background: rgb(255 255 255 / .05) !important; border: 1px solid rgb(255 255 255 / .12) !important; box-shadow: none !important; }
+#tp-amt::placeholder { color: rgb(236 235 245 / .5); opacity: 1; }
+.tp-locked { margin: 0; padding: 10px 14px; border-radius: var(--r-in); font-size: 13px; font-weight: 600; line-height: 1.6; color: #e9ddff !important; background: rgb(155 107 255 / .14); border: 1px solid rgb(155 107 255 / .3); }
+#tp-body { display: grid; gap: 14px; }
+#tp-body > .tp-use { margin-top: 0; }
+.tp-hist { gap: 6px !important; }
+.tp-hist h4 { display: flex; align-items: baseline; justify-content: space-between; margin: 0; font-size: 16px; letter-spacing: .04em; color: #fff; }
+.tp-hist h4 small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
+.tp-hist-r { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 46px; border-top: 1px solid rgb(196 168 255 / .1); }
+.tp-hist-r:first-child { border-top: 0; }
+.tp-hist-r time { font-family: var(--f-num); font-size: 13px; color: var(--ink-soft); }
+.tp-hist-r span { font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.tp-hist-r b { font-family: var(--f-num); font-size: 16px; font-weight: 700; color: #8ff0dc; font-variant-numeric: tabular-nums; }
+.tp-hist-r b.minus { color: var(--ink-soft); }
+.tp-hist-r b small { margin-left: 2px; font-size: 11px; }
+.tp-hist-none { margin: 0; font-size: 13px; color: var(--ink-soft); }
 </style>
 <!-- the opening screen only when the app is newly opened: decided before anything is drawn, so a reload shows nothing of it -->
 <script>(function () {
@@ -3020,7 +3077,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   </div>
   <div class="sub-back" id="sub-back"><button type="button" class="tool" id="back-menu">‹ 戻る</button><span id="sub-act"></span></div>
   <!-- ホーム: a line at the top only while some お知らせ are not yet read -->
-  <div class="bell-row" id="nt-unread-row" hidden><button type="button" class="nt-unread" id="nt-unread">未読のお知らせが<b id="nt-unread-n">0</b>件あります　›</button></div>
+  <div class="bell-row" id="nt-unread-row" hidden><button type="button" class="nt-unread" id="nt-unread">未読のお知らせ<b id="nt-unread-n">0</b><i class="nt-chev" aria-hidden="true"></i></button></div>
   <!-- ホーム: the month's 勤務の確認 not yet sent (from 21:00 on the last day of the month) -->
   <div class="bell-row" id="mc-row" hidden><button type="button" class="mc-go" id="mc-go"><span id="mc-go-t">今月の勤務の確認がまだです</span>　›</button></div>
   <!-- 誕生日・在籍記念 of the day, for everyone, with おめでとう to send -->
@@ -3061,7 +3118,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <button class="key in" id="k-in" type="button">出勤<small>IN</small></button>
       <button class="key out" id="k-out" type="button" disabled>退勤<small>OUT</small></button>
     </div>
-    <p class="k-noplan" id="k-noplan" hidden>今日の予定が入っていません。上の「今日の予定」の<b>修正</b>から店舗と時間を入れると、出勤を押せるようになります。</p>
+    <p class="k-noplan" id="k-noplan" hidden>今日の予定を入れると、ボタンを押せます。</p>
     <dl class="today">
       <div><dt>起床</dt><dd id="t-wake">--:--</dd></div>
       <div><dt>出発</dt><dd id="t-dep">--:--</dd></div>
@@ -3703,7 +3760,7 @@ window.addEventListener("error", function (e) {
   // the reply). Calls that only read are sent again, up to twice; calls that save are not, so nothing is done twice.
   const READ_ONLY = new Set(["api_taskList","api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
     "api_adminData", "api_adminPdf", "api_myInvPdf", "api_myInvList", "api_payStmt", "api_adminPayStmt", "api_adminInvPast",
-    "api_adminBills", "api_adminLedger", "api_adminGetPay", "api_inbox", "api_tp", "api_tpAdmin", "api_tpRank", "api_myStats",
+    "api_adminBills", "api_adminLedger", "api_adminGetPay", "api_inbox", "api_tp", "api_tpLog", "api_tpAdmin", "api_tpRank", "api_myStats",
     "api_celebs", "api_trn", "api_adminAddr"]);
   const postCall = (fn, args, again) =>
     fetch(window.TC_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn, args: [CRED, ...args] }) })
@@ -4082,7 +4139,7 @@ window.addEventListener("error", function (e) {
     // the groups (はじめに, docomo, …) are tabs side by side in each company's color; the picked one shows its videos as
     // cards with the cover picture, and tapping the cover plays the video in its place
     const vs = list.filter((v) => v[0] === lrSel);
-    $("lr-body").innerHTML = `<h4 class="bl-h lr-h">研修資料</h4><p class="hint lr-hint"><span>上で会社を選んで、</span><span>画像をタップすると見られます。</span></p>` +
+    $("lr-body").innerHTML = `<h4 class="bl-h lr-h">研修資料</h4><p class="hint lr-hint"><span>見たい動画の画像を押してください。</span></p>` +
       `<div class="lr-tabs" role="tablist">` + groups.map((g) => `<button type="button" class="lr-tab" role="tab" data-g="${esc(g)}" data-c="${LR_COLOR[g] || "base"}" aria-selected="${g === lrSel}">${esc(g)}<small>${list.filter((v) => v[0] === g).length}本</small></button>`).join("") + `</div>` +
       `<div class="lr-list" data-c="${LR_COLOR[lrSel] || "base"}">` + vs.map(([, f, t, s, n]) =>
         `<div class="lr-item" data-lr="${f}"${n ? ` data-sl="${n}"` : ""}><button type="button" class="lr-thumb" aria-label="${esc(t)}${n ? "を開く" : "を再生"}"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
@@ -4359,7 +4416,7 @@ window.addEventListener("error", function (e) {
     if (t === "learn") renderLearn(); else lrStop();
     $("sub-act").replaceChildren();
     if (t === "notice") renderNotice();
-    if (t === "point") { renderPoint(); loadTp(); }
+    if (t === "point") { loadTpLog(); renderPoint(); loadTp(); }
     if (t === "mypage") { renderStats(); loadStats(); showProf(false); }
     if (t === "plaza") { $("sx-name").textContent = window.TC_NAME || "マイページ"; paintRank(); loadRank(); }
     for (const b of document.querySelectorAll(".bnav button")) {
@@ -4643,6 +4700,18 @@ window.addEventListener("error", function (e) {
   }
   // a declaration, so the お知らせ drawn from this device's copy at start (a TP付き one) can use it before this line
   function tpN(n) { return Number(n || 0).toLocaleString("ja-JP"); }
+  // TPの履歴: read when ポイント is opened (not at start: the whole 付与履歴 is looked through)
+  async function loadTpLog() {
+    if (!CRED || mode === "login") return;
+    const tok = CRED.split(".")[0];
+    if (tp.logTok !== tok) { tp.log = null; tp.logTok = tok; }
+    tp.logErr = false;
+    let list = null;
+    try { list = JSON.parse(await call("api_tpLog")); } catch (e) { /* the lines already shown stay */ }
+    if (!CRED || CRED.split(".")[0] !== tok) return;
+    if (Array.isArray(list)) tp.log = list; else tp.logErr = true;
+    if (tab === "point") renderPoint();
+  }
   async function loadTp() {
     if (!CRED || mode === "login") return;
     const was = tp.bal;
@@ -4772,23 +4841,28 @@ window.addEventListener("error", function (e) {
         `<p class="hint" id="tp-use-how"></p>` +
         `<div class="tp-row"><span class="tp-in"><input type="number" id="tp-amt" inputmode="numeric" min="${TP_STEP}" step="${TP_STEP}" placeholder="使用TP" aria-label="使用するポイント"><small>TP</small></span>` +
         `<button type="button" class="btn primary" id="tp-go">${staff ? "給与に加算を申請" : "請求書に追加"}</button></div>` +
-        `<p class="hint" id="tp-range"></p></div>`;
+        `<p class="hint" id="tp-range"></p></div>` +
+        `<section class="tp-card tp-hist" aria-label="TPの履歴"><h4>TPの履歴<small>最新10件</small></h4><div id="tp-hist"></div></section>`;
       $("tp-go").onclick = useTp;
     }
     // TP goes on last month's invoice only; once that one is submitted, it waits for the next month
     const now = new Date(), prev = ymOf(dayKey(new Date(now.getFullYear(), now.getMonth() - 1, 1))), pm = Number(prev.slice(5));
     const sent = !staff && ["submitted", "paid"].includes(doc("inv-" + prev).status);
     const noAmt = !staff && !sent && doc("inv-" + prev).fixedAmount == null;
-    $("tp-use-how").textContent = staff ? "申請すると、Themisが給与に加算します（1TP＝1円）" : `使用すると、${pm}月分の請求書に「TP報酬」として追加されます（1TP＝1円）`;
+    $("tp-use-how").textContent = staff ? "申請すると、Themisが給与に加算します（1TP＝1円）" : `${pm}月分の請求書に「TP報酬」として追加します`;
     $("tp-bal").innerHTML = `${tp.bal == null ? "—" : tpN(bal)}<small>TP</small>`;
     // TP is used TP_STEP at a time, up to what the balance covers
     const most = Math.floor(bal / TP_STEP) * TP_STEP;
     $("tp-amt").max = most; $("tp-amt").disabled = sent || noAmt || most < TP_STEP;
     $("tp-go").disabled = most < TP_STEP || sent || noAmt;
-    $("tp-range").textContent = sent ? `${pm}月分の請求書は提出済みのため、TPは使用できません。来月から使用できます。`
-      : noAmt ? `${pm}月分の請求金額がまだ設定されていないため、TPは使用できません。設定されると使用できます。`
+    $("tp-range").textContent = sent ? `${pm}月分は提出済みです。来月から使えます。`
+      : noAmt ? `${pm}月分の請求金額が決まると、使えます。`
       : most < TP_STEP ? `TPは${tpN(TP_STEP)}TPたまると使えます。` : `${tpN(TP_STEP)}TP単位で、${tpN(TP_STEP)}〜${tpN(most)}TPの間で入れてください。`;
     $("tp-range").classList.toggle("tp-locked", sent || noAmt);
+    // the person's own lines of 付与履歴 (loadTpLog); none yet while they are being read
+    const log = tp.log || [];
+    $("tp-hist").innerHTML = log.length ? log.map((x) => `<div class="tp-hist-r"><time>${Number(x.at.slice(5, 7))}/${Number(x.at.slice(8, 10))}</time><span>${esc(x.why)}</span><b class="${x.n < 0 ? "minus" : ""}">${x.n < 0 ? "−" : "+"}${tpN(Math.abs(x.n))}<small>TP</small></b></div>`).join("")
+      : `<p class="tp-hist-none">${tp.log ? "TPをもらうと、ここに出ます。" : tp.logErr ? "読み込めませんでした。もう一度開いてください。" : "読み込んでいます…"}</p>`;
     paintRank();
   }
   async function useTp() {
@@ -4802,7 +4876,7 @@ window.addEventListener("error", function (e) {
     try {
       const v = JSON.parse(await call("api_tpUse", a));
       tp.bal = v.bal; if (v.req) tp.reqs = [...(tp.reqs || []), v.req];
-      sel.value = ""; paintWho(); renderPoint();
+      sel.value = ""; paintWho(); renderPoint(); loadTpLog();
       const done = staff ? "申請しました" : `${Number(v.req.ym.slice(5))}月分の請求書に追加しました`;
       await busyDone(done, `${tpN(a)}TP（${tpN(a)}円）`);
 
@@ -4912,7 +4986,7 @@ window.addEventListener("error", function (e) {
       return `<div class="cel-card${c.me ? " me" : ""}"><span class="cel-ic" aria-hidden="true">${icon}</span>` +
         (c.me
           ? `<div class="cel-t"><b>${c.kind === "birth" ? "お誕生日" : what}おめでとうございます！</b><small>みんなから「おめでとう」が <b class="num">${c.count}</b>件 届いています</small></div>`
-          : `<div class="cel-t"><b><span class="nm-pill${yrCls(c.name)}">${esc(c.name)}</span>さんの${what}</b><small>${c.count ? `${c.count}人がおめでとうを送りました` : (c.tp ? `おめでとうで${c.tp}TPが届きます` : "おめでとうを送りましょう")}</small></div>` +
+          : `<div class="cel-t"><b><span class="nm-pill${yrCls(c.name)}">${esc(c.name)}</span><span class="cel-w">さんの${what}</span></b><small>${c.count ? `${c.count}人がお祝いしました` : (c.tp ? `おめでとうで${c.tp}TPが届きます` : "お祝いを送りましょう")}</small></div>` +
             (c.sent ? `<span class="cel-sent">✓ 送りました</span>` : `<button type="button" class="btn primary cel-go" data-congrats="${esc(c.id)}"><i class="ico ico-party" aria-hidden="true"></i>おめでとう</button>`)) + `</div>`;
     }).join("");
     for (const b of box.querySelectorAll("[data-congrats]")) b.onclick = async () => {
@@ -6439,6 +6513,7 @@ window.addEventListener("error", function (e) {
       card.classList.toggle("big", big); card.classList.toggle("small", !big);
       card.classList.toggle("empty", !r?.store);
       card.classList.toggle("absent", absentDay);
+      card.querySelector(".st-fix").textContent = r?.store || absentDay ? "修正" : "予定を入れる";
       card.querySelector(".st-store").textContent = r?.store || none;
       const car = card.querySelector(".st-car"), cv = r?.store && CARRIER_MARK[r.carrier] ? r.carrier : "";
       card.classList.toggle("has-car", !!cv); car.hidden = !cv; car.className = "st-car c-" + cv; car.textContent = CARRIER_MARK[cv] || "";
@@ -6461,10 +6536,10 @@ window.addEventListener("error", function (e) {
     const done = !open && !!todayRec?.out;
     $("shift-today").closest(".shifts").classList.toggle("done", done);
     // a day with only a 研修 says there is no shift (the 研修 shows under it)
-    shiftCard("shift-today", open || todayRec, trnDayList(dayKey(nd)).length ? "シフトはありません" : "今日の予定はありません", !done);
+    shiftCard("shift-today", open || todayRec, trnDayList(dayKey(nd)).length ? "シフトはありません" : "予定はありません", !done);
     $("st-done").hidden = !done;
     $("st-next-date").textContent = `${tmr.getMonth() + 1}月${tmr.getDate()}日（${WD[tmr.getDay()]}）`;
-    shiftCard("shift-next", rec(dayKey(tmr)), trnDayList(dayKey(tmr)).length ? "シフトはありません" : "明日の予定はありません", done);
+    shiftCard("shift-next", rec(dayKey(tmr)), trnDayList(dayKey(tmr)).length ? "シフトはありません" : "予定はありません", done);
     trnCard("shift-today", dayKey(nd)); trnCard("shift-next", dayKey(tmr));
 
     const tr = open || asWorked(dayKey(nd), todayRec, now);
@@ -7624,7 +7699,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.46.1", APP_DATE = "2026-12-23";
+  const APP_VER = "2.47.0", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
