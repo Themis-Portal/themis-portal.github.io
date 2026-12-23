@@ -2914,20 +2914,20 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 #member-ui .pyt-btns .btn { min-height: 44px; padding: 0 20px; font-weight: 700; }
 .inv-locked { color: var(--ink); background: rgb(155 107 255 / .1) !important; border: 1px solid rgb(155 107 255 / .28) !important; }
 /* ==== 仕上げ 3 (2026-12-23): the sheets that open over the page, 研修予約 ==== */
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) { --r-box: 22px; --r-in: 14px; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .modal { border-radius: var(--r-box); }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(.btn, .tool):not(.primary):not(.okay):not(.danger):not(.nt-claim) { color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); border-radius: 999px; box-shadow: none; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn { border-radius: 999px; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(.modal-actions, .nt-pop-acts, .cv-btns) .btn { min-height: 44px; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.primary { min-width: 76px; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.danger:not(.armed) { box-shadow: none; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.danger.armed { color: #fff; font-weight: 800; border: 1px solid #ff9a8a; background: linear-gradient(180deg, #e8664f, #a8382a); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 0 16px -2px rgb(232 102 79 / .55); }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) { --r-box: 22px; --r-in: 14px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .modal { border-radius: var(--r-box); }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(.btn, .tool):not(.primary):not(.okay):not(.danger):not(.nt-claim) { color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); border-radius: 999px; box-shadow: none; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn { border-radius: 999px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(.modal-actions, .nt-pop-acts, .cv-btns) .btn { min-height: 44px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.primary { min-width: 76px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.danger:not(.armed) { box-shadow: none; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.danger.armed { color: #fff; font-weight: 800; border: 1px solid #ff9a8a; background: linear-gradient(180deg, #e8664f, #a8382a); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 0 16px -2px rgb(232 102 79 / .55); }
 #ask-sheet #ask-body { white-space: pre-line; }
 /* on the white signing area: solid, or its light text cannot be read */
 #contract-sheet #c-sig-clear.tool.tool { color: #fff !important; background: #5b3fb0 !important; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .modal .hint { text-wrap: pretty; }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: var(--r-in); }
-:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .pdf-pages { border-radius: var(--r-in); }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .modal .hint { text-wrap: pretty; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: var(--r-in); }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #late-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .pdf-pages { border-radius: var(--r-in); }
 #edit-form > .modal-actions > div:last-child { margin-left: auto; }
 @media (max-width: 380px) { #edit-form > .modal-actions .btn { padding-left: 10px; padding-right: 10px; } }
 /* 研修予約 */
@@ -3123,6 +3123,10 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 .early-row .check:has(#f-late:disabled, #r-late:disabled) { opacity: 1; }
 .early-row :is(#f-late, #r-late):disabled { opacity: 1; accent-color: #9b6bff; }
 #late-sheet .check { font-size: 14px; }
+/* no line of one or two letters at the end of a question or a message */
+#ask-sheet h3 { text-wrap: balance; white-space: pre-line; }
+.got-n { display: inline-block; white-space: nowrap; }
+#msg { text-wrap: pretty; }
 #admin .bl-upd { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; color: var(--ink-soft); }
 #admin .ad-add .f small { font-size: 12px; font-weight: 400; color: var(--ink-soft); }
 #admin .tp-mem { cursor: default; }
@@ -4232,7 +4236,7 @@ window.addEventListener("error", function (e) {
   // はじめに: what everyone on 業務委託 needs first (their tax), ahead of the sales videos
   const LR_VIDEOS = [
     // a 5th number: the video also has that many slides (kenshu/<f>-s/01.jpg …)
-    ["はじめに", "app", "アプリの使い方", 366, 18], ["はじめに", "kadou", "禁止事項・注意事項", 359, 9], ["はじめに", "kiso", "携帯販売の基礎知識", 269, 6], ["はじめに", "sekkyaku", "接客の基本", 266, 6], ["はじめに", "tax", "税金の納め方とやること", 447, 17], ["はじめに", "shinkoku", "確定申告のやり方", 261, 14],
+    ["はじめに", "app", "アプリの使い方", 379, 18], ["はじめに", "kadou", "禁止事項・注意事項", 359, 9], ["はじめに", "kiso", "携帯販売の基礎知識", 269, 6], ["はじめに", "sekkyaku", "接客の基本", 266, 6], ["はじめに", "tax", "税金の納め方とやること", 447, 17], ["はじめに", "shinkoku", "確定申告のやり方", 261, 14],
     ["docomo", "docomo-plan", "ドコモのプランとすすめ方", 563, 21], ["docomo", "docomo-dcard", "dカードのすすめ方", 482, 16], ["docomo", "docomo-hikari", "ドコモ光のすすめ方", 489, 21], ["docomo", "docomo-denki", "ドコモでんきのすすめ方", 369, 16], ["docomo", "docomo-raku", "らくらくスマートフォンのすすめ方", 365, 18],
     ["au", "au-plan", "auのプランとすすめ方", 604, 21], ["au", "au-card", "au PAY カードのすすめ方", 357, 16], ["au", "au-hikari", "auひかりのすすめ方", 625, 24], ["au", "au-denki", "auでんきのすすめ方", 429, 19], ["au", "au-raku", "らくらくスマートフォンのすすめ方", 324, 17], ["au", "uq-basio", "BASIOのすすめ方（UQモバイル）", 319, 17],
     ["SoftBank", "sb-plan", "ソフトバンクのプランとすすめ方", 616, 21], ["SoftBank", "sb-card", "PayPayカードのすすめ方", 446, 18], ["SoftBank", "sb-hikari", "ソフトバンク光のすすめ方", 551, 21], ["SoftBank", "sb-denki", "おうちでんきのすすめ方", 372, 17], ["SoftBank", "sb-simple", "シンプルスマホのすすめ方", 336, 17], ["SoftBank", "ym-kantan", "かんたんスマホのすすめ方（ワイモバイル）", 338, 17],
@@ -6530,7 +6534,7 @@ window.addEventListener("error", function (e) {
     const [y, m] = ym.split("-").map(Number);
     // the month's days as a calendar under the question (the owner, 2026-12-21: 出勤の日数と遅刻・早退を見てから出す)
     const c = mcCal(ym, false);
-    if (!await ask(`${y}年${m}月分の請求書を提出しますか？`, `ご請求金額 ${yen(v.total)}。この内容の請求書PDFがThemisに届きます。\n${m}月の勤務も確かめてください。`, "提出する", false, undefined, c.sum + c.cal)) return;
+    if (!await ask(`${y}年${m}月分の請求書を\n提出しますか？`, `ご請求金額 ${yen(v.total)}。この内容の請求書PDFがThemisに届きます。\n${m}月の勤務も確かめてください。`, "提出する", false, undefined, c.sum + c.cal)) return;
     $("a-submit").disabled = true; invMsg("");
     busyOn("請求書を提出しています", "PDFを作って、Themisに送っています");
     try {
@@ -7392,9 +7396,9 @@ window.addEventListener("error", function (e) {
       `<b class="num">${g.got[k] || 0}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(label || k)}を1つ増やす">＋</button></div></div>`;
     const lists = g.roles, side = lists.includes(g.side) ? g.side : lists[0], pre = GOT_PRE[side];
     const sum = (v) => gotKeys(g.carrier).reduce((a, [k]) => a + (g.got[GOT_PRE[v] + k] || 0), 0);
-    const sums = GOT_ROLES.filter(([v]) => has(v)).map(([v, t]) => `${t} <b class="num">${sum(v)}</b>件`);
+    const sums = GOT_ROLES.filter(([v]) => has(v)).map(([v, t]) => `<span class="got-n">${t} <b class="num">${sum(v)}</b>件</span>`);
     const oSum = (g.others || []).reduce((a, o) => a + (g.got[GOT_OTHER + o] || 0), 0);
-    if (oSum) sums.push(`その他 <b class="num">${oSum}</b>件`);
+    if (oSum) sums.push(`<span class="got-n">その他 <b class="num">${oSum}</b>件</span>`);
     box.innerHTML = `<div class="chips got-role" role="group" aria-label="今日の役割（いくつでも）">` + GOT_ROLES.map(([v, t]) =>
         `<button type="button" class="chip" data-role="${v}" aria-pressed="${has(v)}">${t}</button>`).join("") + `</div>` +
       (items ? (lists.length > 1 ? `<div class="tei-face${lists.length > 2 ? " three" : ""}" role="tablist">` + GOT_ROLES.filter(([v]) => has(v)).map(([v]) =>
@@ -7405,7 +7409,7 @@ window.addEventListener("error", function (e) {
             const k = GOT_OTHER + o, n = g.got[k] || 0;
             return `<div class="got-row"><span>${esc(o)}${ptOn() ? `<small class="got-pt num">${GOT_PT_OTHER}pt</small>` : ""}${n ? "" : `<button type="button" class="got-x" data-gx="${esc(o)}" aria-label="${esc(o)}を一覧から消す">×</button>`}</span><div class="got-step">` +
               `<button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(o)}を1つ減らす">−</button><b class="num">${n}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(o)}を1つ増やす">＋</button></div></div>`;
-          }).join("") + `<div class="got-add"><input type="text" id="got-oname" maxlength="30" placeholder="商材の名前（例：ウォーターサーバー）" aria-label="その他商材の名前"><button type="button" class="btn" id="got-oadd">追加</button></div></div>`
+          }).join("") + `<div class="got-add"><input type="text" id="got-oname" maxlength="30" placeholder="商材の名前" aria-label="その他商材の名前"><button type="button" class="btn" id="got-oadd">追加</button></div></div>`
         : `<p class="hint">この日の会社を選んでください。</p><div class="chips">` + Object.entries(GOT_CAR).map(([v, t]) => `<button type="button" class="chip" data-gcar="${v}">${t}</button>`).join("") + `</div>`) +
       `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items && ptOn() ? `　<span class="got-ptsum">ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b></span>` : ""}</p>`;
     for (const b of box.querySelectorAll("[data-gk]")) b.onclick = () => { const k = b.dataset.gk; g.got[k] = Math.max(0, Math.min(99, (g.got[k] || 0) + Number(b.dataset.d))); gotPaint(box); };
@@ -8049,7 +8053,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.0", APP_DATE = "2026-12-23";
+  const APP_VER = "2.48.1", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
