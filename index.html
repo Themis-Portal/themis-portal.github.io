@@ -2945,6 +2945,87 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 #p-train .trn-day.sun:not(.on) { color: #ff9a8a; }
 #p-train .trn-day.sat:not(.on) { color: #9fb6ff; }
 
+/* ==== 仕上げ 4 (2026-12-23): 運営の画面（勤怠・週末・報酬・他社請求） ==== */
+#admin { --r-box: 22px; --r-in: 14px; }
+#admin :is(.ad-card, .pcal, .pcal-detail, .got-ad, .tp-card) { border-radius: var(--r-box); }
+#admin .pcal-c { border-radius: 10px; }
+#admin :is(.btn, .tool):not(.primary):not(.okay):not(.danger):not([data-sent]) { color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); border-radius: 999px; box-shadow: none; }
+#admin :is(.btn, .tool).primary, #admin .tool:is(.danger, [data-sent]) { border-radius: 999px; }
+#admin .ad-body > div:empty { display: none; }
+/* the month: larger to tap, across the page */
+#admin .bar > .month-nav, #admin #ad-month { width: 100%; }
+#admin #ad-month { justify-content: space-between; }
+#admin #ad-month button { min-width: 48px; min-height: 44px; border-radius: var(--r-in); font-size: 20px; }
+#admin #ad-month b { font-size: 17px; text-align: center; }
+/* the counts at the top: lower boxes, and a number that needs a look is red (the gradient hid it) */
+#admin .ad-stat { border-radius: var(--r-in) !important; padding: 10px 14px; gap: 0; }
+#admin .ad-stat.warn { border-color: rgb(255 138 138 / .55) !important; }
+#admin .ad-stat.warn b { background: none !important; -webkit-text-fill-color: #ff9a9a; color: #ff9a9a !important; }
+#admin .ad-stats.row3 .ad-stat b { font-size: 20px; }
+#admin .ad-stat.todo { border-color: rgb(255 189 107 / .55) !important; }
+#admin .ad-stat.todo b { -webkit-text-fill-color: #ffbd6b; color: #ffbd6b !important; }
+/* one person's month: five figures in one box, none of them cut off */
+#admin .ad-stats.sum5 { display: flex; justify-content: space-between; gap: 0; padding: 12px 4px; border: 1px solid rgb(196 168 255 / .16); border-radius: var(--r-box); background: rgb(255 255 255 / .04); }
+#admin .sum5 .ad-stat { flex: 1 1 auto; padding: 0 6px; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: center; }
+#admin .sum5 .ad-stat + .ad-stat { border-left: 1px solid rgb(196 168 255 / .14) !important; }
+#admin .sum5 .ad-stat::before, #admin .sum5 .ad-stat::after { display: none; }
+#admin .sum5 .ad-stat b { font-size: 17px; overflow: visible; }
+#admin .sum5 .ad-stat b small { font-size: 11px; }
+/* the cards of the lists */
+#admin .ad-card { padding-bottom: 14px; gap: 10px; }
+#admin .ad-card > .ad-card-h { padding: 12px 14px; font-size: 15px; }
+#admin .ad-card-h > .st { margin-left: auto; }
+#admin .ad-go { color: #b9a4ff; }
+#admin .ad-card:has(> .ad-sum) { padding-top: 12px; }
+#admin .ad-mini { font-size: 13px; gap: 6px 14px; }
+#admin .ad-mini b { font-size: 15px; }
+#admin .ad-mini:has(.lb) { justify-content: space-between; gap: 8px 6px; font-size: 12px; }
+#admin .ad-mini .lb { display: block; font-style: normal; }
+#admin .ad-mini .got-n { flex-basis: 100%; font-size: 13px; }
+#admin .ad-card .ad-acts:is(.iv-acts, .bl-acts) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
+#admin :is(.iv-acts, .bl-acts) :is(.btn, .tool) { min-height: 42px; margin: 0; padding: 0 8px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+#admin .iv-acts .hint { margin: 0; align-self: center; text-align: center; font-size: 13px; }
+#admin .bl-acts { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+#admin .bl-acts > * { grid-column: span 6; }
+#admin .bl-acts :is([data-edit], [data-del]) { grid-column: span 3; }
+#admin .ad-card .ad-acts:not(.iv-acts):not(.bl-acts) :is(.btn, .tool) { min-height: 38px; padding: 0 16px; font-size: 13px; }
+#admin .ad-amount { gap: 8px 10px; font-size: 13px; }
+#admin .ad-amount input { min-height: 44px; border-radius: var(--r-in); }
+#admin .ad-amount .tool { min-height: 42px; padding: 0 16px; font-size: 13px; font-weight: 700; }
+#admin .ad-amount .ad-fixed { font-size: 20px; }
+#admin .ad-amount [data-fix] { margin-left: auto; }
+#admin .bl-line b { font-size: 20px; }
+#admin .bl-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+#admin .bl-meta span { white-space: nowrap; }
+#admin .bl-top :is(.btn, .tool) { min-height: 44px; padding: 0 20px; }
+#admin .bl-top .tool { margin-left: auto; }
+#admin :is(#ad-back, #pay-rates) { min-height: 40px; padding: 0 16px; }
+#admin :is(.ad-grp, .bl-h) { font-size: 16px; }
+#admin .ps-head { align-items: center; }
+#admin .ps-head .bl-h { margin: 0; }
+/* シフト希望: who can come that day, the mark and the names side by side, in colours that read on the dark page */
+#admin .hope-who { display: grid; grid-template-columns: 9.4em minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
+#admin .hope-who > b { font-size: 13px; white-space: nowrap; }
+#admin .hope-who.v-far > b { color: #8fc0ff; } #admin .hope-who.v-ok > b { color: #7fe3a8; } #admin .hope-who.v-maybe > b { color: #ffbd6b; }
+#admin .ad-plan { width: 100%; min-height: 46px; margin-top: 14px; }
+/* the sheets of these screens: the invoice, 自社情報, and the small questions */
+:is(#bl-sheet, #co-sheet, #ad-dlg) { --r-box: 22px; --r-in: 14px; }
+:is(#bl-sheet, #co-sheet, #ad-dlg) .modal { border-radius: var(--r-box); }
+:is(#bl-sheet, #co-sheet, #ad-dlg) :is(.btn, .tool, .chip):not(.primary):not(.okay):not(.danger) { color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); border-radius: 999px; box-shadow: none; }
+:is(#bl-sheet, #co-sheet, #ad-dlg) .btn { border-radius: 999px; min-height: 44px; }
+:is(#bl-form, #co-form) > .modal-actions .btn { min-height: 48px; }
+:is(#bl-sheet, #co-sheet, #ad-dlg) :is(.tool, .chip) { min-height: 38px; }
+:is(#bl-sheet, #co-sheet, #ad-dlg) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: var(--r-in); }
+@media (max-width: 380px) {
+  #admin .sum5 .ad-stat { padding: 0 3px; }
+  #admin .sum5 .ad-stat b { font-size: 15px; }
+  #admin .hope-who { grid-template-columns: 8.9em minmax(0, 1fr); }
+  #admin .ad-amount { gap: 8px 6px; }
+  #admin .ad-amount input { padding: 6px; }
+  #admin .ad-amount input::placeholder { font-size: 13px; }
+  #admin .ad-amount .tool { padding: 0 12px; }
+  #admin .pcal-c.k-plan .pcal-t { font-size: 9px; letter-spacing: -.05em; text-overflow: clip; }
+}
 </style>
 <!-- the opening screen only when the app is newly opened: decided before anything is drawn, so a reload shows nothing of it -->
 <script>(function () {
@@ -7788,7 +7869,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.47.2", APP_DATE = "2026-12-23";
+  const APP_VER = "2.47.3", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8501,8 +8582,8 @@ window.addEventListener("error", function (e) {
     return { days: worked.length, total: worked.reduce((s, r) => s + minOf(r[DH.work]), 0), abs: rows.filter((r) => r[DH.kind] === "欠勤").length,
       early: rows.filter((r) => r[DH.early]).length, km: Math.round(rows.reduce((s, r) => s + (Number(r[DH.km]) || 0), 0) * 10) / 10 };
   };
-  const personCard = (m, i, body, dim) => `<button type="button" class="ad-card ad-link${dim ? " dim" : ""}" data-person="${esc(m.id)}">` +
-    `<div class="ad-card-h"><span>${numName(i, m.name)}</span><span class="ad-go" aria-hidden="true">›</span></div><div class="ad-mini">${body}</div></button>`;
+  const personCard = (m, i, body, dim, tag = "") => `<button type="button" class="ad-card ad-link${dim ? " dim" : ""}" data-person="${esc(m.id)}">` +
+    `<div class="ad-card-h"><span>${numName(i, m.name)}</span>${tag}<span class="ad-go" aria-hidden="true">›</span></div><div class="ad-mini">${body}</div></button>`;
   const bindPeople = () => { for (const b of $("ad-body").querySelectorAll("[data-person]")) b.onclick = () => adOpenPerson(b.dataset.person); };
 
   function adWork() {
@@ -8515,12 +8596,12 @@ window.addEventListener("error", function (e) {
     const ckTag = (m) => (!ck || m.test || !m.active ? "" : ck[m.id] ? `<span class="st st-done">確認 提出済み</span>` : `<span class="st st-late">確認 未提出</span>`);
     $("ad-body").innerHTML = (ck ? `<div class="ad-stats"><div class="ad-stat"><span>勤務の確認 提出済み</span><b class="num">${sent} / ${due.length}</b></div>` +
       `<div class="ad-stat${due.length - sent ? " warn" : ""}"><span>未提出</span><b class="num">${due.length - sent}</b></div></div>` +
-      `<p class="hint">勤務の確認は、月の最後の日の21時からメンバーのアプリに出ます。</p>` : "") +
+      `<p class="hint">勤務の確認は、月末の21時からアプリに出ます。</p>` : "") +
       byWork(live).map(([t, g]) =>
       `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
         const s = workSum(rows.filter((r) => r[DH.name] === m.name));
-        return personCard(m, i, `<span>出勤 <b class="num">${s.days}</b>日</span><span>稼働 <b class="num">${dur(s.total)}</b></span>` +
-          `<span>欠勤 <b class="num">${s.abs}</b></span><span>早退 <b class="num">${s.early}</b></span><span>距離 <b class="num">${s.km}</b>km</span>` + ckTag(m), !s.days && !s.abs);
+        return personCard(m, i, `<span><i class="lb">出勤</i> <b class="num">${s.days}</b>日</span><span><i class="lb">稼働</i> <b class="num">${dur(s.total)}</b></span>` +
+          `<span><i class="lb">欠勤</i> <b class="num">${s.abs}</b></span><span><i class="lb">早退</i> <b class="num">${s.early}</b></span><span><i class="lb">距離</i> <b class="num">${s.km}</b>km</span>`, !s.days && !s.abs, ckTag(m));
       }).join("") + `</div>`).join("");
     bindPeople();
     // each person's 今日の成果 of the month, when the read comes in
@@ -8563,7 +8644,7 @@ window.addEventListener("error", function (e) {
       byWork(live).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
         const r = byName[m.name];
         return personCard(m, i, r ? `<span><i class="hm-ok">○</i> <b class="num">${esc(r[3])}</b>日</span><span>うち<i class="ico ico-train" aria-hidden="true"></i>遠方可 <b class="num">${esc(r[4])}</b></span><span><i class="hm-maybe">△</i> <b class="num">${esc(r[5])}</b>日</span>`
-          : `<span class="st st-late">未提出</span>`, !r);
+          : `<span>まだ提出していません</span>`, !r, r ? "" : `<span class="st st-late">未提出</span>`);
       }).join("") + `</div>`).join("");
     bindPeople();
     for (const b of $("ad-body").querySelectorAll(".pcal-c[data-day]")) b.onclick = () => {
@@ -8600,8 +8681,8 @@ window.addEventListener("error", function (e) {
       const ym = adMonth.hope, r = adData.hopes.find((x) => x[0] === m.name);
       $("ad-body").innerHTML = head + (r
         // the sheet's ○ count includes the 遠方可 days; here each mark is counted on its own, as on the member's screen
-        ? `<div class="ad-stats row5"><div class="ad-stat"><span><i class="ico ico-train" aria-hidden="true"></i> 遠方可</span><b class="num">${esc(r[4])}</b></div><div class="ad-stat"><span>○</span><b class="num">${Math.max(0, (Number(r[3]) || 0) - (Number(r[4]) || 0))}</b></div>` +
-          `<div class="ad-stat"><span>△</span><b class="num">${esc(r[5])}</b></div></div><p class="hint">提出 ${esc(r[2])}　<b class="far-tag"><i class="ico ico-train" aria-hidden="true"></i></b> 遠方可　<i class="hm-ok">○</i> 稼働できる　<i class="hm-maybe">△</i> 要相談　空欄は稼働不可</p>`
+        ? `<div class="ad-stats row5"><div class="ad-stat"><span><i class="ico ico-train" aria-hidden="true"></i> 遠方可</span><b class="num">${esc(r[4])}</b></div><div class="ad-stat"><span><i class="hm-ok">○</i> 稼働可</span><b class="num">${Math.max(0, (Number(r[3]) || 0) - (Number(r[4]) || 0))}</b></div>` +
+          `<div class="ad-stat"><span><i class="hm-maybe">△</i> 要相談</span><b class="num">${esc(r[5])}</b></div></div><p class="hint">提出 ${esc(r[2])}　空欄は稼働不可</p>`
         : `<p class="hint">${esc(ymLabel(ym))}のシフト希望はまだ提出されていません。</p>`) +
         monthCal(ym, (key) => {
           const v = r?.[5 + Number(key.slice(8))] || "";
@@ -8612,7 +8693,7 @@ window.addEventListener("error", function (e) {
       const keys = Object.keys(rows).sort(), s = workSum(keys.map((k) => rows[k]));
       const sel = adPerson.day.startsWith(ym) ? adPerson.day : rows[adData.today] ? adData.today : keys[0] || "";
       $("ad-body").innerHTML = head +
-        `<div class="ad-stats row5">` + [["出勤", `${s.days}日`], ["稼働", dur(s.total)], ["欠勤", s.abs], ["早退", s.early], ["距離", `${s.km}<small>km</small>`]]
+        `<div class="ad-stats sum5">` + [["出勤", `${s.days}日`], ["稼働", dur(s.total)], ["欠勤", s.abs], ["早退", s.early], ["距離", `${s.km}<small>km</small>`]]
           .map(([t, v]) => `<div class="ad-stat"><span>${t}</span><b class="num">${v}</b></div>`).join("") + `</div>` +
         (adData.checks && !m.test ? `<p class="hint">勤務の確認：${adData.checks[m.id] ? `提出済み（${esc(adData.checks[m.id])}）` : "まだ提出していません"}</p>` : "") +
         `<h3 class="pcal-ym">${esc(ymLabel(ym))}</h3>` +
@@ -8822,20 +8903,20 @@ window.addEventListener("error", function (e) {
     const cnt = (k) => live.filter((m) => !m.test && stOf(m) === k).length;
     const label = { nobill: "請求なし", none: "未提出", sent: "提出済み", paid: "入金完了" };
     $("ad-body").innerHTML = `<div id="iv-past"></div><div id="iv-fix"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
-      `<div class="ad-stats">` + [["未提出", "none"], ["提出済み", "sent"], ["入金完了", "paid"]]
-        .map(([t, k]) => `<div class="ad-stat${k === "sent" && cnt(k) ? " warn" : ""}"><span>${t}</span><b class="num">${cnt(k)}</b></div>`).join("") + `</div>` +
+      `<div class="ad-stats row3">` + [["未提出", "none"], ["提出済み", "sent"], ["入金完了", "paid"]]
+        .map(([t, k]) => `<div class="ad-stat${k === "sent" && cnt(k) ? " warn todo" : ""}"><span>${t}</span><b class="num">${cnt(k)}</b></div>`).join("") + `</div>` +
       byWork(live).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
         const r = byName[m.name], k = stOf(m);
         return `<div class="ad-card${k === "nobill" ? " dim" : ""}" data-id="${esc(m.id)}" data-name="${esc(m.name)}">` +
           `<div class="ad-card-h"><span>${numName(i, m.name)}</span><span class="st st-${{ nobill: "none", none: "late", sent: "work", paid: "done" }[k]}">${label[k]}</span></div>` +
           // whose phone does not take the notices: they see the red dot only once they open the app
-          ((k === "none" || k === "nobill") && !m.push ? `<p class="hint">通知オフ：スマホに通知が届きません（アプリを開くと赤い丸で気づけます）</p>` : "") +
+          ((k === "none" || k === "nobill") && !m.push ? `<p class="hint">通知オフ：スマホに通知が届きません</p>` : "") +
           (k === "none" || k === "nobill"
             ? (r?.[10] && !adAmtEdit.has(m.id)
               ? `<div class="ad-amount"><b class="num ad-fixed">${yen(num(r[10]))}</b><span>（税込）で確定</span><button type="button" class="tool" data-fix>修正</button></div>`
               : `<div class="ad-amount"><input type="number" min="0" step="1" inputmode="numeric" placeholder="例：200000" value="${esc(adAmtTyped[ym + m.id] ?? (r?.[10] || ""))}" aria-label="${esc(m.name)}さんの請求金額（税込）">` +
                 `<span>円（税込）</span><button type="button" class="tool" data-amount>金額を確定</button></div>`)
-            : `<div class="ad-acts">${r[7] ? `<button type="button" class="tool" data-pdf>請求書PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` : ""}` +
+            : `<div class="ad-acts iv-acts">${r[7] ? `<button type="button" class="tool" data-pdf>請求書PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` : ""}` +
             (k === "sent" ? `<button type="button" class="tool" data-unsubmit>提出を取り消す</button><button type="button" class="btn primary sm" data-paid>入金完了</button>` : `<span class="hint">入金 ${esc(r[6])}</span><button type="button" class="tool" data-unpaid>取り消す</button>`) + `</div>`) +
           `</div>`;
       }).join("") + `</div>`).join("");
@@ -9714,7 +9795,7 @@ window.addEventListener("error", function (e) {
         `<div><span><b>${esc(x.name)}</b>　${x.kind === "pay" ? `給与に加算 ${tpN(x.amount)}円` : `${esc(x.item)} ${tpN(x.amount)}円分`}<br><span class="muted">${esc(ntAt(x.at))} 申請</span></span>` +
         `<span class="ad-acts">${x.kind === "pay" ? `<button type="button" class="tool" data-paid="${esc(x.id)}">加算済みにする</button>` : `<button type="button" class="tool" data-sent="${esc(x.id)}">送付する</button>`}<button type="button" class="tool danger" data-ng="${esc(x.id)}">却下</button></span></div>`).join("") + `</div>`
         : `<p class="hint">いま申請はありません。</p>`) +
-      `<h4 class="bl-h">メンバー（名前を押すとポイントを付与できます）</h4><div class="tp-members">` + d.members.map((m) =>
+      `<h4 class="bl-h">メンバー（名前を押すとTPを付与）</h4><div class="tp-members">` + d.members.map((m) =>
         `<button type="button" class="tp-mem" data-give="${esc(m.id)}"><span>${esc(m.name)}</span><b><i>TP</i>${tpN(m.bal)}</b></button>`).join("") + `</div>` +
       // 付与履歴: one compact row each (when · who with the reason under it · how many), ten to a page
       `<div class="ad-paged"><h4 class="bl-h">付与履歴（${d.log.length}件）</h4>` + (d.log.length
@@ -9788,16 +9869,16 @@ window.addEventListener("error", function (e) {
       (coReady(c) && !blData.seal ? `<p class="hint">「自社情報」で印鑑の画像を登録すると、請求書に押印されます。</p>` : "") +
       `<div class="ad-stats bl-stats">` + [["請求の合計", yen(bills.reduce((s, b) => s + b.total, 0))], ["未入金", `${open.length}件`], ["期限切れ", `${cnt("late")}件`], ["入金済み", `${cnt("paid")}件`]]
         .map(([t, v], i) => `<div class="ad-stat${i === 2 && cnt("late") ? " warn" : ""}"><span>${t}</span><b class="num">${v}</b></div>`).join("") + `</div>` +
-      (elsewhere.length ? `<p class="hint bl-warn">ほかの月にも未入金が${elsewhere.length}件（${yen(elsewhere.reduce((s, b) => s + b.total, 0))}）あります：${otherMonths}</p>` : "") +
-      `<p class="hint">他社に出す請求書を作ってPDFで保存し、メールなどで送ってください。入金されたら「入金済みにする」を押します。一覧はスプレッドシートの「他社請求書一覧」にも出ます。</p>` +
+      (elsewhere.length ? `<p class="hint bl-warn">ほかの月にも未入金が${elsewhere.length}件（${yen(elsewhere.reduce((s, b) => s + b.total, 0))}）あります：<span style="white-space:nowrap">${otherMonths}</span></p>` : "") +
+      `<p class="hint">PDFを保存して、メールなどで送ってください。<br>一覧は、シート「他社請求書一覧」にも出ます。</p>` +
       (bills.length ? `<div class="ad-cards">` + bills.map((b) => {
         const [label, cls] = BILL_STATE[billState(b)];
         return `<div class="ad-card bl-card" data-id="${esc(b.id)}">` +
           `<div class="ad-card-h"><span>${esc(b.to)} ${esc(b.honor)}</span><span class="st st-${cls}">${label}</span></div>` +
           `<div class="bl-line"><span>${esc(b.items[0]?.name || "")}</span><b class="num">${yen(b.total)}</b></div>` +
-          `<div class="bl-meta">No.${esc(b.no)}　請求日 ${jDate(b.date)}${b.due ? `　期限 ${jDate(b.due)}` : ""}${b.paidOn ? `　入金 ${jDate(b.paidOn)}` : ""}</div>` +
-          `<div class="ad-acts"><button type="button" class="tool" data-view>PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` +
-          `<button type="button" class="tool" data-edit>編集</button><button type="button" class="tool" data-paid>${b.paidOn ? "未入金に戻す" : "入金済みにする"}</button>` +
+          `<div class="bl-meta"><span>No.${esc(b.no)}</span><span>請求日 ${jDate(b.date)}</span>${b.due ? `<span>期限 ${jDate(b.due)}</span>` : ""}${b.paidOn ? `<span>入金 ${jDate(b.paidOn)}</span>` : ""}</div>` +
+          `<div class="ad-acts bl-acts"><button type="button" class="tool" data-view>PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` +
+          `<button type="button" class="tool" data-edit>編集</button><button type="button" class="${b.paidOn ? "tool" : "btn primary"}" data-paid>${b.paidOn ? "未入金に戻す" : "入金済みにする"}</button>` +
           `<button type="button" class="tool danger" data-del>削除</button></div></div>`;
       }).join("") + `</div>` : `<p class="hint">${ymLabel(ym)}分の請求書はまだありません。「＋ 新しい請求書」から作れます。</p>`);
     const bill = (el) => blData.bills.find((b) => b.id === el.closest(".bl-card").dataset.id);
