@@ -1647,42 +1647,64 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .lr-sl { position: absolute; left: 6px; top: 6px; padding: 1px 6px; border-radius: 5px; background: rgb(0 0 0 / .6); color: #fff; font-size: 9px; font-weight: 700; }
 .lr-pick { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; display: grid; align-content: center; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgb(14 10 24 / .9); z-index: 1; }
 .lr-pick[hidden] { display: none; }
-.lr-pick button { min-height: 36px; border: 0; border-radius: 8px; background: #fff; color: #1d1530; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-.lr-pick button + button { background: var(--c); color: #fff; }
+.lr-ways { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; width: 100%; max-width: 480px; margin: 0 auto; }
+.lr-item.lr-big .lr-thumb { visibility: hidden; }
+.lr-pick .lr-ways button { display: grid; align-content: center; justify-items: center; gap: 3px; min-width: 0; min-height: 96px; padding: 10px 4px; border: 1px solid rgb(255 255 255 / .16); border-radius: 16px; background: rgb(255 255 255 / .07); color: #fff; font: inherit; cursor: pointer; }
+.lr-ways button:active { transform: scale(.97); }
+.lr-ways .lr-ic { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 3px; border-radius: 50%; background: linear-gradient(135deg, #9b6bff, #6d4be0); color: #fff; }
+.lr-ways .lr-ic svg { width: 21px; height: 21px; }
+.lr-ways b { font-size: 15px; font-weight: 800; line-height: 1.3; }
+.lr-ways small { font-size: 11px; font-weight: 600; line-height: 1.3; color: #cfc4ea; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lr-item:has(.lr-pick:not([hidden])) .lr-sl { visibility: hidden; }
 /* 2026-12-21 the owner: a tap makes the card big (the whole row) first, and 動画 / スライド is chosen there */
 .lr-item.lr-big { grid-column: 1 / -1; }
 /* room below, so even the last one can come to the middle of the screen */
 .lr-list:has(.lr-big) { padding-bottom: 45vh; }
-.lr-big .lr-pick { gap: 10px; padding: 14px clamp(16px, 12%, 80px); background: rgb(14 10 24 / .82); }
-.lr-big .lr-pick button { min-height: 46px; font-size: 15px; border-radius: 10px; }
+.lr-big .lr-pick { gap: 12px; padding: 12px; border: 1px solid rgb(155 107 255 / .45); border-radius: 18px; background: linear-gradient(160deg, #2e2054, #110c1e); }
 .lr-pick-t { margin: 0 0 2px; text-align: center; font-size: 15px; font-weight: 900; line-height: 1.35; color: #fff; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 /* three to choose from: lower buttons, so they stay inside the card */
-.lr-pick:has([data-a="q"]) { gap: 5px; }
-.lr-big .lr-pick:has([data-a="q"]) { gap: 8px; padding-block: 8px; }
-.lr-big .lr-pick:has([data-a="q"]) button { min-height: 40px; }
-.lr-pick button[data-a="q"] { background: #ffd77a; color: #1d1530; }
-.qz-view { position: fixed; inset: 0; z-index: 9200; display: grid; grid-template-rows: auto 1fr; background: #0f0b19; color: #fff; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.qz-view { position: fixed; inset: 0; z-index: 9200; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: radial-gradient(120% 60% at 100% 0, rgb(91 58 190 / .38), transparent 70%), #0f0b19; color: #fff; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .qz-view[hidden] { display: none; }
 html:has(.qz-view:not([hidden])), html:has(.qz-view:not([hidden])) body { overflow: hidden; }
-.qz-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid rgb(255 255 255 / .12); }
-.qz-bar b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.qz-bar button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.qz-body { overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 620px; margin: 0 auto; padding: 22px 18px 32px; outline: none; }
-.qz-n { font-size: 14px; font-weight: 700; color: #ffd77a; font-variant-numeric: tabular-nums; }
-.qz-q { margin: 8px 0 20px; font-size: 20px; line-height: 1.5; font-weight: 900; color: #fff; }
-.qz-cs { display: grid; gap: 10px; }
-.qz-cs button { min-height: 56px; padding: 12px 16px; border: 2px solid #4b3f78; border-radius: 14px; background: #211a36; color: #fff; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; }
+.qz-bar { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 660px; margin: 0 auto; padding: 10px 16px; }
+.qz-bar b { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qz-bar button { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px; background: rgb(255 255 255 / .08); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.qz-t { display: inline-block; }
+.qz-steps { display: flex; gap: 5px; width: 100%; max-width: 660px; margin: 0 auto; padding: 2px 16px 10px; }
+.qz-steps i { flex: 1; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .16); }
+.qz-steps .now { background: #a98bff; } .qz-steps .ok { background: #7be0b4; } .qz-steps .ng { background: #ff8db4; }
+.qz-body { overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 660px; margin: 0 auto; padding: 8px 16px 24px; outline: none; }
+.qz-card { padding: 14px 14px 18px; border: 1px solid rgb(155 107 255 / .4); border-radius: 22px; background: linear-gradient(160deg, rgb(58 41 104 / .75), rgb(27 20 48 / .85)); }
+.qz-n { font-size: 13px; font-weight: 800; color: #cbb8ff; font-variant-numeric: tabular-nums; }
+.qz-n em { font-style: normal; font-size: 20px; color: #fff; }
+.qz-q { margin: 6px 0 0; font-size: 18px; line-height: 1.6; font-weight: 800; color: #fff; text-wrap: pretty; }
+.qz-cs { display: grid; gap: 10px; margin-top: 16px; }
+.qz-cs button { display: grid; grid-template-columns: 34px minmax(0, 1fr) 24px; align-items: center; gap: 12px; min-height: 62px; padding: 12px 14px; border: 1.5px solid rgb(155 107 255 / .38); border-radius: 18px; background: rgb(255 255 255 / .05); color: #fff; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.5; text-align: left; cursor: pointer; }
+.qz-cs button:not(:disabled):active { background: rgb(155 107 255 / .25); border-color: #a98bff; }
 .qz-cs button:disabled { cursor: default; opacity: 1; }
-.qz-cs .ok { background: #164a38; border-color: #7be0b4; } .qz-cs .ng { background: #5a1f3a; border-color: #ff8db4; } .qz-cs button.off { opacity: .5; }
-.qz-why { margin: 18px 0; padding: 14px 16px; border-radius: 14px; background: #1b1530; border-left: 5px solid #7be0b4; }
-.qz-why.ng { border-left-color: #ff8db4; }
-.qz-why b { font-size: 17px; color: #7be0b4; } .qz-why.ng b { color: #ff8db4; }
-.qz-why p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: #e8e2f6; }
-.qz-go, .qz-sub { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
-.qz-go { background: #8b6bff; color: #fff; } .qz-sub { margin-top: 10px; background: rgb(255 255 255 / .14); color: #fff; }
-.qz-end { padding: 40px 0 30px; text-align: center; } .qz-end strong { display: block; margin: 8px 0 14px; font-size: 28px; font-weight: 900; color: #ffd77a; } .qz-end p { margin: 0; font-size: 15px; line-height: 1.7; }
-.got-ptsum { white-space: nowrap; }
+.qz-cs u { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(155 107 255 / .28); color: #e4d9ff; font-size: 15px; font-weight: 800; text-decoration: none; }
+.qz-cs span { text-wrap: pretty; }
+.qz-cs s { text-align: center; font-size: 21px; font-weight: 900; line-height: 1; text-decoration: none; }
+.qz-cs .ok { background: #14483a; border-color: #7be0b4; } .qz-cs .ok u { background: #7be0b4; color: #0d2a20; } .qz-cs .ok s { color: #7be0b4; }
+.qz-cs .ng { background: #541e38; border-color: #ff8db4; } .qz-cs .ng u { background: #ff8db4; color: #3a0f22; } .qz-cs .ng s { color: #ff8db4; font-size: 28px; }
+.qz-cs button.off { opacity: .55; }
+.qz-why { margin: 16px 0 0; padding: 14px 18px 16px; border: 1px solid rgb(123 224 180 / .45); border-radius: 18px; background: rgb(123 224 180 / .1); }
+.qz-why.ng { border-color: rgb(255 141 180 / .45); background: rgb(255 141 180 / .1); }
+.qz-why b { font-size: 18px; font-weight: 900; color: #7be0b4; } .qz-why.ng b { color: #ff9dbf; }
+.qz-why p { margin: 6px 0 0; font-size: 15px; line-height: 1.75; color: #f0ebfa; text-wrap: pretty; }
+.qz-foot { display: flex; gap: 10px; width: 100%; max-width: 660px; margin: 0 auto; padding: 10px 16px 16px; }
+.qz-foot:empty { display: none; }
+.qz-go, .qz-sub { flex: 1; min-height: 54px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.qz-go { border: 0; background: linear-gradient(100deg, #9b6bff, #5fe3d0); color: #140d24; } .qz-sub { border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .08); color: #fff; }
+.qz-end { padding: 22px 0 4px; text-align: center; }
+.qz-ring { display: grid; place-items: center; width: 148px; height: 148px; margin: 0 auto 18px; border-radius: 50%; background: radial-gradient(closest-side, #171027 82%, transparent 83%), conic-gradient(#7be0b4 var(--p), rgb(255 255 255 / .14) 0); }
+.qz-ring span { font-size: 46px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; } .qz-ring span small { font-size: 19px; font-weight: 700; color: #cbb8ff; }
+.qz-end strong { display: block; margin: 0 0 8px; font-size: 24px; font-weight: 900; color: #fff; }
+.qz-end p { margin: 0; font-size: 15px; line-height: 1.7; color: #e0d8f2; text-wrap: balance; }
+.qz-miss { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.qz-miss li { padding: 14px 16px; border: 1px solid rgb(255 141 180 / .35); border-radius: 18px; background: rgb(255 255 255 / .05); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.qz-miss b { display: block; margin-top: 6px; color: #7be0b4; }
+.qz-missh { margin: 26px 0 -10px; font-size: 14px; font-weight: 800; color: #cbb8ff; }
 .sl-view { position: fixed; inset: 0; z-index: 9200; background: #0b0910; color: #fff; display: grid; grid-template-rows: auto 1fr auto; overscroll-behavior: contain;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .sl-view[hidden] { display: none; }
@@ -1701,7 +1723,7 @@ html:has(.qz-view:not([hidden])), html:has(.qz-view:not([hidden])) body { overfl
 .sl-track { display: flex; height: 100%; transition: transform .28s ease; will-change: transform; }
 .sl-cell { flex: 0 0 100%; display: grid; place-items: center; overflow: hidden; }
 .sl-page { display: block; width: var(--iw, auto); height: var(--ih, auto); max-width: 100%; max-height: 100%; object-fit: contain; background: #100d16; -webkit-user-drag: none; pointer-events: none; }
-.sl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 56px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.sl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; padding: 0 0 4px; border: 1px solid rgb(255 255 255 / .22); border-radius: 50%; background: rgb(30 22 52 / .78); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
 .sl-arrow[hidden] { display: none; }
 /* 横画面: only the slide, as big as it goes */
 .sl-view.sl-full { grid-template-rows: 1fr; }
@@ -1711,11 +1733,11 @@ html:has(.qz-view:not([hidden])), html:has(.qz-view:not([hidden])) body { overfl
 /* nothing past the screen's edge while the slides are open (an iPhone zooms out to show it after a turn) */
 html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overflow: hidden; }
 .sl-full .sl-bar, .sl-full .sl-foot { display: none; }
-.sl-big { position: absolute; left: calc(var(--gx, 0px) + 8px); top: calc(var(--gy, 0px) + 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgb(0 0 0 / .55); color: #fff; cursor: pointer; }
+.sl-big { position: absolute; left: calc(var(--gx, 0px) + 8px); top: calc(var(--gy, 0px) + 8px); width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .22); border-radius: 50%; background: rgb(30 22 52 / .78); color: #fff; cursor: pointer; }
 .sl-prev { left: 6px; } .sl-next { right: 6px; }
 .sl-foot { display: flex; gap: 8px; padding: 8px 12px 12px; }
-.sl-foot button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: rgb(255 255 255 / .14); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-.sl-foot #sl-x { background: #fff; color: #1a1424; }
+.sl-foot button { flex: 1; min-height: 50px; border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; background: rgb(255 255 255 / .08); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.sl-foot #sl-x { width: 100%; max-width: 480px; margin: 0 auto; }
 #p-train { display: grid; gap: 12px; }
 #p-train[hidden] { display: none; }
 .trn-card { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; }
@@ -4439,6 +4461,10 @@ window.addEventListener("error", function (e) {
       ["「今日買えば、今日から7年間アップデートが届く？」と聞かれた。",["売り始めた時から7年、と伝える","はい、今日から7年です、と言う","ずっと届きます、と言う"],"7年間は、売り始めた時から数えます。買った日からではありません。"]]
   };
   let lrOpen = null;
+  // one of the three ways in (動画・スライド・問題): a mark, the name, and how long / how many
+  const LR_IC = { v: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', s: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5v3.5M8.5 20h7M7.5 9h9M7.5 12.5h5"/>', q: '<rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 9l1.5 1.5L12 8M14.5 9.5h2M8 15l1.5 1.5L12 14M14.5 15.5h2"/>' };
+  const lrWay = (a, name, sub) => `<button type="button" data-a="${a}"><span class="lr-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${LR_IC[a]}</svg></span><b>${name}</b><small>${sub}</small></button>`;
+  const lrMin = (s) => Math.floor(s / 60) + "分" + (s % 60 ? s % 60 + "秒" : "");
   function renderLearn() {
     // 社員 are not on 業務委託, so the tax videos under はじめに are not theirs (アプリの使い方 and the 3 稼働前研修 are for everyone)
     const list = LR_VIDEOS.filter(([g, f]) => !(g === "はじめに" && (f === "tax" || f === "shinkoku") && window.TC_WORK === "社員"));
@@ -4451,9 +4477,9 @@ window.addEventListener("error", function (e) {
       `<div class="lr-tabs" role="tablist">` + groups.map((g) => `<button type="button" class="lr-tab" role="tab" data-g="${esc(g)}" data-c="${LR_COLOR[g] || "base"}" aria-selected="${g === lrSel}">${esc(g)}<small>${list.filter((v) => v[0] === g).length}本</small></button>`).join("") + `</div>` +
       `<div class="lr-list" data-c="${LR_COLOR[lrSel] || "base"}">` + vs.map(([, f, t, s, n]) =>
         `<div class="lr-item" data-lr="${f}"${n ? ` data-sl="${n}"` : ""}><button type="button" class="lr-thumb" aria-label="${esc(t)}${n ? "を開く" : "を再生"}"><span class="lr-cover"><small>株式会社Themis 研修</small><b>${lrTitle(t)}</b></span>` +
-        (n ? `<span class="lr-sl">動画・スライド${LR_QUIZ[f] ? "・問題" : ""}</span>` : "") +
+        (n ? `<span class="lr-sl">動画・スライド</span>` : "") +
         `<span class="lr-scbox">${qzBadge(f)}</span><i class="lr-play" aria-hidden="true"></i><span class="lr-dur">${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</span></button>` +
-        (n ? `<div class="lr-pick" hidden><p class="lr-pick-t">${lrTitle(t)}</p><button type="button" data-a="v">▶ 動画を見る</button><button type="button" data-a="s">スライドを見る</button>${LR_QUIZ[f] ? `<button type="button" data-a="q">問題を解く</button>` : ""}</div>` : "") + `</div>`).join("") + `</div>`;
+        (n ? `<div class="lr-pick" hidden><p class="lr-pick-t">${lrTitle(t)}</p><div class="lr-ways">${lrWay("v", "動画", lrMin(s))}${lrWay("s", "スライド", n + "枚")}${LR_QUIZ[f] ? lrWay("q", "問題", qzInfo(f)) : ""}</div></div>` : "") + `</div>`).join("") + `</div>`;
     lrOpen = null;
     // a cover with slides asks which one first; a tap on the dark space around the two buttons puts the question away
     for (const b of $("lr-body").querySelectorAll(".lr-thumb")) b.onclick = () => {
@@ -4509,7 +4535,7 @@ window.addEventListener("error", function (e) {
   }
   // 問題: one question at a time over the whole screen; the answer and why come at the tap, the score at the end.
   // The best score of each is kept on this phone only (under the signed-in person) and shown on the cover
-  const QZ = { f: "", i: 0, ok: 0 }, QZ_KEY = "tc_quiz3"; // the number goes up when the questions change a lot, so older scores no longer fit
+  const QZ = { f: "", i: 0, ok: 0, log: [] }, QZ_KEY = "tc_quiz3"; // the number goes up when the questions change a lot, so older scores no longer fit
   const qzScores = () => { try { const c = JSON.parse(localStorage.getItem(QZ_KEY) || "null"); return c && CRED && c.tok === CRED.split(".")[0] ? c.v || {} : {}; } catch (e) { return {}; } };
   function qzKeep(f, ok) {
     const v = qzScores();
@@ -4518,7 +4544,11 @@ window.addEventListener("error", function (e) {
     try { localStorage.setItem(QZ_KEY, JSON.stringify({ tok: CRED.split(".")[0], v })); } catch (e) {}
     const b = $("lr-body").querySelector(`.lr-item[data-lr="${f}"] .lr-scbox`);
     if (b) b.innerHTML = qzBadge(f);
+    const w = $("lr-body").querySelector(`.lr-item[data-lr="${f}"] [data-a="q"] small`);
+    if (w) w.textContent = qzInfo(f);
   }
+  // under 問題 on its tile
+  function qzInfo(f) { const n = (LR_QUIZ[f] || []).length, ok = qzScores()[f]; return ok == null ? `${n}問・未回答` : `${n}問中 ${Math.min(ok, n)}問 正解`; }
   function qzBadge(f) {
     const n = (LR_QUIZ[f] || []).length, ok = qzScores()[f];
     if (n && ok == null) return `<span class="lr-score none" aria-label="問題は まだ解いていません">未回答</span>`;
@@ -4529,36 +4559,45 @@ window.addEventListener("error", function (e) {
     if (!v) {
       v = document.createElement("div"); v.id = "qz-view"; v.className = "qz-view"; v.hidden = true;
       v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-labelledby", "qz-h");
-      v.innerHTML = `<div class="qz-bar"><b id="qz-h"></b><button type="button" id="qz-x">閉じる</button></div><div class="qz-body" id="qz-body" tabindex="-1"></div>`;
+      v.innerHTML = `<div class="qz-bar"><b id="qz-h"></b><button type="button" id="qz-x">閉じる</button></div><div class="qz-steps" id="qz-steps" aria-hidden="true"></div><div class="qz-body" id="qz-body" tabindex="-1"></div><div class="qz-foot" id="qz-foot"></div>`;
       document.body.appendChild(v);
       $("qz-x").onclick = qzClose;
       document.addEventListener("keydown", (e) => { if (!v.hidden && e.key === "Escape") qzClose(); });
     }
-    Object.assign(QZ, { f, i: 0, ok: 0 });
+    Object.assign(QZ, { f, i: 0, ok: 0, log: [] });
     $("qz-h").textContent = (LR_VIDEOS.find((x) => x[1] === f) || [])[2] || "問題";
     v.hidden = false; qzShow();
   }
-  function qzClose() { $("qz-view").hidden = true; $("qz-body").innerHTML = ""; }
+  function qzClose() { $("qz-view").hidden = true; $("qz-body").innerHTML = $("qz-foot").innerHTML = ""; }
+  // lines break after 。 and then after 、 (not inside 「…」), so a word is not cut in two on a small phone
+  const qzText = (t) => (t.match(/(?:「[^」]*」|[^。])+。?/g) || [t]).map((x) => `<span class="qz-t">${(x.match(/(?:「[^」]*」|[^、])+、?/g) || [x]).map((y) => `<span class="qz-t">${esc(y)}</span>`).join("")}</span>`).join("");
+  // the steps on top: green / pink for the answered ones, violet for the one being answered
+  function qzSteps() { $("qz-steps").innerHTML = LR_QUIZ[QZ.f].map((_, k) => `<i class="${k < QZ.log.length ? (QZ.log[k] ? "ok" : "ng") : k === QZ.i ? "now" : ""}"></i>`).join(""); }
   function qzShow() {
-    const qs = LR_QUIZ[QZ.f], b = $("qz-body"), q = qs[QZ.i];
+    const qs = LR_QUIZ[QZ.f], b = $("qz-body"), ft = $("qz-foot"), q = qs[QZ.i];
+    ft.innerHTML = ""; qzSteps();
     if (!q) {
-      const all = QZ.ok === qs.length;
+      const all = QZ.ok === qs.length, miss = qs.filter((_, k) => !QZ.log[k]);
       qzKeep(QZ.f, QZ.ok);
-      b.innerHTML = `<div class="qz-end"><p>結果</p><strong>${qs.length}問中 ${QZ.ok}問 正解</strong><p>${all ? "全問正解です。お疲れさまでした！" : "まちがえた所は、動画やスライドで見直しましょう。"}</p></div><button type="button" class="qz-go" id="qz-again">もう一度</button><button type="button" class="qz-sub" id="qz-end">閉じる</button>`;
-      $("qz-again").onclick = () => { QZ.i = QZ.ok = 0; qzShow(); }; $("qz-end").onclick = qzClose;
+      b.innerHTML = `<div class="qz-end"><div class="qz-ring" style="--p:${QZ.ok / qs.length * 100}%" aria-hidden="true"><span>${QZ.ok}<small> / ${qs.length}</small></span></div><strong>${qs.length}問中 ${QZ.ok}問 正解</strong><p>${all ? "全問正解です。お疲れさまでした！" : "動画やスライドで、見直しましょう。"}</p></div>` +
+        (all ? "" : `<h5 class="qz-missh">まちがえた問題</h5><ul class="qz-miss">${miss.map(([t, cs]) => `<li>${qzText(t)}<b>答え：${qzText(cs[0])}</b></li>`).join("")}</ul>`);
+      ft.innerHTML = `<button type="button" class="qz-sub" id="qz-end">閉じる</button><button type="button" class="qz-go" id="qz-again">もう一度</button>`;
+      $("qz-again").onclick = () => { QZ.i = QZ.ok = 0; QZ.log = []; qzShow(); }; $("qz-end").onclick = qzClose;
       b.scrollTop = 0; b.focus(); return;
     }
     const [t, cs, why] = q, order = cs.map((_, k) => k);
     for (let k = order.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [order[k], order[r]] = [order[r], order[k]]; }
-    b.innerHTML = `<div class="qz-n">${QZ.i + 1} / ${qs.length}</div><h4 class="qz-q">${esc(t)}</h4><div class="qz-cs">${order.map((k) => `<button type="button" data-k="${k}">${esc(cs[k])}</button>`).join("")}</div><div id="qz-a" aria-live="polite"></div>`;
+    b.innerHTML = `<div class="qz-card"><div class="qz-n">問題 <em>${QZ.i + 1}</em> / ${qs.length}</div><h4 class="qz-q">${qzText(t)}</h4></div><div class="qz-cs">${order.map((k, i) => `<button type="button" data-k="${k}"><u aria-hidden="true">${"ABCDEF"[i]}</u><span>${qzText(cs[k])}</span><s></s></button>`).join("")}</div><div id="qz-a" aria-live="polite"></div>`;
     b.scrollTop = 0; b.focus();
     for (const c of b.querySelectorAll("[data-k]")) c.onclick = () => {
       const right = c.dataset.k === "0";
       if (right) QZ.ok++;
-      for (const o of b.querySelectorAll("[data-k]")) { o.disabled = true; o.classList.add(o.dataset.k === "0" ? "ok" : o === c ? "ng" : "off"); }
-      $("qz-a").innerHTML = `<div class="qz-why ${right ? "ok" : "ng"}"><b>${right ? "○ 正解" : "× ちがいます"}</b><p>${right ? "" : `答えは「${esc(cs[0])}」です。<br>`}${esc(why)}</p></div><button type="button" class="qz-go" id="qz-next">${QZ.i + 1 < qs.length ? "次の問題" : "結果を見る"}</button>`;
+      QZ.log[QZ.i] = right; qzSteps();
+      for (const o of b.querySelectorAll("[data-k]")) { const m = o.dataset.k === "0" ? "ok" : o === c ? "ng" : "off"; o.disabled = true; o.classList.add(m); o.querySelector("s").textContent = m === "ok" ? "○" : m === "ng" ? "×" : ""; }
+      ft.innerHTML = `<button type="button" class="qz-go" id="qz-next">${QZ.i + 1 < qs.length ? "次の問題" : "結果を見る"}</button>`;
       $("qz-next").onclick = () => { QZ.i++; qzShow(); };
-      $("qz-next").scrollIntoView({ block: "nearest" });
+      $("qz-a").innerHTML = `<div class="qz-why ${right ? "ok" : "ng"}"><b>${right ? "正解です" : "ちがいます"}</b><p>${qzText(why)}</p></div>`;
+      $("qz-a").scrollIntoView({ block: "nearest" });
     };
   }
   // the slides open full screen, one at a time, in the middle: a swipe (or ‹ ›) turns the page,
@@ -8053,7 +8092,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.1", APP_DATE = "2026-12-23";
+  const APP_VER = "2.48.2", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
