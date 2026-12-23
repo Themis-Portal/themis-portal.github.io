@@ -2913,6 +2913,38 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 #member-ui .fs-card > .fs-h { font-size: 16px; }
 #member-ui .pyt-btns .btn { min-height: 44px; padding: 0 20px; font-weight: 700; }
 .inv-locked { color: var(--ink); background: rgb(155 107 255 / .1) !important; border: 1px solid rgb(155 107 255 / .28) !important; }
+/* ==== 仕上げ 3 (2026-12-23): the sheets that open over the page, 研修予約 ==== */
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) { --r-box: 22px; --r-in: 14px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .modal { border-radius: var(--r-box); }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(.btn, .tool):not(.primary):not(.okay):not(.danger):not(.nt-claim) { color: #efe8ff; background: rgb(155 107 255 / .16); border: 1px solid rgb(196 168 255 / .32); border-radius: 999px; box-shadow: none; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn { border-radius: 999px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(.modal-actions, .nt-pop-acts, .cv-btns) .btn { min-height: 44px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.primary { min-width: 76px; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.danger:not(.armed) { box-shadow: none; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .btn.danger.armed { color: #fff; font-weight: 800; border: 1px solid #ff9a8a; background: linear-gradient(180deg, #e8664f, #a8382a); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 0 16px -2px rgb(232 102 79 / .55); }
+#ask-sheet #ask-body { white-space: pre-line; }
+/* on the white signing area: solid, or its light text cannot be read */
+#contract-sheet #c-sig-clear.tool.tool { color: #fff !important; background: #5b3fb0 !important; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .modal .hint { text-wrap: pretty; }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: var(--r-in); }
+:is(#mc-sheet, #ask-sheet, #sheet, #res-sheet, #abs-sheet, #setup-sheet, #contract-sheet, #cv-sheet, #pdf-view, #nt-pop, #install-sheet) .pdf-pages { border-radius: var(--r-in); }
+#edit-form > .modal-actions > div:last-child { margin-left: auto; }
+@media (max-width: 380px) { #edit-form > .modal-actions .btn { padding-left: 10px; padding-right: 10px; } }
+/* 研修予約 */
+#p-train .trn-form .trn-state { color: #c9b6ff; }
+#trn-body { display: grid; gap: 14px; }
+#trn-body > * { min-width: 0; margin: 0; }
+#trn-body > .trn-h { margin-top: 10px; }
+#p-train .hint { text-wrap: pretty; }
+#p-train :is(.trn-card, .trn-item) { border-radius: var(--r-box); }
+#p-train :is(.trn-dayset, .trn-time) { border-radius: var(--r-in); }
+#p-train .trn-day { height: 40px; border-radius: 10px; }
+#p-train .trn-tag { font-size: 12px; }
+#p-train :is(.trn-acts, .trn-book, .trn-post) .btn { min-height: 44px; }
+#p-train .btn.primary, #p-train .trn-acts .btn { border-radius: 999px; }
+#p-train .trn-day.sun:not(.on) { color: #ff9a8a; }
+#p-train .trn-day.sat:not(.on) { color: #9fb6ff; }
+
 </style>
 <!-- the opening screen only when the app is newly opened: decided before anything is drawn, so a reload shows nothing of it -->
 <script>(function () {
@@ -3699,7 +3731,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <div class="grp">
       <div class="grp-h">（乙）あなたの情報</div>
       <label class="f">所在地<input id="c-addr" type="text" maxlength="120" placeholder="東京都新宿区西新宿1-2-3"></label>
-      <label class="f">商号・屋号（任意。個人の方は空欄で大丈夫です）<input id="c-party" type="text" maxlength="60"></label>
+      <label class="f">商号・屋号（任意。個人の方は空欄）<input id="c-party" type="text" maxlength="60"></label>
       <label class="f">代表者（氏名）<input id="c-rep" type="text" maxlength="40" placeholder="山田 太郎"></label>
       <label class="f">メールアドレス（署名済みの契約書の控えが届きます・任意）<input id="c-mail" type="email" maxlength="80" inputmode="email"></label>
       <label class="f">契約締結日<input id="c-date" type="date"></label>
@@ -5697,7 +5729,7 @@ window.addEventListener("error", function (e) {
     } else if (s.role && s.who) {
       if (s.mine) h += `<p class="trn-state">${s.done ? `記録がそろいました。お知らせから${trn.tp}TPを受け取ってください。` : "入力しました。相手の入力を待っています。"}</p>` +
         `<p class="trn-rep"><small>あなたの記録（評価 ${"★".repeat(s.mine.score)}）</small>${esc(s.mine.text)}${s.mine.rec ? `<br><a href="${esc(s.mine.rec)}" target="_blank" rel="noopener">録画・議事録</a>` : ""}</p>`;
-      else h += `<form class="trn-form" novalidate><p class="trn-state">${s.otherIn ? "相手は入力ずみです。" : ""}研修の内容と評価を入れてください。</p>` +
+      else h += `<form class="trn-form" novalidate><p class="trn-state">${s.otherIn ? "相手は入力ずみです。" : ""}内容と評価を入れてください。</p>` +
         `<label class="f">${s.role === "by" ? "教えた内容" : "学んだ内容"}<textarea data-text rows="3" maxlength="1000"></textarea></label>` +
         `<div class="f">${s.role === "by" ? "受講した人の評価" : "研修の評価"}<select data-score><option value="">選ぶ</option>${[5, 4, 3, 2, 1].map((n) => `<option value="${n}">${"★".repeat(n)}（${n}）</option>`).join("")}</select></div>` +
         (s.role === "by" ? `<label class="f">録画・議事録のリンク（tl;dv や NotebookLM など。なくてもよい）<input type="url" inputmode="url" data-rec placeholder="https://" autocomplete="off"></label>` : "") +
@@ -7756,7 +7788,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.47.1", APP_DATE = "2026-12-23";
+  const APP_VER = "2.47.2", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8262,7 +8294,7 @@ window.addEventListener("error", function (e) {
   };
   $("p-cancel").onclick = () => location.reload();
   $("logout").onclick = async () => {
-    if (!await ask("ログアウトしますか？", "次に使うときは、ログインIDとパスワードをもう一度入れます。", "ログアウトする", true)) return;
+    if (!await ask("ログアウトしますか？", "次に使う時は、\nログインIDとパスワードを入れます。", "ログアウトする", true)) return;
     $("logout").disabled = true;
     try { await rawCall("api_logout"); } catch (e) {}
     setCred(null); location.reload();
