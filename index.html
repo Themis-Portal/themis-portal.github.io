@@ -3118,6 +3118,27 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
   #admin .ad-card .ad-seg span { padding: 7px 10px; }
   #admin .sk-kind .chip { width: 38px; }
 }
+/* ==== 2.48.0 (2026-12-23): 遅刻・最終変更・画面を選ぶ ==== */
+.day .el + .el { margin-top: 1px; }
+.early-row .check:has(#f-late:disabled, #r-late:disabled) { opacity: 1; }
+.early-row :is(#f-late, #r-late):disabled { opacity: 1; accent-color: #9b6bff; }
+#late-sheet .check { font-size: 14px; }
+#admin .bl-upd { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; color: var(--ink-soft); }
+#admin .ad-add .f small { font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+#admin .tp-mem { cursor: default; }
+#admin .ad-card-h .st + .st { margin-left: 6px; }
+/* どの画面を使いますか？: the same glass as the other screens */
+.pick { gap: 16px; --r-box: 22px; --r-in: 14px; }
+.pick h2 { margin: 8px 4px 0; font-size: 20px; font-weight: 700; }
+.pick-grid { gap: 12px; }
+.pick-card { position: relative; min-height: 88px; padding: 18px 44px 18px 18px; column-gap: 16px; row-gap: 4px; border-radius: var(--r-box); border-color: rgb(196 168 255 / .2); background: linear-gradient(160deg, rgb(155 107 255 / .16), rgb(155 107 255 / .05)); box-shadow: none; }
+.pick-card:hover { border-color: rgb(196 168 255 / .45); }
+.pick-card:active { background: rgb(155 107 255 / .24); }
+.pick-card::after { content: "›"; position: absolute; right: 18px; top: 50%; transform: translateY(-54%); font-size: 24px; line-height: 1; color: #b9a4ff; }
+.pick-card svg { width: 48px; height: 48px; padding: 11px; border-radius: var(--r-in); color: #efe8ff; background: rgb(155 107 255 / .24); border: 1px solid rgb(196 168 255 / .32); box-shadow: none; }
+.pick-card b { align-self: end; font-size: 17px; }
+.pick-card span { align-self: start; font-size: 13px; line-height: 1.5; }
+.pick-card i { display: inline-block; font-style: normal; white-space: nowrap; }
 </style>
 <!-- the opening screen only when the app is newly opened: decided before anything is drawn, so a reload shows nothing of it -->
 <script>(function () {
@@ -3680,7 +3701,8 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <p class="hint wide pl-f" id="f-lockn" hidden>打刻した出勤の時間は、退勤すると修正できます。</p>
       <div class="chips wide pl-f pl-t" id="plan-chips" role="group" aria-label="よく使う時間"></div>
       <div class="work-now wide pl-f" id="f-work" aria-live="polite"></div>
-      <div class="early-row wide" id="f-early-box"><label class="check"><input type="checkbox" id="f-early"> 早退</label><label class="check" id="f-adjust-box" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="f-adjust"> 残調</label></div>
+      <div class="early-row wide" id="f-early-box"><label class="check"><input type="checkbox" id="f-late"> 遅刻</label><label class="check" id="f-early-lb"><input type="checkbox" id="f-early"> 早退</label><label class="check" id="f-adjust-box" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="f-adjust"> 残調</label></div>
+      <label class="f wide" id="f-late-wrap" hidden>遅刻理由<input type="text" id="f-late-reason" maxlength="100" placeholder="例：電車の遅れのため"></label>
       <label class="f wide" id="f-early-wrap" hidden>早退理由<input type="text" id="f-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
      <div class="sec wide sec-row"><span>交通機関</span><button type="button" class="tool fold-btn" id="f-trtoggle" aria-expanded="false" aria-label="開く"></button></div>
       <p class="foldsum wide" id="f-trsum"></p>
@@ -3698,7 +3720,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div class="got-box wide tei-only" id="f-got"></div>
       <label class="f wide res"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">ひとこと（任意）</span><textarea id="f-result" maxlength="500" rows="3" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
       <div class="sec wide">メモ</div>
-      <label class="f wide">Themisへの連絡事項など（任意）<textarea id="f-memo" maxlength="200" rows="2" placeholder="例：電車の遅れで10分遅刻しました"></textarea></label>
+      <label class="f wide">Themisへの連絡事項など（任意）<textarea id="f-memo" maxlength="200" rows="2" placeholder="例：次の週末は、午後から入れます"></textarea></label>
     </div>
     <div class="modal-actions">
       <div>
@@ -3719,7 +3741,8 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <p class="r-tp">提出すると <b>成果ポイント分のTP</b><small>（遅刻・早退無し・稼働8時間以上の日。残業調整の日も付きます）</small></p>
     <div class="got-box tei-only" id="r-got"></div>
     <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
-    <div class="early-row"><label class="check"><input type="checkbox" id="r-early"> 早退</label><label class="check" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="r-adjust"> 残調</label></div>
+    <div class="early-row"><label class="check"><input type="checkbox" id="r-late"> 遅刻</label><label class="check"><input type="checkbox" id="r-early"> 早退</label><label class="check" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="r-adjust"> 残調</label></div>
+    <label class="f" id="r-late-wrap" hidden>遅刻理由<input type="text" id="r-late-reason" maxlength="100" placeholder="例：電車の遅れのため"></label>
     <label class="f" id="r-early-wrap" hidden>早退理由<input type="text" id="r-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
    <div class="modal-actions">
       <span></span>
@@ -3740,6 +3763,23 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div>
         <button type="button" class="btn" id="a-cancel">やめる</button>
         <button type="submit" class="btn danger armed">欠勤にする</button>
+      </div>
+    </div>
+  </form>
+</div>
+<!-- 2026-12-23: asked right after a late 出勤 -->
+<div class="modal-bg" id="late-sheet" hidden>
+  <form class="modal" id="late-form" novalidate>
+    <h3>遅刻の理由</h3>
+    <p class="hint" id="l-sub"></p>
+    <label class="f">理由<textarea id="l-text" maxlength="100" rows="2" placeholder="例：電車の遅れのため"></textarea></label>
+    <label class="check"><input type="checkbox" id="l-adjust"> 残業調整（店舗の指示で遅く来た）</label>
+    <p class="hint">残業調整の日は、遅刻になりません。</p>
+    <div class="modal-actions">
+      <span></span>
+      <div>
+        <button type="button" class="btn" id="l-skip">あとで入力</button>
+        <button type="submit" class="btn primary">保存</button>
       </div>
     </div>
   </form>
@@ -4155,7 +4195,9 @@ window.addEventListener("error", function (e) {
       m.days[key] = { ...base, in: now, out: null, breaks: [], memo: r?.memo || "", punchIn: now };   // punchIn / punchOut: the key presses, for TP
       msg(`${hm(now)} ${r?.store ? r.store + "で" : ""}出勤を記録しました。`);
       state().openDate = key;
-      render(); await persist("m-" + ymOf(key), "state"); return;
+      render();
+      if (mcLate(key, m.days[key])) openLate(key);
+      await persist("m-" + ymOf(key), "state"); return;
     }
     const key = state().openDate, r = openRec();
     if (!r) return;
@@ -4226,7 +4268,7 @@ window.addEventListener("error", function (e) {
       ["SNS に書いてもよいのは？",["仕事の情報は、どれも書かない","店舗の名前だけなら書いてよい","お客様の名前を消せば書いてよい"],"店舗、お客様、社員のことも、研修資料の中身も、外に出しません。"]],
     app: [
       ["店舗に着いたのに、出勤が押せない。まず確かめることは？",["その日の予定が入っているか","稼働実績を出したか","研修チケットがあるか"],"シフトの予定が入っていない日は、出勤を押せません。"],
-      ["10時が出勤の予定。何時までに押す？",["10時5分","10時15分","10時30分"],"予定の時間から5分以内に押します。店舗に着いたら、すぐに押しましょう。"],
+      ["10時が出勤の予定。何時までに押す？",["9時45分","10時ちょうど","10時5分"],"予定の15分前までに押します。店舗に着いたら、すぐに押しましょう。"],
       ["体調が悪くて休む。することは？",["アプリで欠勤にして、店舗にも連絡する","アプリで欠勤にすれば、連絡はいらない","シフトの予定を消しておく"],"アプリだけでは足りません。休む時も早く帰る時も、店舗に必ず連絡します。"],
       ["きのう、退勤を押し忘れた。どうする？",["カレンダーのその日を押して、時間を直す","今日の退勤を、2回押す","月末まで待って、まとめて直す"],"時間を直して稼働実績を保存すると、TP も付きます。"],
       ["月末の「勤務の確認」で、まちがいを見つけた。どうする？",["その日を押して直してから、提出する","提出してから、次の月に直す","閉じれば、自動で直る"],"最後の日の夜9時から出ます。提出するまで、アプリを開くたびに出ます。"],
@@ -4808,13 +4850,11 @@ window.addEventListener("error", function (e) {
       `<b>${dot ? `<span class="nt-tag new">未読</span>` : ""}${imp ? `<span class="nt-tag imp">重要</span>` : x.kind === "q" ? `<span class="nt-tag ask">お問い合わせ</span>` : ""}${x.kind === "n" && x.reward > 0 ? `<span class="nt-tag tp${tpOpen(x) ? "" : " got"}">+${tpN(x.reward)}TP</span>` : ""}${esc(title)}</b>` +
       `<span class="nt-at">${esc(ntAt(x.last || x.at))}</span><span class="nt-sub">${esc(sub)}</span></button>`;
   }
-  // the form for a new お知らせ (from お知らせ and from 運営画面): title, text, 重要, TP for each reader
+  // the form for a new お知らせ (from お知らせ and from 運営画面): title, text, 重要 (no TP since 2026-12-23: TP_GRANT_ON in Code.gs)
   const noticeFormHTML = () =>
     `<label class="f">題名<input type="text" id="nt-title" maxlength="60" placeholder="例：年末年始の稼働について"></label>` +
     `<label class="f">内容<textarea id="nt-text" rows="6" maxlength="2000"></textarea></label>` +
     `<label class="check"><input type="checkbox" id="nt-imp"> 重要（確認を押すまで未読のまま）</label>` +
-    `<label class="f">読んだ人に付与するTP（なしは空欄）<input type="number" id="nt-reward" inputmode="numeric" min="0" max="10000" step="1" placeholder="0"></label>` +
-    `<label class="f">TPの受け取り期限<select id="nt-period"><option value="week">1週間</option><option value="month">1カ月</option><option value="year">1年</option></select></label>` +
     `<button type="submit" class="btn primary">お知らせを出す</button>`;
   // the TP for reading, with its deadline (none after it)
   const rewardTag = (x) => {
@@ -4827,14 +4867,14 @@ window.addEventListener("error", function (e) {
   function bindNoticeForm(form, done, say) {
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const title = $("nt-title").value.trim(), text = $("nt-text").value.trim(), reward = Math.max(0, Math.trunc(Number($("nt-reward").value) || 0));
+      const title = $("nt-title").value.trim(), text = $("nt-text").value.trim();
       if (!title) { $("nt-title").focus(); say("題名を入力してください。"); return; }
       if (!text) { $("nt-text").focus(); say("内容を入力してください。"); return; }
       if (e.submitter) e.submitter.disabled = true;
       busyOn("お知らせを出しています");
       try {
-        await call("api_noticePost", title, text, $("nt-imp").checked, reward, $("nt-period").value);
-        $("nt-title").value = ""; $("nt-text").value = ""; $("nt-reward").value = "";
+        await call("api_noticePost", title, text, $("nt-imp").checked, 0, "week");
+        $("nt-title").value = ""; $("nt-text").value = "";
         await loadInbox();
         await busyDone("お知らせを出しました");
         say("お知らせを出しました。"); done();
@@ -6550,7 +6590,7 @@ window.addEventListener("error", function (e) {
   // it is clocked out; a day that falls short ends the run. Shown from 2 days on. Counted from the months on this
   // device (this month and last month)
   function dayKept(r, key) {
-    if (r.absent || r.early || !r.out || !hasResult(r)) return false;
+    if (r.absent || r.early || (r.late && !r.adjust) || !r.out || !hasResult(r)) return false;
     const legacy = key && key < "2026-10-26";   // punched before the key presses were kept
     if (!r.punchIn && !legacy) return false;
     if (!r.punchOut && !legacy && !(r.autoOut && r.autoReason === "残業")) return false;
@@ -6657,10 +6697,11 @@ window.addEventListener("error", function (e) {
   }
   // 2026-12-21 the owner: the month as a calendar, so how many days were worked and when 遅刻 / 早退 happened is seen
   // at a glance; shown before a 請求書 is sent too. 遅刻: the 出勤 key more than 5 minutes past the planned start (as for
-  // TP); 早退: the day's 早退 check
+  // TP), or ticked by the person; 早退: the day's 早退 check. (isLate_ in Code.gs is the same)
+  const lateBy = (key, planIn, inMs) => !!planIn && !!inMs && Math.floor(inMs / 60000) > atTime(key, planIn) / 60000 + 5;
   const mcLate = (key, r) => {
-    if (!r || r.absent || r.fromPlan || !r.planIn || !r.in || r.adjust) return false;
-    return (r.punchIn || r.in) > atTime(key, r.planIn) + 5 * 60000;
+    if (!r || r.absent || r.fromPlan || !r.in || r.adjust) return false;
+    return !!r.late || lateBy(key, r.planIn, r.punchIn || r.in);
   };
   function mcCal(ym, tap) {
     const now = Date.now(), today = dayKey(new Date()), all = monthRows(ym);
@@ -6862,12 +6903,12 @@ window.addEventListener("error", function (e) {
           (r?.in && r.planIn && !r.fromPlan && key >= today ? `<span class="pl">予定 ${esc(r.planIn)}–${esc(r.planOut || "")}</span>` : "") +
           (r?.in ? `<span class="tm">${shown}${r.out ? "" : '<span class="live">勤務中</span>'}</span>`
             : (r?.store || r?.planIn) && key >= today ? `<span class="plan"><span class="pw">予定</span>${r.planIn ? span(r.planIn, r.planOut) : ""}</span>` : "") +
-          (r?.in && (r?.early || r?.adjust) ? `<span class="el">${r.adjust ? "調整" : "早退"}</span>` : "") +
+          (r?.in && r.adjust ? `<span class="el">調整</span>` : (mcLate(key, r) ? `<span class="el">遅刻</span>` : "") + (r?.in && r.early ? `<span class="el">早退</span>` : "")) +
           // a day with no shift yet shows the mark sent as シフト希望 (🚄 遠方可 / ○ / △)
           (!r?.in && !r?.store && !r?.planIn && !r?.absent && hopes[key] ? `<span class="hp hp-${{ "○遠": "far", "△": "maybe" }[hopes[key]] || "ok"}">${{ "○遠": `<i class="ico ico-train" aria-hidden="true"></i>`, "△": "△" }[hopes[key]] || "○"}<small>希望</small></span>` : "") +
           (r?.transport || r?.km != null ? `<span class="tr">${esc(r.transport || "")}${r.rideWith ? `（${esc(r.rideWith)}）` : ""}${r.km != null ? ` ${r.km}km` : ""}</span>` : "") +
           (missingProof(r) ? `<span class="np"><span class="pw">画像</span>未添付</span>` : r?.proofs?.length && !r.absent ? `<span class="pf">画像${r.proofs.length}枚</span>` : "");
-        cell.setAttribute("aria-label", `${date.getMonth() + 1}月${date.getDate()}日（${WD[date.getDay()]}）${hol ? " " + hol : ""}${r?.absent ? " 欠勤" : ""}${r?.store ? " " + r.store : ""}${time ? " " + time : ""}${r?.early && r?.in ? " 早退" : ""}`);
+        cell.setAttribute("aria-label", `${date.getMonth() + 1}月${date.getDate()}日（${WD[date.getDay()]}）${hol ? " " + hol : ""}${r?.absent ? " 欠勤" : ""}${r?.store ? " " + r.store : ""}${time ? " " + time : ""}${mcLate(key, r) ? " 遅刻" : ""}${r?.early && r?.in ? " 早退" : ""}`);
         frag.appendChild(cell);
       }
       const tail = (7 - (lead + rows.length) % 7) % 7;
@@ -6917,8 +6958,21 @@ window.addEventListener("error", function (e) {
     if (planIn && end < atTime(key, planIn)) end += 86400000;
     return outMs < end - 60000;
   };
-  const syncEarly = () => { $("f-early-wrap").hidden = !$("f-early").checked || $("f-early-box").hidden; };
-  $("f-early").onchange = syncEarly;
+  // dayOver: 早退 and 実働 are for a day that is over; 遅刻 and 残調 can be put in from the 出勤 on.
+  // 遅刻 is ticked by itself (and cannot be taken off) when the 出勤 was punched late: 残調 is what makes it none
+  let dayOver = false;
+  const syncEarly = () => {
+    const off = $("f-early-box").hidden;
+    $("f-early-lb").hidden = !dayOver;
+    $("f-early-wrap").hidden = !$("f-early").checked || off || !dayOver;
+    $("f-late-wrap").hidden = !$("f-late").checked || off;
+  };
+  $("f-early").onchange = syncEarly; $("f-late").onchange = syncEarly;
+  const setLate = (p, key, r) => {
+    const auto = lateBy(key, r?.planIn, r?.punchIn || r?.in);
+    $(p + "-late").checked = !!r?.late || auto; $(p + "-late").disabled = auto;
+    $(p + "-late-reason").value = r?.lateReason || "";
+  };
   // the sheet's one 出勤 / 退勤 pair: each holds the punched time once there is one (`actual`), the planned time before;
   // 退勤 also counts as the real one on a past day already clocked in (a forgotten 退勤 put in afterwards)
   let actual = { in: false, out: false }, editPlan = { planIn: "", planOut: "" };
@@ -6932,7 +6986,7 @@ window.addEventListener("error", function (e) {
   function updateWork() {
     const a = $("f-pin").value, z = $("f-pout").value;
     // 実働 only for a day that is worked (punched, or a plan that has passed), not for one still ahead
-    if (!a || !z || $("f-early-box").hidden) { $("f-work").textContent = ""; return; }
+    if (!a || !z || !dayOver) { $("f-work").textContent = ""; return; }
     let min = (atTime("2000-01-01", z) - atTime("2000-01-01", a)) / 60000;
     if (min < 0) min += 1440;
     $("f-work").textContent = `稼働 ${dur(min)}${atTime("2000-01-01", z) < atTime("2000-01-01", a) ? "（退勤は翌日）" : ""}`;
@@ -7067,7 +7121,9 @@ window.addEventListener("error", function (e) {
     $("f-early-reason").value = r?.earlyReason || "";
     $("f-adjust").checked = !!r?.adjust;
     // 早退 and 実働 belong to a day that is over: clocked out, a past day, or a plan whose time has passed
-    $("f-early-box").hidden = !(r?.out || actual.out || (eff?.fromPlan && eff.out));
+    dayOver = !!(r?.out || actual.out || (eff?.fromPlan && eff.out));
+    $("f-early-box").hidden = !(dayOver || r?.in);
+    setLate("f", key, r);
    syncEarly();
     // a new day starts from the last store and route entered, since most shifts repeat
     const last = doc("billing").lastShift || {}, src = r || last;
@@ -7229,6 +7285,9 @@ window.addEventListener("error", function (e) {
       breaks: stillOpen ? (prev?.breaks || []).filter((b) => b.e == null) : [],
       result: $("f-result").value.trim(),
       memo: $("f-memo").value.trim(),
+      // late: ticked by the person (a late punch counts by itself, see mcLate)
+      late: inMs != null && $("f-late").checked && !$("f-late").disabled,
+      lateReason: inMs != null && $("f-late").checked ? $("f-late-reason").value.trim() : "",
       early: inMs != null && $("f-early").checked,
       earlyReason: inMs != null && $("f-early").checked ? $("f-early-reason").value.trim() : "",
       // 2026-12-21 the owner: a 遅刻・早退 the store asked for (残業調整): counted as neither, and TP as on a full day
@@ -7406,6 +7465,8 @@ window.addEventListener("error", function (e) {
     $("r-text").value = (asMemo ? r?.memo : r?.result) || "";
     $("r-text").maxLength = asMemo ? 200 : 500; $("r-text").rows = asMemo ? 2 : 5;
     $("r-text").placeholder = asMemo ? $("f-memo").placeholder : "例：来店対応 12件、新規契約 3件、デモ実施 5回";
+    setLate("r", key, r);
+    $("r-late-wrap").hidden = !$("r-late").checked;
     $("r-early").checked = !!r?.early || leftEarly(key, r?.planIn, r?.planOut, r?.out);
     $("r-early-reason").value = r?.earlyReason || "";
     $("r-early-wrap").hidden = !$("r-early").checked;
@@ -7414,6 +7475,7 @@ window.addEventListener("error", function (e) {
     $("res-sheet").hidden = false; $("res-sheet").querySelector(".modal").scrollTop = 0;
     focusIfMouse($("r-text"));
   }
+  $("r-late").onchange = () => { $("r-late-wrap").hidden = !$("r-late").checked; };
   $("r-early").onchange = () => { $("r-early-wrap").hidden = !$("r-early").checked; };
   $("r-skip").onclick =() => { $("res-sheet").hidden = true; msg("稼働実績は、カレンダーの日付からあとで入力できます。"); };
   $("res-sheet").addEventListener("click", (e) => { if (e.target === $("res-sheet")) $("res-sheet").hidden = true; });
@@ -7423,6 +7485,8 @@ window.addEventListener("error", function (e) {
     const key = resKey, r = rec(key);
     if (!r) { $("res-sheet").hidden = true; return; }
     if (gotOn()) { r.memo = $("r-text").value.trim(); gotSave(r); } else r.result = $("r-text").value.trim();
+    r.late = $("r-late").checked && !$("r-late").disabled;
+    r.lateReason = $("r-late").checked ? $("r-late-reason").value.trim() : "";
     r.early = $("r-early").checked;
     r.earlyReason = r.early ? $("r-early-reason").value.trim() : "";
     r.adjust = $("r-adjust").checked;
@@ -7482,6 +7546,30 @@ window.addEventListener("error", function (e) {
     $("abs-sheet").hidden = true;
     render();
     msg(`${key.slice(5).replace("-", "/")} を欠勤にしました。`);
+    await persist("m-" + ymOf(key));
+  });
+  // a late 出勤 asks for its reason at once (it can wait); 残業調整 ticked here makes it no 遅刻
+  let lateKey = null;
+  function openLate(key) {
+    lateKey = key;
+    const r = rec(key), [y, m, d] = key.split("-").map(Number);
+    $("l-sub").textContent = `${m}月${d}日（${WD[new Date(y, m - 1, d).getDay()]}）　予定 ${r.planIn} → 出勤 ${hm(r.in)}`;
+    $("l-text").value = r.lateReason || ""; $("l-adjust").checked = !!r.adjust;
+    $("late-sheet").hidden = false; $("late-sheet").querySelector(".modal").scrollTop = 0;
+    focusIfMouse($("l-text"));
+  }
+  const closeLate = () => { $("late-sheet").hidden = true; };
+  $("l-skip").onclick = () => { closeLate(); msg("遅刻の理由は、今日の予定の「修正」からあとで入力できます。"); };
+  $("late-sheet").addEventListener("click", (e) => { if (e.target === $("late-sheet")) closeLate(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("late-sheet").hidden) closeLate(); });
+  $("late-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const key = lateKey, r = rec(key);
+    closeLate();
+    if (!r) return;
+    r.lateReason = $("l-text").value.trim(); r.adjust = $("l-adjust").checked;
+    render();
+    msg(r.adjust ? "残業調整にしました。" : "遅刻の理由を保存しました。");
     await persist("m-" + ymOf(key));
   });
   $("e-del").onclick = async () => {
@@ -7885,7 +7973,7 @@ window.addEventListener("error", function (e) {
   function paintWho() {
     const name = window.TC_NAME || doc("billing").from || "";   // the name on the メンバー sheet (not the invoice's 氏名・屋号)
     const tag = (t, cls) => `<span class="who-tag ${cls}">${t}</span>`;
-    const tags = (window.TC_ADMIN ? tag(window.TC_REP ? "代表" : window.TC_OWNER ? "運営" : "管理者", window.TC_REP ? "role rep" : "role") : "") +
+    const tags = (window.TC_ADMIN ? tag(window.TC_REP ? "代表" : window.TC_TEST ? "テスト用" : window.TC_OWNER ? "運営" : "管理者", window.TC_REP ? "role rep" : "role") : "") +
       (window.TC_WORK ? tag(esc(window.TC_WORK), { 常勤: "full", 週末: "wkend" }[window.TC_WORK] || "staff") : "");
     // the name in a round badge
     // the ポイント sit right of the name in a badge of their own: "TP" stacked upright, the number beside it
@@ -7897,7 +7985,7 @@ window.addEventListener("error", function (e) {
   }
   function showPerson(me) {
     window.TC_NAME = me.name; window.TC_WORK = me.workType || "";
-    window.TC_ADMIN = !!me.admin; window.TC_OWNER = !!me.owner; window.TC_REP = !!me.rep; window.TC_CONTRACT = me.contractAsk !== false; window.TC_TEST = !!me.test; window.TC_NEED_NAME = !!me.needName;
+    window.TC_ADMIN = !!me.admin; window.TC_OWNER = !!me.owner; window.TC_REP = !!me.rep; window.TC_TOP = !!(me.top ?? me.rep); window.TC_CONTRACT = me.contractAsk !== false; window.TC_TEST = !!me.test; window.TC_NEED_NAME = !!me.needName;
     window.TC_PT = true;   // 成果ポイント: 代表 and テスト first (2026-12-13), everyone from 2.27.0 (the owner: 「全体的にデプロイ」)
     window.TC_TEI = !!me.tei; $("m-tei").hidden = !me.tei;
     window.TC_LEARN = !!me.learn; applyLearn();
@@ -7961,7 +8049,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.47.4", APP_DATE = "2026-12-23";
+  const APP_VER = "2.48.0", APP_DATE = "2026-12-23";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8172,8 +8260,9 @@ window.addEventListener("error", function (e) {
   // ---- the screen picker (admins) ----
   // 2026-12-09 the owner: one column, in this order; 管理・運営・タスク are worked from the bar at the foot. 運営 only for 運営
   const PICKS = [["app", "通常アプリ", "打刻・シフト・請求書"], ["kanri", "管理", "今日・勤怠・週末・問い合わせ"],
-    ["task", "タスク", "やること・期限・進捗（毎朝LINEのグループに流れます）"], ["unei", "運営", "報酬・給与・他社請求・メンバー・ポイント・お知らせ", 1]];
-  const pickSub = (p) => (p[0] === "unei" && !window.TC_REP ? "他社請求・メンバー・ポイント・お知らせ" : p[2]);
+    ["task", "タスク", "やること・期限・進捗・毎朝LINEに流れます"], ["unei", "運営", "報酬・給与・他社請求・メンバー・ポイント・お知らせ", 1]];
+  // TC_TOP: the rights of 代表 (テスト用 too, 2026-12-23); TC_REP: 出井張貴
+  const pickSub = (p) => (p[0] === "unei" && !window.TC_TOP ? "他社請求・メンバー・ポイント・お知らせ" : p[2]);
   const PICK_ICON = {
     app: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     kanri: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>',
@@ -8204,7 +8293,7 @@ window.addEventListener("error", function (e) {
   $("xm-logout").onclick = () => $("logout").click();
   function paintPick() {
     $("pick-grid").innerHTML = PICKS.filter((x) => !x[3] || window.TC_OWNER)
-      .map((p) => `<button type="button" class="pick-card" data-pick="${p[0]}">${pickSvg(p[0])}<b>${p[1]}</b><span>${pickSub(p)}</span></button>`).join("");
+      .map((p) => `<button type="button" class="pick-card" data-pick="${p[0]}">${pickSvg(p[0])}<b>${p[1]}</b><span>${pickSub(p).split("・").map((x, k, a) => `<i>${x}${k < a.length - 1 ? "・" : ""}</i>`).join("")}</span></button>`).join("");
     for (const b of $("pick-grid").querySelectorAll("[data-pick]")) b.onclick = () => pickGo(b.dataset.pick);
   }
   function goMode(to) {
@@ -8240,7 +8329,7 @@ window.addEventListener("error", function (e) {
     nav.hidden = !on || !window.TC_PICK;
     if (nav.hidden) return;
     const cur = pickOn === "menu" ? "menu" : on === "task" ? taskView : adTab, btn = (k, t) => `<button type="button" data-x="${k}"${k === cur ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${XICON[k]}</svg><span>${t}</span></button>`;
-    nav.firstElementChild.innerHTML = XTABS[on].filter(([k]) => k !== "inv" || window.TC_REP).map(([k, t]) => btn(k, t)).join("") + btn("menu", "メニュー");
+    nav.firstElementChild.innerHTML = XTABS[on].filter(([k]) => k !== "inv" || window.TC_TOP).map(([k, t]) => btn(k, t)).join("") + btn("menu", "メニュー");
     // a red mark on 問い合わせ while some wait for an answer
     nav.querySelector('[data-x="ask"]')?.classList.toggle("has-new", (inbox.askOpen || 0) > 0);
     for (const b of nav.querySelectorAll("[data-x]")) b.onclick = () => {
@@ -8475,7 +8564,15 @@ window.addEventListener("error", function (e) {
   // ---- admin ----
   // the admin screen reads one month at a time from the readable sheets (勤怠一覧・シフト希望・請求書一覧・メンバー)
   const DH = { name: 0, date: 1, kind: 3, store: 4, pIn: 5, pOut: 6, in: 7, out: 8, work: 9, absWhy: 10, wake: 11, dep: 12,
-    transport: 13, ride: 14, km: 15, imgs: 16, result: 17, memo: 18, early: 20, earlyWhy: 21 };
+    transport: 13, ride: 14, km: 15, imgs: 16, result: 17, memo: 18, early: 20, earlyWhy: 21, late: 22, lateWhy: 23 };
+  // 残業調整 is neither 遅刻 nor 早退. A row written before the 遅刻 column (2.48.0) is judged from its times
+  const dhAdj = (r) => /残業調整/.test(r[DH.early] || ""), dhEarly = (r) => !!r[DH.early] && !dhAdj(r);
+  const dhLate = (r) => {
+    if (r[DH.late]) return true;
+    if (dhAdj(r) || !r[DH.in] || !r[DH.pIn]) return false;
+    const n = minOf(r[DH.in]) - minOf(r[DH.pIn]);
+    return n > 5 && n < 720;
+  };
   let adTab = "today", adData = null, adKey = "";
   const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0), skill: m(0) }; })();
   const adMsg = (t) => { $("ad-msg").textContent = t || ""; };
@@ -8491,7 +8588,7 @@ window.addEventListener("error", function (e) {
     const sp = spaceOf(adTab);
     adLast[sp] = adTab;
     for (const b of $("ad-tabs").querySelectorAll("button")) {
-      b.hidden = spaceOf(b.dataset.t) !== sp || (sp === "unei" && !window.TC_OWNER) || (b.dataset.t === "inv" && !window.TC_REP);
+      b.hidden = spaceOf(b.dataset.t) !== sp || (sp === "unei" && !window.TC_OWNER) || (b.dataset.t === "inv" && !window.TC_TOP);
       b.setAttribute("aria-selected", b.dataset.t === adTab);
     }
     for (const b of $("ad-space").querySelectorAll("button")) b.setAttribute("aria-selected", b.dataset.s === sp);
@@ -8527,7 +8624,7 @@ window.addEventListener("error", function (e) {
     // 2026-12-16 the owner: 売上 off the 運営画面, お知らせ (with 「お知らせを出す」) back in its place
     if (adTab === "sales") adTab = "inv";
     // 2026-12-21 the owner: 報酬・給与 is shown to 代表 only (運営 starts on 他社請求)
-    if (adTab === "inv" && !window.TC_REP) adTab = "bills";
+    if (adTab === "inv" && !window.TC_TOP) adTab = "bills";
     paintAdTabs();
     const monthly = adTab === "work" || adTab === "inv" || adTab === "hope";
     // 2026-12-05 the owner asked for 他社請求 month by month: the same ‹ › as the other tabs, by the month of the work (「11月分」)
@@ -8660,10 +8757,10 @@ window.addEventListener("error", function (e) {
       // one card per person: status, store and plan on top, then the four punches side by side
       byWork(list, (x) => x.m).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` +
         g.map(({ m, r, s }, i) => `<div class="ad-card${s.k === "none" ? " dim" : ""}">` +
-          `<div class="ad-card-h"><span>${numName(i, m.name)}</span><span class="st st-${s.k}">${s.t}</span></div>` +
+          `<div class="ad-card-h"><span>${numName(i, m.name)}</span>${r && dhLate(r) ? `<span class="st st-late">遅刻</span>` : ""}<span class="st st-${s.k}">${s.t}</span></div>` +
           (r ? `<div class="today-plan"><b>${esc(r[DH.store] || "店舗未定")}</b>${r[DH.pIn] ? `<span class="num">予定 ${esc(`${r[DH.pIn]}–${r[DH.pOut]}`)}</span>` : ""}</div>` +
             (r[DH.kind] === "欠勤" ? (r[DH.absWhy] ? `<p class="hint">欠勤理由：${esc(r[DH.absWhy])}</p>` : "")
-              : `<div class="today-punch">` + [["起床", DH.wake], ["出発", DH.dep], ["出勤", DH.in], ["退勤", DH.out]]
+              : (dhLate(r) && r[DH.lateWhy] ? `<p class="hint">遅刻理由：${esc(r[DH.lateWhy])}</p>` : "") + `<div class="today-punch">` + [["起床", DH.wake], ["出発", DH.dep], ["出勤", DH.in], ["退勤", DH.out]]
                 .map(([lb, k]) => `<div class="${r[k] ? "on" : ""}"><span>${lb}</span><b class="num">${esc(r[k] || "—")}</b></div>`).join("") + `</div>`) : "") +
           `</div>`).join("") + `</div>`).join("");
   }
@@ -8672,7 +8769,7 @@ window.addEventListener("error", function (e) {
   const workSum = (rows) => {
     const worked = rows.filter((r) => r[DH.kind] === "打刻あり");
     return { days: worked.length, total: worked.reduce((s, r) => s + minOf(r[DH.work]), 0), abs: rows.filter((r) => r[DH.kind] === "欠勤").length,
-      early: rows.filter((r) => r[DH.early]).length, km: Math.round(rows.reduce((s, r) => s + (Number(r[DH.km]) || 0), 0) * 10) / 10 };
+      late: rows.filter(dhLate).length, early: rows.filter(dhEarly).length, km: Math.round(rows.reduce((s, r) => s + (Number(r[DH.km]) || 0), 0) * 10) / 10 };
   };
   const personCard = (m, i, body, dim, tag = "") => `<button type="button" class="ad-card ad-link${dim ? " dim" : ""}" data-person="${esc(m.id)}">` +
     `<div class="ad-card-h"><span>${numName(i, m.name)}</span>${tag}<span class="ad-go" aria-hidden="true">›</span></div><div class="ad-mini">${body}</div></button>`;
@@ -8693,7 +8790,7 @@ window.addEventListener("error", function (e) {
       `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
         const s = workSum(rows.filter((r) => r[DH.name] === m.name));
         return personCard(m, i, `<span><i class="lb">出勤</i> <b class="num">${s.days}</b>日</span><span><i class="lb">稼働</i> <b class="num">${dur(s.total)}</b></span>` +
-          `<span><i class="lb">欠勤</i> <b class="num">${s.abs}</b></span><span><i class="lb">早退</i> <b class="num">${s.early}</b></span><span><i class="lb">距離</i> <b class="num">${s.km}</b>km</span>`, !s.days && !s.abs, ckTag(m));
+          `<span><i class="lb">欠勤</i> <b class="num">${s.abs}</b></span><span><i class="lb">遅刻</i> <b class="num">${s.late}</b></span><span><i class="lb">早退</i> <b class="num">${s.early}</b></span><span><i class="lb">距離</i> <b class="num">${s.km}</b>km</span>`, !s.days && !s.abs, ckTag(m));
       }).join("") + `</div>`).join("");
     bindPeople();
     // each person's 今日の成果 of the month, when the read comes in
@@ -8785,7 +8882,7 @@ window.addEventListener("error", function (e) {
       const keys = Object.keys(rows).sort(), s = workSum(keys.map((k) => rows[k]));
       const sel = adPerson.day.startsWith(ym) ? adPerson.day : rows[adData.today] ? adData.today : keys[0] || "";
       $("ad-body").innerHTML = head +
-        `<div class="ad-stats sum5">` + [["出勤", `${s.days}日`], ["稼働", dur(s.total)], ["欠勤", s.abs], ["早退", s.early], ["距離", `${s.km}<small>km</small>`]]
+        `<div class="ad-stats sum5">` + [["出勤", `${s.days}日`], ["稼働", dur(s.total)], ["欠勤", s.abs], ["遅刻", s.late], ["早退", s.early], ["距離", `${s.km}<small>km</small>`]]
           .map(([t, v]) => `<div class="ad-stat"><span>${t}</span><b class="num">${v}</b></div>`).join("") + `</div>` +
         (adData.checks && !m.test ? `<p class="hint">勤務の確認：${adData.checks[m.id] ? `提出済み（${esc(adData.checks[m.id])}）` : "まだ提出していません"}</p>` : "") +
         `<h3 class="pcal-ym">${esc(ymLabel(ym))}</h3>` +
@@ -8795,7 +8892,7 @@ window.addEventListener("error", function (e) {
           if (r[DH.kind] === "欠勤") return { cls: "k-abs", html: `<span class="pcal-s">${esc(r[DH.store])}</span><span class="pcal-t">欠勤</span>` };
           // clock-in and clock-out on their own lines, so neither is cut off in a narrow day
           const times = r[DH.in] ? [r[DH.in], r[DH.out] || "勤務中"] : r[DH.pIn] ? [`予${r[DH.pIn]}`] : [];
-          return { cls: r[DH.in] ? (r[DH.early] ? "k-early" : "k-work") : "k-plan",
+          return { cls: r[DH.in] ? (r[DH.early] || dhLate(r) ? "k-early" : "k-work") : "k-plan",
             html: `<span class="pcal-s">${esc(r[DH.store])}</span>` + times.map((t) => `<span class="pcal-t num">${esc(t)}</span>`).join("") };
         }, sel) +
         `<div class="pcal-detail" id="pcal-detail">${dayDetail(sel, rows[sel])}</div><div id="wk-got"></div>`;
@@ -8836,10 +8933,10 @@ window.addEventListener("error", function (e) {
     const plan = adData.owner ? `<button type="button" class="btn primary ad-plan" data-plan="${key}">${r && (r[DH.store] || r[DH.pIn]) ? "シフトを変更" : "シフトを入力"}</button>` : "";
     const title = `<h3 class="ad-h3">${mo}月${d}日（${WD[wd]}）${holidayName(key) ? `<small>${esc(holidayName(key))}</small>` : ""}</h3>`;
     if (!r) return title + `<p class="hint">この日の記録はありません。</p>` + (wkGot?.[key] ? gotDayBox(wkGot[key]) : "") + plan;
-    const items = [["区分", `${r[DH.kind]}${r[DH.early] ? "・" + r[DH.early] : ""}`], ["稼働店舗", r[DH.store]], ["予定", r[DH.pIn] ? `${r[DH.pIn]}–${r[DH.pOut]}` : ""],
+    const items = [["区分", `${r[DH.kind]}${dhLate(r) ? "・遅刻" : ""}${r[DH.early] ? "・" + r[DH.early] : ""}`], ["稼働店舗", r[DH.store]], ["予定", r[DH.pIn] ? `${r[DH.pIn]}–${r[DH.pOut]}` : ""],
       ["起床", r[DH.wake]], ["出発", r[DH.dep]], ["出勤", r[DH.in]], ["退勤", r[DH.out]], ["稼働", r[DH.work]],
       ["交通機関", r[DH.transport]], ["同乗者", r[DH.ride]], ["距離", r[DH.km] ? `${r[DH.km]} km` : ""],
-      ["欠勤理由", r[DH.absWhy]], ["早退理由", r[DH.earlyWhy]], ["メモ", r[DH.memo]]].filter(([, v]) => v);
+      ["欠勤理由", r[DH.absWhy]], ["遅刻理由", r[DH.lateWhy]], ["早退理由", r[DH.earlyWhy]], ["メモ", r[DH.memo]]].filter(([, v]) => v);
     const imgs = r[DH.imgs] ? r[DH.imgs].split("\n").map((u, i) => link(u, `画像${i + 1}`)).join(" ") : "";
     return title + `<dl class="ad-kv">` + items.map(([t, v]) => `<dt>${t}</dt><dd>${esc(v)}</dd>`).join("") +
       (imgs ? `<dt>証明画像</dt><dd>${imgs}</dd>` : "") + `</dl>` + (wkGot?.[key] ? gotDayBox(wkGot[key]) : "") + plan;
@@ -9330,14 +9427,15 @@ window.addEventListener("error", function (e) {
         `<div class="f">役割${roleSel("", "ad-role", 'id="ad-role"')}</div>` +
         `<div class="f">業務委託契約書${askChk(true, 'id="ad-ask"')}</div>` +
         // off: a テスト用 account (left out of the ランキング, the 獲得ログ, ありがとう, the お祝い and the costs)
-        `<div class="f">ランキング<label class="check"><input type="checkbox" id="ad-rank" checked> ランキングに反映する（外すとテスト用）</label></div>` +
+        // (a テスト用 one has the rights of 代表, so only 代表 and テスト用 make one)
+        (rep ? `<div class="f">テスト用<label class="check"><input type="checkbox" id="ad-istest"> テスト用にする</label><small>代表と同じ画面が全部見えます。<br>ランキングや集計には出ません。</small></div>` : "") +
         `<div class="ad-add-go"><p class="hint">追加すると、ログインIDと仮パスワードが出ます。<br>コピーして、本人に伝えてください。</p>` +
         `<span class="hint perr ad-add-err" id="ad-add-err" role="alert"></span>` +
         `<button type="submit" class="btn primary" id="ad-add-btn">追加</button></div></form>` : "") +
       byWork(list).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
         // 運営 (and 代表) can be changed or removed by 代表 only; 出井張貴 stays 代表 and nobody changes their own role
-        const self = m.id === adData.me, signed = m.contract.split("（")[0], touch = owner && !self && !m.fixed && (rep || !m.owner);
-        const askable = owner && !m.hasContract && (self || rep || !m.owner);
+        const self = m.id === adData.me, signed = m.contract.split("（")[0], touch = owner && !self && !m.fixed && (rep || !(m.owner || m.test));
+        const askable = owner && !m.hasContract && (self || (!m.fixed && (rep || !(m.owner || m.test))));
         // folded: the name with ID · 勤務形態 · 役割 · 契約 in one line; a tap opens it to change things
         // (name and ログインID on top, then one line each for 勤務形態 · 役割 · 契約, and the account buttons last)
         const open = adOpenCards.has(m.id);
@@ -9358,7 +9456,7 @@ window.addEventListener("error", function (e) {
             ? `<span class="ad-signed">${esc(signed)} 締結</span><button type="button" class="tool" data-contract>見る</button><button type="button" class="tool" data-cdl>保存</button>`
             // signed on paper (締結済 ticked) reads 締結済 too, not 未締結
             : `${m.contractAsk === false ? `<span class="st st-done">締結済</span>` : `<span class="st st-late">未締結</span>`}${askable ? askChk(m.contractAsk, 'data-k="contractAsk"') : ""}`}</dd>` +
-          (owner && !m.rep ? `<dt>テスト用</dt><dd><label class="check"><input type="checkbox" data-test${m.test ? " checked" : ""}> ランキングや集計に出さない</label></dd>` : "") +
+          (rep && !m.rep ? `<dt>テスト用</dt><dd><label class="check"><input type="checkbox" data-test${m.test ? " checked" : ""}> 代表と同じ権限・集計に出さない</label></dd>` : "") +
           (owner ? `<dt>研修担当</dt><dd><label class="check"><input type="checkbox" data-trainer${m.trainer ? " checked" : ""}> 研修の枠を出せる</label></dd>` : "") +
           // 生年月日 (the person's own entry); 入社日 is no longer asked
           (owner ? `<dt>生年月日</dt><dd>${m.birth ? esc(jDate(m.birth)) : `<span class="muted">未登録</span>`}</dd>` +
@@ -9392,7 +9490,7 @@ window.addEventListener("error", function (e) {
       if (!workType) { addErr("勤務形態を選択していません。"); return; }
       addErr("");
       // the whole screen says it is adding, then 追加しました, then the ログインID and 仮パスワード
-      const ranked = $("ad-rank").checked;
+      const ranked = !$("ad-istest")?.checked;
       $("ad-add-btn").disabled = true;
       busyOn("メンバーを追加しています", name ? `${name}さん` : "");
       try {
@@ -9425,6 +9523,7 @@ window.addEventListener("error", function (e) {
     };
     for (const el of $("ad-body").querySelectorAll("[data-test]")) el.onchange = async () => {
       const m = person(card(el)), on = el.checked;
+      if (on && !await ask("テスト用にしますか？", `${m.name}さんに、全員の報酬・給与を含む、代表と同じ画面が全部見えるようになります。`, "テスト用にする")) { el.checked = false; return; }
       el.disabled = true;
       try { await call("api_adminSetTest", m.id, on); m.test = on; adChanged(); adMsg(on ? `${m.name}さんをテスト用にしました。ランキング・ありがとう・お祝い・人件費やTP経費に出なくなります。` : `${m.name}さんをテスト用から外しました。`); }
       catch (err) { el.checked = !on; adMsg(errText(err)); }
@@ -9887,8 +9986,8 @@ window.addEventListener("error", function (e) {
         `<div><span><b>${esc(x.name)}</b>　${x.kind === "pay" ? `給与に加算 ${tpN(x.amount)}円` : `${esc(x.item)} ${tpN(x.amount)}円分`}<br><span class="muted">${esc(ntAt(x.at))} 申請</span></span>` +
         `<span class="ad-acts">${x.kind === "pay" ? `<button type="button" class="tool" data-paid="${esc(x.id)}">加算済みにする</button>` : `<button type="button" class="tool" data-sent="${esc(x.id)}">送付する</button>`}<button type="button" class="tool danger" data-ng="${esc(x.id)}">却下</button></span></div>`).join("") + `</div>`
         : `<p class="hint">いま申請はありません。</p>`) +
-      `<h4 class="bl-h">メンバー（名前を押すとTPを付与）</h4><div class="tp-members">` + d.members.map((m) =>
-        `<button type="button" class="tp-mem" data-give="${esc(m.id)}"><span>${esc(m.name)}</span><b><i>TP</i>${tpN(m.bal)}</b></button>`).join("") + `</div>` +
+      `<h4 class="bl-h">メンバーのTP</h4><div class="tp-members">` + d.members.map((m) =>
+        `<div class="tp-mem"><span>${esc(m.name)}</span><b><i>TP</i>${tpN(m.bal)}</b></div>`).join("") + `</div>` +
       // 付与履歴: one compact row each (when · who with the reason under it · how many), ten to a page
       `<div class="ad-paged"><h4 class="bl-h">付与履歴（${d.log.length}件）</h4>` + (d.log.length
         ? `<div class="tl-list">` + d.log.slice(adPage.log * AD_PAGE, adPage.log * AD_PAGE + AD_PAGE).map((r) => {
@@ -9969,6 +10068,7 @@ window.addEventListener("error", function (e) {
           `<div class="ad-card-h"><span>${esc(b.to)} ${esc(b.honor)}</span><span class="st st-${cls}">${label}</span></div>` +
           `<div class="bl-line"><span>${esc(b.items[0]?.name || "")}</span><b class="num">${yen(b.total)}</b></div>` +
           `<div class="bl-meta"><span>No.${esc(b.no)}</span><span>請求日 ${jDate(b.date)}</span>${b.due ? `<span>期限 ${jDate(b.due)}</span>` : ""}${b.paidOn ? `<span>入金 ${jDate(b.paidOn)}</span>` : ""}</div>` +
+          (b.updatedOn ? `<div class="bl-upd"><span>最終変更 <span class="num">${esc(ntAt(b.updatedOn))}</span></span><span>${b.updatedBy ? esc(b.updatedBy) : "変えた人の記録なし"}</span></div>` : "") +
           `<div class="ad-acts bl-acts"><button type="button" class="tool" data-view>PDFを見る</button><button type="button" class="tool" data-dl>ダウンロード</button>` +
           `<button type="button" class="tool" data-edit>編集</button><button type="button" class="${b.paidOn ? "tool" : "btn primary"}" data-paid>${b.paidOn ? "未入金に戻す" : "入金済みにする"}</button>` +
           `<button type="button" class="tool danger" data-del>削除</button></div></div>`;
