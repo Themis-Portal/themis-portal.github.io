@@ -7909,7 +7909,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.4", APP_DATE = "2026-12-27";
+  const APP_VER = "2.48.5", APP_DATE = "2026-12-27";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8827,75 +8827,6 @@ window.addEventListener("error", function (e) {
   // what is typed but not yet confirmed (member id: text), so the list drawn again (coming back to the app, pull to refresh) keeps it
   const adAmtTyped = {};
   // 報酬・給与: 社員 get a payslip (給与明細), everyone else sends an invoice as before
-  // 2026-11-18 the owner (the members agreed): invoices already sent lose 「（稼働 ○日）」 too. The card shows only while
-  // some still have it; each PDF is drawn again here from what was sent, so amounts and dates stay as they were
-  let ivDays = null, ivDaysBusy = false;
-  function paintIvDays() {
-    const box = $("iv-days"), list = ivDays || [];
-    if (!box) return;
-    box.innerHTML = list.length ? `<div class="tp-card"><b>提出済みの請求書から稼働日数を消す（${list.length}件）</b><p class="hint">品目の「（稼働 ○日）」だけを消して、PDFを作り直します。金額と日付は変わりません。前のPDFは削除します。</p><button type="button" class="btn primary" id="iv-days-go">まとめて直す</button></div>` : "";
-    if (!list.length) return;
-    $("iv-days-go").onclick = async () => {
-      if (!await ask(`${list.length}件の請求書を直しますか？`, "品目の「（稼働 ○日）」を消して、請求書PDFを作り直します。前のPDFは削除します。", "直す")) return;
-      busyOn("請求書を直しています", "PDFを作り直しています");
-      let done = 0;
-      try {
-        for (const x of [...ivDays]) {
-          const v = { ...x.snapshot, lines: x.snapshot.lines.map((l) => ({ ...l, name: String(l.name).replace(/（稼働\s*\d+日）/g, "") })) };
-          await call("api_adminInvDaysFix", x.id, x.ym, await buildPdf(x.ym, pdfView(v)));
-          ivDays = ivDays.filter((y) => y !== x); done++;
-        }
-        busyOff(); adMsg(`${done}件の請求書を直しました。`);
-      } catch (e) { busyOff(); adMsg(`${done}件を直したところで止まりました。もう一度押すと続きから直します。${errText(e)}`); }
-      paintIvDays();
-    };
-  }
-  function loadIvDays() {
-    if (ivDays) { paintIvDays(); return; }
-    if (ivDaysBusy || !adData.owner) return;
-    ivDaysBusy = true;
-    call("api_adminInvDays").then((s) => { ivDays = JSON.parse(s); paintIvDays(); }).catch(() => {}).finally(() => { ivDaysBusy = false; });
-  }
-  // 2026-12-01 the owner: those June–September invoices, made again in the app's layout, replace the ones brought in.
-  // Same way: a file from the owner's PC. The card goes away when all of it has been read
-  let ivFix = null, ivFixBusy = false;
-  function paintIvFix() {
-    const box = $("iv-fix");
-    if (!box) return;
-    box.innerHTML = ivFix === false ? `<div class="tp-card"><b>6〜9月の請求書を入れかえる</b><p class="hint">PCで、用意したファイル「アプリ入れかえ_6-9月請求書.json」を選びます。取り込んだ6〜9月の請求書を、今の形で作り直したPDFと金額に入れかえます。入金の記録はそのままです。本人に通知は届きません。</p><input type="file" id="iv-fix-file" accept=".json,application/json" hidden><button type="button" class="btn primary" id="iv-fix-go">ファイルを選ぶ</button></div>` : "";
-    if (ivFix !== false) return;
-    $("iv-fix-go").onclick = () => $("iv-fix-file").click();
-    $("iv-fix-file").onchange = async (e) => {
-      const f = e.target.files[0];
-      e.target.value = "";
-      if (!f) return;
-      let list;
-      try { list = JSON.parse(await f.text()).invoices; if (!Array.isArray(list) || !list.length || !list.every((x) => x.fix)) throw 0; }
-      catch (err) { adMsg("このファイルは読めませんでした。「アプリ入れかえ_6-9月請求書.json」を選んでください。"); return; }
-      if (!await ask(`${list.length}件の請求書を入れかえますか？`, "アプリにある6〜9月の請求書を、新しいPDFと金額にします。アプリにない分は何もしません。", "入れかえる")) return;
-      busyOn("請求書を入れかえています", "PDFを送っています。しばらくお待ちください");
-      let done = 0, at = 0;
-      try {
-        for (const x of list) {
-          const r = await call("api_adminInvPastFix", x.name, x.ym, x.rec || null, x.pdf || "", !!x.drop);
-          if (r === "done") done++;
-          at++;
-        }
-        await call("api_adminInvPastFixed", true);
-        ivFix = true; paintIvFix();
-        Object.keys(adCache).forEach((k) => delete adCache[k]);   // the months around this one were read before
-        await adLoad(true).catch(() => {});
-        busyOff();
-        adMsg(`${done}件を入れかえました。`);
-      } catch (err) { busyOff(); adMsg(`${at}件目まで進んで止まりました。もう一度ファイルを選ぶと、続きから入れかえます。${errText(err)}`); }
-    };
-  }
-  function loadIvFix() {
-    if (ivFix !== null) { paintIvFix(); return; }
-    if (ivFixBusy || !adData.owner) return;
-    ivFixBusy = true;
-    call("api_adminInvPastFixed").then((v) => { ivFix = !!v; paintIvFix(); }).catch(() => {}).finally(() => { ivFixBusy = false; });
-  }
   function adInv() {
     const ym = adMonth.inv, byName = Object.fromEntries(adData.invs.map((r) => [r[0], r]));
     const pays = adData.pays || {};
@@ -8911,7 +8842,7 @@ window.addEventListener("error", function (e) {
     };
     const cnt = (k) => live.filter((m) => !m.test && stOf(m) === k).length;
     const label = { nobill: "請求なし", none: "未提出", sent: "提出済み", paid: "入金完了" };
-    $("ad-body").innerHTML = `<div id="iv-fix"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
+    $("ad-body").innerHTML = payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
       `<div class="ad-stats row3">` + [["未提出", "none"], ["提出済み", "sent"], ["入金完了", "paid"]]
         .map(([t, k]) => `<div class="ad-stat${k === "sent" && cnt(k) ? " warn todo" : ""}"><span>${t}</span><b class="num">${cnt(k)}</b></div>`).join("") + `</div>` +
       byWork(live).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
@@ -8959,8 +8890,6 @@ window.addEventListener("error", function (e) {
           $("ad-dlg").hidden = true; adChanged(); adMsg(`${name}さんの提出を取り消しました。`);
         });
     };
-    loadIvDays();
-    loadIvFix();
     for (const b of $("ad-body").querySelectorAll("[data-fix]")) b.onclick = () => {
       adAmtEdit.add(card(b).dataset.id); adInv();
       document.querySelector(`.ad-card[data-id="${CSS.escape(card(b).dataset.id)}"] .ad-amount input`)?.focus();
