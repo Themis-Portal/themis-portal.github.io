@@ -3728,6 +3728,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <div class="chips wide pl-f pl-t" id="plan-chips" role="group" aria-label="よく使う時間"></div>
       <div class="work-now wide pl-f" id="f-work" aria-live="polite"></div>
       <div class="early-row wide" id="f-early-box"><label class="check"><input type="checkbox" id="f-late"> 遅刻</label><label class="check" id="f-early-lb"><input type="checkbox" id="f-early"> 早退</label><label class="check" id="f-adjust-box" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="f-adjust"> 残調</label></div>
+      <label class="check wide" id="f-forgot-wrap" hidden><input type="checkbox" id="f-forgot"> 打刻を忘れた（時間どおりに出勤した）</label>
       <label class="f wide" id="f-late-wrap" hidden>遅刻理由<input type="text" id="f-late-reason" maxlength="100" placeholder="例：電車の遅れのため"></label>
       <label class="f wide" id="f-early-wrap" hidden>早退理由<input type="text" id="f-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
      <div class="sec wide sec-row"><span>交通機関</span><button type="button" class="tool fold-btn" id="f-trtoggle" aria-expanded="false" aria-label="開く"></button></div>
@@ -3768,6 +3769,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <div class="got-box tei-only" id="r-got"></div>
     <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
     <div class="early-row"><label class="check"><input type="checkbox" id="r-late"> 遅刻</label><label class="check"><input type="checkbox" id="r-early"> 早退</label><label class="check" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="r-adjust"> 残調</label></div>
+    <label class="check" id="r-forgot-wrap" hidden><input type="checkbox" id="r-forgot"> 打刻を忘れた（時間どおりに出勤した）</label>
     <label class="f" id="r-late-wrap" hidden>遅刻理由<input type="text" id="r-late-reason" maxlength="100" placeholder="例：電車の遅れのため"></label>
     <label class="f" id="r-early-wrap" hidden>早退理由<input type="text" id="r-early-reason" maxlength="100" placeholder="例：体調不良のため"></label>
    <div class="modal-actions">
@@ -3796,11 +3798,12 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 <!-- 2026-12-23: asked right after a late 出勤 -->
 <div class="modal-bg" id="late-sheet" hidden>
   <form class="modal" id="late-form" novalidate>
-    <h3>遅刻の理由</h3>
+    <h3>予定の時間を過ぎています</h3>
     <p class="hint" id="l-sub"></p>
-    <label class="f">理由<textarea id="l-text" maxlength="100" rows="2" placeholder="例：電車の遅れのため"></textarea></label>
+    <label class="check"><input type="checkbox" id="l-missed"> 打刻を忘れた（時間どおりに出勤した）</label>
     <label class="check"><input type="checkbox" id="l-adjust"> 残業調整（店舗の指示で遅く来た）</label>
-    <p class="hint">残業調整の日は、遅刻になりません。</p>
+    <p class="hint" id="l-note"></p>
+    <label class="f" id="l-why">遅刻の理由<textarea id="l-text" maxlength="100" rows="2" placeholder="例：電車の遅れのため"></textarea></label>
     <div class="modal-actions">
       <span></span>
       <div>
@@ -6739,12 +6742,13 @@ window.addEventListener("error", function (e) {
     $("mc-list").scrollTop = 0;
   }
   // 2026-12-21 the owner: the month as a calendar, so how many days were worked and when 遅刻 / 早退 happened is seen
-  // at a glance; shown before a 請求書 is sent too. 遅刻: the 出勤 key more than 5 minutes past the planned start (as for
-  // TP), or ticked by the person; 早退: the day's 早退 check. (isLate_ in Code.gs is the same)
+  // at a glance; shown before a 請求書 is sent too. 遅刻: the 出勤 time more than 5 minutes past the planned start (as for
+  // TP), or ticked by the person. 2026-12-27 the owner: a forgotten punch is no 遅刻, so the time in the record counts
+  // (put right by 打刻を忘れた or by hand), not when the key was pressed; 早退: the day's 早退 check. (isLate_ in Code.gs is the same)
   const lateBy = (key, planIn, inMs) => !!planIn && !!inMs && Math.floor(inMs / 60000) > atTime(key, planIn) / 60000 + 5;
   const mcLate = (key, r) => {
     if (!r || r.absent || r.fromPlan || !r.in || r.adjust) return false;
-    return !!r.late || lateBy(key, r.planIn, r.punchIn || r.in);
+    return !!r.late || lateBy(key, r.planIn, r.in);
   };
   function mcCal(ym, tap) {
     const now = Date.now(), today = dayKey(new Date()), all = monthRows(ym);
@@ -7002,23 +7006,41 @@ window.addEventListener("error", function (e) {
     return outMs < end - 60000;
   };
   // dayOver: 早退 and 実働 are for a day that is over; 遅刻 and 残調 can be put in from the 出勤 on.
-  // 遅刻 is ticked by itself (and cannot be taken off) when the 出勤 was punched late: 残調 is what makes it none
+  // 遅刻 is ticked by itself (and cannot be taken off) when the 出勤 time is late: 残調, or 打刻を忘れた (which puts the
+  // 出勤 back to the planned start), is what makes it none
   let dayOver = false;
   const syncEarly = () => {
     const off = $("f-early-box").hidden;
     $("f-early-lb").hidden = !dayOver;
     $("f-early-wrap").hidden = !$("f-early").checked || off || !dayOver;
     $("f-late-wrap").hidden = !$("f-late").checked || off;
+    if (off) $("f-forgot-wrap").hidden = true;
   };
   $("f-early").onchange = syncEarly; $("f-late").onchange = syncEarly;
   const setLate = (p, key, r) => {
-    const auto = lateBy(key, r?.planIn, r?.punchIn || r?.in);
+    const auto = lateBy(key, r?.planIn, r?.in);
+    $(p + "-forgot").checked = false; $(p + "-forgot-wrap").hidden = !auto;
     $(p + "-late").checked = !!r?.late || auto; $(p + "-late").disabled = auto;
     $(p + "-late-reason").value = r?.lateReason || "";
   };
   // the sheet's one 出勤 / 退勤 pair: each holds the punched time once there is one (`actual`), the planned time before;
   // 退勤 also counts as the real one on a past day already clocked in (a forgotten 退勤 put in afterwards)
   let actual = { in: false, out: false }, editPlan = { planIn: "", planOut: "" };
+  // the 出勤 time was changed on the sheet: 遅刻 follows the new time
+  const lateFromTime = () => {
+    const a = $("f-pin").value;
+    if (!actual.in || !a || !editKey) return;
+    const auto = lateBy(editKey, editPlan.planIn, atTime(editKey, a)), box = $("f-late");
+    if (auto || box.disabled) box.checked = auto;   // a 遅刻 ticked by the person stays
+    box.disabled = auto;
+    syncEarly();
+  };
+  $("f-pin").nextElementSibling.addEventListener("change", () => { $("f-forgot").checked = false; lateFromTime(); });
+  $("f-forgot").onchange = () => {
+    $("f-pin").value = $("f-forgot").checked ? editPlan.planIn : hm(rec(editKey).in);
+    lateFromTime(); updateWork();
+    if (!isOpen("f-plantoggle")) setPlanOpen(false);   // the folded line shows the time
+  };
   $("f-pout").nextElementSibling.addEventListener("change", () => {
     const a = $("f-pin").value, z = $("f-pout").value;
     if (!actual.out || !a || !z || !editKey) return;
@@ -7519,6 +7541,10 @@ window.addEventListener("error", function (e) {
     focusIfMouse($("r-text"));
   }
   $("r-late").onchange = () => { $("r-late-wrap").hidden = !$("r-late").checked; };
+  $("r-forgot").onchange = () => {
+    const on = $("r-forgot").checked;
+    $("r-late").checked = $("r-late").disabled = !on; $("r-late-wrap").hidden = on;
+  };
   $("r-early").onchange = () => { $("r-early-wrap").hidden = !$("r-early").checked; };
   $("r-skip").onclick =() => { $("res-sheet").hidden = true; msg("稼働実績は、カレンダーの日付からあとで入力できます。"); };
   $("res-sheet").addEventListener("click", (e) => { if (e.target === $("res-sheet")) $("res-sheet").hidden = true; });
@@ -7528,6 +7554,7 @@ window.addEventListener("error", function (e) {
     const key = resKey, r = rec(key);
     if (!r) { $("res-sheet").hidden = true; return; }
     if (gotOn()) { r.memo = $("r-text").value.trim(); gotSave(r); } else r.result = $("r-text").value.trim();
+    if ($("r-forgot").checked) r.in = atTime(key, r.planIn);
     r.late = $("r-late").checked && !$("r-late").disabled;
     r.lateReason = $("r-late").checked ? $("r-late-reason").value.trim() : "";
     r.early = $("r-early").checked;
@@ -7591,18 +7618,28 @@ window.addEventListener("error", function (e) {
     msg(`${key.slice(5).replace("-", "/")} を欠勤にしました。`);
     await persist("m-" + ymOf(key));
   });
-  // a late 出勤 asks for its reason at once (it can wait); 残業調整 ticked here makes it no 遅刻
+  // a late 出勤 asks for its reason at once (it can wait); 残業調整 ticked here makes it no 遅刻, and so does
+  // 打刻を忘れた (2026-12-27 the owner), which puts the 出勤 at the planned start; punchIn keeps when the key was pressed
   let lateKey = null;
+  const syncLateAsk = () => {
+    const forgot = $("l-missed").checked, adj = $("l-adjust").checked;
+    $("l-why").hidden = forgot;
+    $("l-note").textContent = forgot ? `出勤を予定の ${rec(lateKey).planIn} にします。遅刻になりません。`
+      : adj ? "遅刻になりません。" : "どちらかを選ぶと、遅刻になりません。";
+  };
+  $("l-missed").onchange = () => { if ($("l-missed").checked) $("l-adjust").checked = false; syncLateAsk(); };
+  $("l-adjust").onchange = () => { if ($("l-adjust").checked) $("l-missed").checked = false; syncLateAsk(); };
   function openLate(key) {
     lateKey = key;
     const r = rec(key), [y, m, d] = key.split("-").map(Number);
     $("l-sub").textContent = `${m}月${d}日（${WD[new Date(y, m - 1, d).getDay()]}）　予定 ${r.planIn} → 出勤 ${hm(r.in)}`;
-    $("l-text").value = r.lateReason || ""; $("l-adjust").checked = !!r.adjust;
+    $("l-text").value = r.lateReason || ""; $("l-adjust").checked = !!r.adjust; $("l-missed").checked = false;
+    syncLateAsk();
     $("late-sheet").hidden = false; $("late-sheet").querySelector(".modal").scrollTop = 0;
     focusIfMouse($("l-text"));
   }
   const closeLate = () => { $("late-sheet").hidden = true; };
-  $("l-skip").onclick = () => { closeLate(); msg("遅刻の理由は、今日の予定の「修正」からあとで入力できます。"); };
+  $("l-skip").onclick = () => { closeLate(); msg("遅刻の理由や打刻忘れは、今日の予定の「修正」からあとで入力できます。"); };
   $("late-sheet").addEventListener("click", (e) => { if (e.target === $("late-sheet")) closeLate(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("late-sheet").hidden) closeLate(); });
   $("late-form").addEventListener("submit", async (e) => {
@@ -7610,9 +7647,11 @@ window.addEventListener("error", function (e) {
     const key = lateKey, r = rec(key);
     closeLate();
     if (!r) return;
-    r.lateReason = $("l-text").value.trim(); r.adjust = $("l-adjust").checked;
+    const forgot = $("l-missed").checked;
+    if (forgot) r.in = atTime(key, r.planIn);
+    r.lateReason = forgot ? "" : $("l-text").value.trim(); r.adjust = $("l-adjust").checked;
     render();
-    msg(r.adjust ? "残業調整にしました。" : "遅刻の理由を保存しました。");
+    msg(forgot ? `出勤を ${r.planIn} に直しました。遅刻になりません。` : r.adjust ? "残業調整にしました。" : "遅刻の理由を保存しました。");
     await persist("m-" + ymOf(key));
   });
   $("e-del").onclick = async () => {
@@ -8092,7 +8131,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.2", APP_DATE = "2026-12-23";
+  const APP_VER = "2.48.3", APP_DATE = "2026-12-27";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
