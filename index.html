@@ -275,8 +275,6 @@ button.day.wd-0:hover, button.day.wd-6:hover, button.day.hol:hover { background:
 .hope-stat b { color: var(--ink); font-size: 16px; }
 .hope-sent { color: var(--ok); font-weight: 600; }
 .hope-sent.dirty { color: var(--break); }
-.hope-how { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
-.hope-how b { color: var(--ink); }
 /* the mark to paint: pick ○ or △, then tap days */
 .hope-brush { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 /* on a phone the three sit side by side, each its mark above its words */
@@ -442,11 +440,7 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: 10px center; background-size: 16px; }
 .f input.locked::placeholder { font-style: normal; font-weight: 500; font-size: 14px; opacity: .7; }
-/* the summary in the submit box */
-.sub-sum { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font-size: 14px; }
-.sub-sum dt { color: var(--ink-soft); } .sub-sum dd { margin: 0; text-align: right; }
-.sub-sum .tot { color: var(--ink); font-weight: 700; font-size: 16px; border-top: 1px solid var(--rule); padding-top: 6px; }
-.sub-sum dd.tot { color: var(--accent); }
+/* the summary in the submit box */ 
 /* member tabs on top; the day's plan and clock only on シフト表 */
 .bar-tabs .tabs { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .bar-tabs .tabs button { text-align: center; white-space: nowrap; }
@@ -469,7 +463,6 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
 .nt-home-h { display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: #fff;
   background: linear-gradient(135deg, #22344a, #1a2636 60%, #2b2340); }
 .nt-home-h b { font-size: 15px; letter-spacing: .12em; }
-.nt-home-sub { margin-left: auto; font-family: var(--f-num); font-size: 10px; letter-spacing: .24em; color: #f2c14e; }
 .nt-pin { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #e5373d 60%, #9d1c21); box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
 /* the board itself is dark too; each お知らせ a lit plate on it, opening in place when tapped */
 .nt-board { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 8px; padding: 10px;
@@ -481,14 +474,6 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
 .nt-board .nt-item .nt-sub, .nt-board .nt-item .nt-at { color: #9fb4d6; }
 .nt-note.open .nt-item .nt-sub { display: none; }
 .nt-board .nt-empty { background: transparent; margin: 0; color: #9fb4d6; }
-.nt-open { display: grid; gap: 10px; padding: 0 16px 14px; color: #dbe4f2; }
-.nt-open .nt-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.75; }
-.nt-open .nt-meta { font-size: 12px; color: #9fb4d6; }
-.nt-open .nt-ok { color: #7fe0cf; }
-.nt-open .nt-msg p { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .12); color: #fff; }
-.nt-open .nt-msg.me p { background: rgb(155 107 255 / .22); border-color: rgb(155 107 255 / .45); }
-.nt-open .nt-msg .nt-who { color: #9fb4d6; }
-.nt-open .tool { justify-self: start; }
 /* a red mark on 問い合わせ (and on the way to it) while some wait for an answer */
 .ad-tabs button.has-new, .menu-item.has-new { position: relative; }
 .ad-tabs button.has-new::after, .menu-item.has-new::before { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #e5373d; box-shadow: 0 0 6px rgb(229 55 61 / .7); }
@@ -504,7 +489,6 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
 .tp-hero .tp-bal { color: #f6d27a; font-size: 46px; font-weight: 800; text-shadow: 0 0 18px rgb(246 210 122 / .35); }
 .tp-hero .tp-how { margin: 0; font-size: 12.5px; line-height: 1.7; color: #b9c6da; }
 .tp-hero .tp-how b { color: #7fe0cf; }
-.tp-get { padding: 6px 14px; font-size: 13px; text-decoration: none; }
 /* 運営画面 › ポイント: a card per member showing their TP; tapped, it gives TP */
 .tp-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .tp-mem { display: grid; gap: 4px; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid #34465f; color: #dbe4f2;
@@ -513,14 +497,6 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
 .tp-mem b { font-family: var(--f-num); font-size: 20px; font-weight: 800; color: #f6d27a; }
 .tp-mem b i { font-style: normal; font-size: 10px; color: #9fb4d6; margin-right: 5px; letter-spacing: .1em; }
 .tp-mem:active { transform: translateY(1px); }
-.tp-log { display: grid; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
-.tp-log > div { padding: 10px 14px; display: grid; gap: 3px; }
-.tp-log > div + div { border-top: 1px solid var(--rule); }
-.tp-log-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; }
-.tp-log-top .tp-amt { margin-left: auto; font-family: var(--f-num); color: var(--accent); }
-.tp-log-top .tp-amt.neg { color: var(--stamp-red); }
-.tp-log-why { font-size: 13px; overflow-wrap: anywhere; line-height: 1.6; }
-.tp-log .muted { color: var(--ink-soft); font-size: 12px; }
 .tp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .tp-row select { font: inherit; font-size: 16px; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
 .tp-list { display: grid; gap: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
@@ -541,8 +517,6 @@ fieldset:disabled .f input, fieldset:disabled .f textarea, fieldset:disabled .f 
 .bell { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--rule); background: var(--card); color: var(--ink); padding: 0;
   box-shadow: 0 2px 0 rgb(31 42 58 / .08), 0 4px 10px -6px rgb(31 42 58 / .3); }
 .bell svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.bell-n { position: absolute; top: -7px; left: 26px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #e5373d; color: #fff;
-  font-family: var(--f-num); font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; border: 2px solid var(--paper); box-sizing: content-box; }
 /* お知らせ: rows like a chat list; a new one has a red dot, a 重要 one a red tag */
 .nt-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .nt-list { display: grid; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
@@ -636,16 +610,7 @@ body:has(#member-ui:not([hidden])) .brand-btns { display: none; }
 
 /* A4 invoice sheet */
 /* the preview is a small thumbnail of the A4 page; tapping it opens the page at screen width */
-/* the preview is a picture of the real A4 page (the same render as the PDF), so nothing reflows on a phone */
-.sheet-scroll { display: grid; justify-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; overflow: hidden; }
-.thumb { border: 0; padding: 0; background: transparent; cursor: zoom-in; display: block; width: min(300px, 100%); }
-.thumb img { display: block; width: 100%; aspect-ratio: 210 / 297; object-fit: contain; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
-.thumb-cap { font-size: 12px; color: var(--ink-soft); }
 .viewer { padding: 0; place-items: stretch; background: rgb(10 14 20 / .92); }
-.viewer-scroll { height: 100%; overflow-y: auto; padding: 56px 8px 24px; }
-.viewer-scroll img { display: block; width: 100%; max-width: 720px; margin: 0 auto; background: #fff; }
-/* same square-cornered button as the 戻る on the day sheet, so the viewer reads as part of the app */
-.viewer-close { position: fixed; top: 12px; right: 12px; z-index: 2; color: var(--ink); font-weight: 500; box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
 .invoice { width: 720px; min-height: 1018px; margin: 0 auto; background: var(--doc-bg); color: var(--doc-ink); padding: 56px 56px 48px; font-family: var(--f-doc); font-size: 13px; line-height: 1.7; box-shadow: 0 2px 6px rgb(0 0 0 / .1), 0 18px 40px -16px rgb(0 0 0 / .3); display: flex; flex-direction: column; gap: 26px; }
 /* 支払調書: the same sheet as the invoice, laid out as the form's table */
 .paystmt { gap: 16px; }
@@ -701,7 +666,7 @@ body:has(#member-ui:not([hidden])) .brand-btns { display: none; }
 .modal-bg { position: fixed; inset: 0; background: rgb(10 14 20 / .45); display: grid; place-items: center; padding: 16px; z-index: 20; }
 .modal { background: var(--card); color: var(--ink); border-radius: 14px; padding: 22px; width: min(480px, 100%); max-height: calc(100% - 16px); overflow-y: auto; display: grid; gap: 14px; border: 1px solid var(--rule); }
 /* sheets scroll up and down only, and never hand the scroll on to the page behind */
-.modal, .viewer-scroll { overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.modal{ overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .modal > *, .fields > * { min-width: 0; }
 .chip-x button:first-child { overflow-wrap: anywhere; text-align: left; }
 /* below the status bar and above the home bar on an iPhone, so 戻る at the top is easy to press */
@@ -770,7 +735,7 @@ body:has(#member-ui:not([hidden])) .brand-btns { display: none; }
 
 /* Finish: soft corners, each punch key in its own muted colour, and a three-colour stripe on the clock;
    colour stays in small doses so the page is cheerful without getting loud */
-.clock, .cal, .steps, .fs-card, .modal, .sheet-scroll, .key, .key-sub, .btn, .tool, .month-nav button, .proof,
+.clock, .cal, .steps, .fs-card, .modal, .key, .key-sub, .btn, .tool, .month-nav button, .proof,
 .f input, .f select, .f textarea, .extra input, .extra button { border-radius: var(--r); }
 .clock { position: relative; overflow: hidden; }
 .clock::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
@@ -919,9 +884,6 @@ body.gate #scroller { overflow: hidden; }
 .im-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule); font-size: 14px; font-weight: 600; color: var(--ink); }
 .im-chip svg { width: 18px; height: 18px; color: var(--sat); }
 .im-chip.on { border-color: var(--sat); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sat) 18%, transparent); }
-.im-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 280px; padding: 8px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); color: var(--sat); }
-.im-bar > svg { width: 18px; height: 18px; opacity: .5; }
-.im-bar .im-chip { padding: 4px 8px; }
 .im-or { font-size: 13px; color: var(--ink); }
 .im-alt { display: flex; align-items: center; gap: 6px; flex-basis: 100%; }
 .im-arrow { color: var(--ink-soft); }
@@ -1003,7 +965,6 @@ body:has(#xnav:not([hidden])) #scroller { padding-bottom: calc(80px + env(safe-a
 .st { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 10px; border: 1px solid currentColor; }
 .st-work { color: var(--stamp); } .st-done { color: var(--ok); } .st-move { color: var(--dep); } .st-wake { color: var(--break); }
 .st-late, .st-abs { color: var(--stamp-red); } .st-plan, .st-none { color: var(--ink-soft); }
-.far-tag { font-size: 11px; font-weight: 400; margin-left: 1px; }
 .ad-add { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: end; }
 .ad-add > b, .ad-add > .hint { grid-column: 1 / -1; }
 .ad-acts { display: flex; gap: 6px; }
@@ -1227,7 +1188,6 @@ button.pcal-c { cursor: pointer; }
 .pdf-pages canvas { display: block; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .2); }
 .no { font-family: var(--f-num); font-weight: 500; color: var(--ink-soft); font-size: .85em; margin-right: 8px; letter-spacing: .04em; }
 .ad-id { display: flex; align-items: center; gap: 6px; font-family: var(--f-num); font-weight: 700; font-size: 14px; letter-spacing: .06em; }
-.ad-sel { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); }
 /* 勤務形態 and 役割 on the member cards: one tap on a pill instead of a dropdown */
 .ad-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 3px; min-width: 0; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); width: fit-content; }
 .ad-seg label { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1355,7 +1315,7 @@ button.pcal-c { cursor: pointer; }
   --gloss: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / 0) 50%, rgb(0 0 0 / .12));
 }
 /* cards */
-.clock, .shifts .shift-today, .hope-head, .hope-cal, .cal, .steps, .fs-card, .sheet-scroll, .login-card, .ad-stat, .ad-add {
+.clock, .shifts .shift-today, .hope-head, .hope-cal, .cal, .steps, .fs-card, .login-card, .ad-stat, .ad-add {
   box-shadow: var(--shine), var(--lift);
   background-image: var(--gloss);
 }
@@ -1435,7 +1395,6 @@ button.pcal-c { cursor: pointer; }
 .ad-stat.warn b { color: #ff8a8a; }
 /* headings: a lit bar before the words */
 .bl-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: .1em; }
-.bl-h .bl-sub { font-size: 11px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0; margin-left: -4px; }
 .bl-h::before, .ad-grp::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: linear-gradient(180deg, #7fe0cf, #5b35d6); box-shadow: 0 0 8px rgb(155 107 255 / .6); }
 /* メニュー: dark plates, the arrow lit */
 .menu-list { background: var(--plate); border-color: var(--plate-line); }
@@ -1475,8 +1434,6 @@ button.pcal-c { cursor: pointer; }
 .nt-note.open { border-color: #a78bfa; background: rgb(30 22 66 / .9); box-shadow: 0 0 18px -4px rgb(167 139 250 / .7); }
 .nt-board .nt-item .nt-sub, .nt-board .nt-item .nt-at { color: #b8a9e6; }
 .nt-board .nt-item.unread b::before { background: #ff6b6b; box-shadow: 0 0 6px #ff6b6b; }
-.nt-open { color: #e7e0ff; }
-.nt-open .nt-meta, .nt-open .nt-msg .nt-who { color: #b8a9e6; }
 
 /* ---- the rest of the screens in the same game look ---- */
 /* the name: a dark plate like the TP beside it */
@@ -1572,7 +1529,7 @@ body:not(.no-trip) .month-nav .m-acts { flex-direction: column; align-items: fle
 .trn-day.sun { color: #c8424a; }
 .trn-day.sat { color: #2f6fc0; }
 .trn-day:disabled { opacity: .3; }
-.trn-day.on, .trn-chip.on { background: #d99a3a; border-color: #8a5a16; color: #fff; font-weight: 800; }
+.trn-day.on{ background: #d99a3a; border-color: #8a5a16; color: #fff; font-weight: 800; }
 /* a day that already has times put out: a small dot under the number */
 .trn-day.has { position: relative; }
 .trn-day.has::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #d99a3a; }
@@ -1755,7 +1712,6 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .trn-item.done { opacity: .85; }
 .trn-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .trn-top b { font-size: 15px; font-variant-numeric: tabular-nums; }
-.trn-by { font-size: 12.5px; color: var(--ink-soft); }
 .trn-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--rule); color: var(--ink); }
 .trn-tag.by { background: #f3e2c2; color: #6b4410; }
 .trn-tag.who { background: #cfeee8; color: #145a50; }
@@ -1789,8 +1745,6 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .nt-home-h .nt-pin { filter: none; font-size: 15px; }
 .nt-home-h b { font-size: 15px; letter-spacing: .12em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; }
 .nt-home-n { box-shadow: none; }
-.nt-home-post { margin-left: auto; flex: none; font: inherit; font-size: 12px; font-weight: 700; color: #7fe0cf; background: rgb(155 107 255 / .14); border: 1px solid rgb(127 224 207 / .4); border-radius: 999px; padding: 4px 11px; }
-.nt-home-n:not([hidden]) + .nt-home-post { margin-left: 8px; }
 .nt-board { max-height: 214px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 8px 8px; gap: 0; background: none; }
 .nt-board::before { display: none; }
 .nt-note { border: 0; border-radius: 10px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-left: 18px; }
@@ -1805,7 +1759,6 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .nt-board .nt-item { padding: 11px 12px 11px 6px; }
 .nt-board .nt-item .nt-sub, .nt-board .nt-item .nt-at { color: #8d9bb3; }
 .nt-board .nt-item.unread b::before { background: #e5373d; box-shadow: none; }
-.nt-more { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 0; border-top: 1px solid rgb(255 255 255 / .06); background: none; color: #7fe0cf; font: inherit; font-size: 13px; font-weight: 700; text-align: center; }
 
 /* one お知らせ opened over the screen: the title, a line, then the text; a tap anywhere closes it */
 .nt-pop-bg { z-index: 40; background: rgb(6 10 18 / .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
@@ -1821,7 +1774,6 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .nt-pop .nt-ok { color: #7fe0cf; font-weight: 700; }
 .nt-pop .nt-msg p { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .12); color: #fff; }
 .nt-pop .nt-msg.me p { background: rgb(155 107 255 / .22); border-color: rgb(155 107 255 / .45); }
-.nt-pop-close { margin: 0; text-align: center; font-size: 11px; color: var(--plate-soft); letter-spacing: .1em; }
 
 /* lists of お知らせ / お問い合わせ (the お知らせ screen, 問い合わせ, 運営画面 › お知らせ): dark plates */
 .nt-list { background: var(--plate); border-color: var(--plate-line); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
@@ -1845,13 +1797,10 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .tp-card:not(.tp-hero) .hint { color: var(--plate-soft); }
 .tp-row select { background: #0f1724; color: #fff; border-color: var(--plate-line); flex: 1 1 180px; }
 .tp-row .btn { flex: none; }
-.tp-list, .tp-log { background: var(--plate); border-color: var(--plate-line); color: var(--plate-ink); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
-.tp-list > div + div, .tp-log > div + div { border-top-color: rgb(255 255 255 / .08); }
-.tp-list .muted, .tp-log .muted { color: var(--plate-soft); }
-.tp-list b, .tp-log-top b { color: #fff; }
-.tp-log-top .tp-amt { color: var(--gold); }
-.tp-log-top .tp-amt.neg { color: #ff9a8a; }
-.tp-log-why { color: var(--plate-ink); }
+.tp-list{ background: var(--plate); border-color: var(--plate-line); color: var(--plate-ink); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
+.tp-list > div + div{ border-top-color: rgb(255 255 255 / .08); }
+.tp-list .muted{ color: var(--plate-soft); }
+.tp-list b{ color: #fff; }
 .tp-list .tool { color: #fff; background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .22); box-shadow: none; }
 .tp-list .tool[data-sent] { border-color: #7fe0cf; background: linear-gradient(180deg, #9b6bff, #5b35d6); }
 .tp-list .tool.danger { color: #ff9a8a; border-color: rgb(255 154 138 / .5); }
@@ -1876,8 +1825,6 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 .fs-card > .fs-h::before { content: ""; width: 4px; height: 1.1em; border-radius: 2px; background: linear-gradient(180deg, #7fe0cf, #5b35d6); box-shadow: 0 0 8px rgb(155 107 255 / .6); }
 .inv-head { background: var(--plate); border: 1px solid var(--plate-line); border-radius: 12px; padding: 12px 16px; }
 .inv-head h2 { color: #fff; }
-.sheet-scroll { background: #1a2536; border-color: var(--plate-line); }
-.sheet-scroll .thumb-cap { color: var(--plate-soft); }
 .hours b { color: var(--accent); }
 
 /* the admin calendars (全員のシフト希望, one person's month): dark, the marks lit */
@@ -1923,9 +1870,6 @@ html:has(.sl-view:not([hidden])), html:has(.sl-view:not([hidden])) body { overfl
 #tp-go:not(:disabled):active { transform: translateY(5px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5); }
 #tp-go:disabled { color: var(--plate-soft); background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .14); box-shadow: none; }
 
-/* the TP lines Themis put on the invoice (read only) */
-.tp-lines { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--r); background: color-mix(in srgb, var(--gold) 14%, var(--card)); border: 1px dashed #c99a2e; font-size: 13px; }
-.tp-lines > div { display: flex; justify-content: space-between; gap: 10px; }
 
 /* TP received: coins burst out, the amount pops up in gold */
 .tp-fx { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: radial-gradient(circle, rgb(20 16 4 / .55), rgb(6 10 18 / .7)); animation: tpfx-in .25s ease-out; }
@@ -2059,7 +2003,6 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 .tp-use > b::before { content: none !important; display: none !important; }
 .tp-use > b { display: flex; align-items: center; }
 .who-tp .tp-coin { margin-right: 0; width: 20px; height: 20px; font-size: 8.5px; vertical-align: 0; }
-.tp-lines p { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-soft); }
 
 
 /* opening screen */
@@ -2143,10 +2086,8 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 .snd-art { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
 .snd-art svg { width: 86px; height: 86px; }
 .snd-fx.party .snd-art svg { animation: snd-pop .7s cubic-bezier(.2, 1.6, .4, 1); }
-.snd-fx.thx .snd-art svg { animation: snd-fly 1s cubic-bezier(.2, 1.2, .4, 1); }
 .snd-bits { position: absolute; left: 50%; top: 45%; width: 0; height: 0; }
 .snd-bits i { position: absolute; width: 7px; height: 11px; margin: -5px -3px; border-radius: 2px; background: var(--c); opacity: 0; transform: rotate(var(--a)) translateY(0); animation: snd-burst 1.3s cubic-bezier(.15, .7, .3, 1) calc(var(--d) + .25s) forwards; }
-.snd-fx.thx .snd-bits i { width: 12px; height: 12px; margin: -6px; border-radius: 0; clip-path: path("M6 11.5L1.3 7A3 3 0 0 1 6 2.6A3 3 0 0 1 10.7 7Z"); }
 @keyframes snd-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) rotate(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-120px) rotate(300deg); } }
 @keyframes snd-pop { 0% { transform: scale(.4) rotate(-30deg); } 45% { transform: scale(1.15) rotate(10deg); } 100% { transform: none; } }
 @keyframes snd-fly { 0% { transform: translate(-60px, 40px) rotate(-25deg) scale(.5); opacity: 0; } 60% { transform: translate(0, -6px) rotate(6deg) scale(1.1); opacity: 1; } 100% { transform: none; } }
@@ -2200,19 +2141,6 @@ body.pop-open #scroller { overflow: hidden; touch-action: none; }
 .skpdf .rt td.c { text-align: left; font-weight: 700; }
 .skpdf .rt .sk-st { color: #c9971c; letter-spacing: .05em; }
 .skpdf .box { border: 1px solid #9aa7b8; padding: 8px 10px; white-space: pre-wrap; min-height: 56px; }
-/* 運営 › 売上 › 月ごと: one card per month */
-.sm-list { display: grid; gap: 8px; }
-.sm-card { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r); background: var(--plate); border: 1px solid var(--plate-line); color: var(--plate-ink); box-shadow: 0 6px 14px -10px rgb(10 20 35 / .6); }
-.sm-card.warn { border-color: rgb(255 154 138 / .6); }
-.sm-h { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
-.sm-h > b { color: #fff; font-size: 15px; }
-.sm-h span { font-size: 12.5px; color: var(--plate-soft); }
-.sm-h span b { color: var(--gold); font-size: 17px; }
-.sm-card.warn .sm-h span b { color: #ff9a8a; }
-.sm-g { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.sm-g div { padding: 6px 8px; border-radius: 8px; background: rgb(255 255 255 / .05); min-width: 0; }
-.sm-g dt { font-size: 11px; color: var(--plate-soft); }
-.sm-g dd { margin: 0; color: #fff; font-size: 13.5px; overflow-wrap: anywhere; }
 /* 打刻表 (起床・出発・出勤・退勤・稼働): five equal columns, each centred, so the times line up under their names */
 .today > div { text-align: center; min-width: 0; }
 .no-trip #k-wake, .no-trip #k-dep, .no-trip .today > div:nth-child(-n+2) { display: none; }
@@ -2286,40 +2214,7 @@ input, textarea, [contenteditable], .creds, .creds *, .ad-id { -webkit-user-sele
 .streak b { font-size: 15px; color: #fff; margin-left: 2px; }
 .streak.hot { color: #fff; border-color: #ffb066; background: linear-gradient(180deg, #ff8a2b, #e0461a); box-shadow: 0 0 14px rgb(255 120 40 / .6); animation: streak-glow 1.8s ease-in-out infinite; }
 @keyframes streak-glow { 50% { box-shadow: 0 0 22px rgb(255 140 50 / .85); } }
-/* ありがとうチケット */
-.thx-card { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--r); color: var(--plate-ink);
-  background: radial-gradient(120% 140% at 100% 0%, #5a2a4a 0%, transparent 55%), var(--plate); border: 1px solid var(--plate-line); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
-.thx-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.thx-h > b { color: #fff; font-size: 15px; display: flex; align-items: center; gap: 6px; }
-.thx-h > b::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; background: center / contain no-repeat; background-image: var(--ic-letter); }
-.thx-left { display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; color: var(--plate-soft); }
-.thx-left > span { margin-left: 6px; }
-.thx-left b { color: #ffb3d1; font-size: 14px; }
-.thx-tk { display: inline-block; width: 26px; height: 16px; animation: tk-wiggle 3s ease-in-out infinite; }
-.thx-tk:nth-child(2) { animation-delay: .2s; } .thx-tk:nth-child(3) { animation-delay: .4s; } .thx-tk:nth-child(4) { animation-delay: .6s; } .thx-tk:nth-child(5) { animation-delay: .8s; }
-.thx-tk svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 1px 3px rgb(255 120 180 / .55)); }
-.thx-tk svg path:first-child { fill: #ff9cc6; stroke: #ffd1e6; stroke-width: 1.2; }
-.thx-tk .tk-cut { fill: none; stroke: #fff; stroke-width: 1.2; stroke-dasharray: 2 2; opacity: .8; }
-.thx-tk .tk-heart { fill: #fff; }
-.thx-tk.used { animation: none; }
-.thx-tk.used svg { filter: none; }
-.thx-tk.used svg path:first-child { fill: #4a5568; stroke: #64708a; }
-.thx-tk.used .tk-heart { fill: #8a95a5; }
-@keyframes tk-wiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-8deg); } 90% { transform: rotate(6deg); } 95% { transform: rotate(-3deg); } }
-.thx-how { margin: 0; font-size: 12px; line-height: 1.6; color: var(--plate-soft); }
-.thx-how b { color: var(--gold); }
-.thx-form { display: grid; gap: 8px; }
-.thx-form select, .thx-row input { font: inherit; font-size: 16px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--plate-line); background: #0f1724; color: #fff; min-width: 0; }
-.thx-row { display: flex; gap: 8px; }
-.thx-row input { flex: 1; }
-.thx-row .btn { flex: none; padding: 0 18px; font-weight: 800; }
-.thx-none { margin: 0; font-size: 12.5px; color: #ffb3d1; }
-.thx-got { display: grid; gap: 6px; border-top: 1px solid rgb(255 255 255 / .08); padding-top: 10px; }
-.thx-sub { font-size: 11.5px; color: var(--plate-soft); }
-.thx-msg { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; }
-.thx-msg p { margin: 0; padding: 6px 10px; border-radius: 4px 12px 12px 12px; background: rgb(255 179 209 / .12); border: 1px solid rgb(255 179 209 / .25); color: #fff; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
-.rk-thx { background: radial-gradient(120% 120% at 100% 0%, #5a2a4a 0%, transparent 55%), var(--plate) !important; }
-.rk-thx .rk-h b::before { background-image: var(--ic-letter) !important; }
+   
 .rk-h b, .rk-h span { white-space: nowrap; }
 .rk-h b { min-width: 0; overflow: hidden; }
 /* 今日のお祝い (ホーム) */
@@ -2340,8 +2235,6 @@ input, textarea, [contenteditable], .creds, .creds *, .ad-id { -webkit-user-sele
 .cel-sent { flex: none; font-size: 12px; font-weight: 700; color: #7fe0cf; }
 /* マイ記録 */
 #st-body { display: grid; gap: 14px; }
-.thx-form[hidden], .thx-none[hidden] { display: none !important; }
-#thx-msg, #thx-to { font-size: 16px; }
 .sx-prof { display: grid; gap: 10px; margin-top: 18px; padding: 14px; border-radius: var(--r); background: var(--card); border: 1px solid var(--rule); }
 .sx-prof .bl-h { margin: 0; }
 .sx-prof .btn { padding: 12px; font-weight: 800; }
@@ -2353,9 +2246,6 @@ input, textarea, [contenteditable], .creds, .creds *, .ad-id { -webkit-user-sele
 .sx-prof-dl dd { margin: 0; overflow-wrap: anywhere; }
 .sx-prof-acts { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
 .ad-addr-view { display: grid; gap: 2px; font-size: 13px; overflow-wrap: anywhere; }
-.ad-addr-form { display: grid; gap: 6px; }
-.ad-addr-form .f { margin: 0; }
-.ad-addr-form .tool { justify-self: start; }
 .bd-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
 .bd-row select { min-width: 0; }
 /* マイページ: one button; a tap opens it under the button */
@@ -2364,7 +2254,6 @@ input, textarea, [contenteditable], .creds, .creds *, .ad-id { -webkit-user-sele
 .sx-open b { color: #fff; font-size: 18px; }
 .sx-open small { font-size: 12px; color: var(--plate-soft); }
 .sx-chev { grid-column: 2; grid-row: 1 / 4; align-self: center; width: 10px; height: 10px; border-right: 2.5px solid #7fe0cf; border-bottom: 2.5px solid #7fe0cf; transform: rotate(-45deg); }
-.sx-in { display: grid; gap: 14px; }
 .sx-hero { display: grid; gap: 10px; padding: 18px; border-radius: var(--r); color: var(--plate-ink);
   background: radial-gradient(120% 120% at 100% 0%, #17423d 0%, transparent 55%), var(--plate); border: 1px solid var(--plate-line); box-shadow: 0 8px 18px -12px rgb(10 20 35 / .6); }
 .sx-cap { font-family: var(--f-num); font-size: 11px; letter-spacing: .3em; color: #7fe0cf; }
@@ -2380,21 +2269,11 @@ input, textarea, [contenteditable], .creds, .creds *, .ad-id { -webkit-user-sele
 .sx-tiles > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--plate); border: 1px solid var(--plate-line); }
 .sx-tiles span { font-size: 11px; color: var(--plate-soft); }
 .sx-tiles b { font-size: 18px; color: #fff; }
-.sx-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; height: 130px; padding: 12px 10px 8px; border-radius: var(--r); background: var(--plate); border: 1px solid var(--plate-line); }
-.sx-bar { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 3px; height: 100%; min-width: 0; }
-.sx-bar span { font-size: 9.5px; color: var(--plate-soft); }
-.sx-bar i { align-self: end; width: 70%; min-height: 2px; border-radius: 4px 4px 1px 1px; background: linear-gradient(180deg, #7fe0cf, #5b35d6); }
-.sx-bar.now i { background: linear-gradient(180deg, #fff1c2, #c99a2e); box-shadow: 0 0 8px rgb(246 210 122 / .6); }
-.sx-bar small { font-size: 10px; color: var(--plate-soft); }
 .sx-stores { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .sx-stores li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; background: var(--plate); border: 1px solid var(--plate-line); color: #fff; font-size: 14px; }
 .sx-stores i { font-style: normal; font-family: var(--f-num); font-weight: 900; color: var(--gold); text-align: center; }
 .sx-stores span { overflow-wrap: anywhere; }
 .sx-stores b { color: var(--plate-soft); font-size: 12.5px; }
-.sx-birth { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; padding: 12px 14px; border-radius: var(--r); background: var(--card); border: 1px solid var(--rule); }
-.sx-birth .hint { grid-column: 1 / -1; margin: 0; }
-.sx-birth .btn { padding: 10px 18px; }
-.ad-join { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--rule); }
 /* original icons (no standard emoji): <i class="ico ico-NAME"></i>, or var(--ic-NAME) on a ::before */
 :root {
   --ic-fire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd36b'/%3E%3Cstop offset='1' stop-color='%23ff5a1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 2c1 3.5 5 5.6 5 10.3A5 5 0 0 1 12 22a5 5 0 0 1-5-5c0-2.6 1.6-4 2.6-5.4.3 1.4 1 2.4 2.2 2.8C11 11 13 6.5 12 2z'/%3E%3Cpath fill='%23fff3c4' d='M12 22a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.4-2.6 2.1-3.8.8 1.3 3.1 2.1 3.1 3.9A2.6 2.6 0 0 1 12 22z'/%3E%3C/svg%3E");
@@ -2559,12 +2438,10 @@ body:has(#member-ui:not([hidden])) #scroller { padding-bottom: calc(112px + env(
 .nt-home { background: linear-gradient(160deg, rgb(255 255 255 / .075), rgb(255 255 255 / .02)) !important; border-color: rgb(196 168 255 / .16) !important; border-radius: 22px;
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--lift) !important; }
 .nt-home-h { border-bottom-color: rgb(196 168 255 / .1) !important; }
-.nt-home-post, .nt-more { color: #c4a8ff !important; }
-.nt-home-post { border-color: rgb(196 168 255 / .35) !important; }
 .nt-board .nt-item .nt-sub, .nt-board .nt-item .nt-at { color: #a39dbb !important; }
 .nt-note::before { background: #7c7696; }
 .nt-note[data-k="ask"]::before { background: #8ff0dc; }
-.nt-pop, .nt-list .nt-item, .nt-read { border-color: rgb(196 168 255 / .16); }
+.nt-pop, .nt-list .nt-item{ border-color: rgb(196 168 255 / .16); }
 
 /* 管理者画面 / 運営画面: glass keys, the one on show lit (管理 violet to mint, 運営 pink to violet) */
 .ad-space { background: rgb(255 255 255 / .04) !important; border-color: rgb(196 168 255 / .16) !important; box-shadow: none !important; border-radius: 16px; }
@@ -2653,16 +2530,6 @@ html.ios-app body::after { content: ""; position: fixed; left: 0; right: 0; top:
 .mc-sum span { font-size: 11px; color: var(--ink-soft); }
 .mc-sum b { font-family: var(--f-num); font-size: 18px; font-variant-numeric: tabular-nums; }
 .mc-list { display: grid; gap: 8px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.mc-day { font: inherit; color: var(--ink); text-align: left; cursor: pointer; display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 2px 10px;
-  padding: 9px 12px; border-radius: 14px; border: 1px solid rgb(196 168 255 / .16); background: rgb(255 255 255 / .04); }
-.mc-day.warn { border-color: rgb(240 142 118 / .55); }
-.mc-d { font-family: var(--f-num); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.mc-d small { font-size: 11px; color: var(--ink-soft); font-weight: 500; }
-.mc-s { min-width: 0; display: grid; gap: 1px; }
-.mc-s b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mc-s span { font-family: var(--f-num); font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.mc-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-.mc-go-in { color: #b9a4ff; font-size: 16px; }
 /* the month as a calendar (勤務の確認, and the 請求書 before it is sent): each day's mark, then the 遅刻 / 早退 days */
 .mc-sum.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mc-sum .bad b { color: #ff9a8a; }
@@ -2746,7 +2613,6 @@ button.mcc-c { cursor: pointer; }
 .tei-guest .tg-ex { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: left; }
 .tei-guest .tg-ex li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid #ece7f6; border-radius: 10px; font-size: 14px; }
 .tei-guest .tg-ex li span { white-space: nowrap; color: #5a5470; }
-.tei-guest .tg-sub { font-size: 13px; color: #5a5470; }
 .tei-guest .tg-note { font-size: 12px; color: #7a7490; line-height: 1.6; text-align: left; }
 .tei-show1 { padding: 12px 8px; font-size: 15px; }
 /* the shop's carrier, a small glossy oval at the top right of 今日の予定 / 明日の予定, lit in its colour: docomo red,
@@ -2755,11 +2621,9 @@ button.mcc-c { cursor: pointer; }
   overflow: hidden; border: 1px solid rgb(255 255 255 / .45); font-family: var(--f-num); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #fff; line-height: 1;
   text-shadow: 0 1px 2px rgb(0 0 0 / .35); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 14px -3px var(--car-glow, transparent), 0 3px 8px -3px rgb(0 0 0 / .7); }
 .shift-today .st-car::after { content: ""; position: absolute; inset: 0 0 50%; background: linear-gradient(180deg, rgb(255 255 255 / .28), rgb(255 255 255 / 0)); pointer-events: none; }
-.shift-today .st-car[hidden], body:not(.tei-on) .shift-today .st-car { display: none; }
-body:not(.tei-on) .tei-only { display: none !important; }
-body.tei-on .trn-tix i { background-image: var(--ic-trn-ticket); }
+.shift-today .st-car[hidden] { display: none; }
+body .trn-tix i { background-image: var(--ic-trn-ticket); }
 /* 今日の成果: the role, then each item with − count ＋, the total under them */
-body.tei-on .tei-hide { display: none; }
 .got-box { display: grid; gap: 10px; }
 .got-grp { display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--plate); border: 1px solid var(--plate-line); color: var(--plate-ink); }
 .got-grp > b { font-size: 11px; letter-spacing: .1em; color: #5ff0d0; }
@@ -2795,8 +2659,8 @@ body.tei-on .tei-hide { display: none; }
 .shift-today .st-car.c-au { background: linear-gradient(135deg, #ffa057, #f06414 55%, #c44300); --car-glow: rgb(255 120 40 / .8); }
 .shift-today .st-car.c-sb { background: linear-gradient(135deg, #3a3b45, #0c0c10 60%, #000); border-color: #cfd3de; color: #eef0f6; --car-glow: rgb(220 225 240 / .45); }
 /* the mark sits beside the label and the store; 修正 at the foot keeps the full width */
-body.tei-on .shift-today.has-car :is(.st-label, .st-store) { padding-right: 66px; }
-body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
+body .shift-today.has-car :is(.st-label, .st-store) { padding-right: 66px; }
+body .shift-today.small.has-car .st-label { padding-right: 0; }
 .tei-plan.alt { border-color: rgb(95 240 208 / .5); box-shadow: 0 0 18px -6px rgb(95 240 208 / .45); }
 .tei-plan.alt .tc-k { color: #b3a2ff; }
 .tei-call .tc-k { color: #9fb6ff; }
@@ -2930,7 +2794,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
 #member-ui .sub-back > button { background: linear-gradient(160deg, #3a2a68, #1f1a38) !important; }
 /* 請求書 */
 .set-h { padding-top: 12px; }
-#member-ui :is(.inv-need, .inv-actions .btn, #a-submit, .is-box, .set-sum) { border-radius: var(--r-in); }
+#member-ui :is(.inv-need, .inv-actions .btn, #a-submit, .set-sum) { border-radius: var(--r-in); }
 #member-ui .inv-head h2 { font-size: 18px; }
 #member-ui .fs-card > .fs-h { font-size: 16px; }
 #member-ui .pyt-btns .btn { min-height: 44px; padding: 0 20px; font-weight: 700; }
@@ -3584,8 +3448,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <div class="menu-list">
       <button type="button" class="menu-item" id="tab-pay" hidden><b>給与明細</b><small>毎月の給与明細を見る</small></button>
       <button type="button" class="menu-item" id="tab-inv"><b>請求書</b><small>毎月の請求書を作って提出</small></button>
-      <button type="button" class="menu-item" id="m-tei" hidden><b>提案</b><small>お客さまに合うプランと副商材を出す</small></button>
-      <button type="button" class="menu-item" id="m-push" hidden><b>通知を受け取る</b><small id="m-push-s">打刻忘れや研修の予約を、スマホに知らせる</small></button>
+      <button type="button" class="menu-item" id="m-tei"><b>提案</b><small>お客さまに合うプランと副商材を出す</small></button>
       <button type="button" class="menu-item" id="m-contract"><b>業務委託契約書</b><small>契約書を読む・PDFで保存する</small></button>
       <button type="button" class="menu-item" id="m-ask"><b>お問い合わせ</b><small>Themisに質問・連絡する</small></button>
     </div>
@@ -3721,7 +3584,7 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
       <p class="foldsum wide" id="f-plansum"></p>
       <label class="f wide pl-f">店舗名<input type="text" id="f-store" maxlength="60" placeholder="例：〇〇デンキ 新宿西口店"></label>
       <div class="chips wide pl-f" id="store-chips" role="group" aria-label="前に入れた店舗"></div>
-      <div class="f wide pl-f tei-only">会社<div class="chips" id="f-carrier" role="group" aria-label="会社"><button type="button" class="chip" data-v="docomo" aria-pressed="false">docomo</button><button type="button" class="chip" data-v="au" aria-pressed="false">au</button><button type="button" class="chip" data-v="sb" aria-pressed="false">SoftBank</button></div></div>
+      <div class="f wide pl-f">会社<div class="chips" id="f-carrier" role="group" aria-label="会社"><button type="button" class="chip" data-v="docomo" aria-pressed="false">docomo</button><button type="button" class="chip" data-v="au" aria-pressed="false">au</button><button type="button" class="chip" data-v="sb" aria-pressed="false">SoftBank</button></div></div>
       <label class="f pl-f"><span>出勤 <small class="tsrc" id="f-insrc"></small></span><input type="time" id="f-pin" step="300"></label>
       <label class="f pl-f"><span>退勤 <small class="tsrc" id="f-outsrc"></small></span><input type="time" id="f-pout" step="300"></label>
       <p class="hint wide pl-f" id="f-lockn" hidden>打刻した出勤の時間は、退勤すると修正できます。</p>
@@ -3744,8 +3607,8 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
         <span class="hint perr" id="f-perr" role="alert"></span>
       </div>
       <div class="sec wide sec-row"><span>稼働実績</span><button type="button" class="tool" id="f-resedit">修正</button></div>
-      <div class="got-box wide tei-only" id="f-got"></div>
-      <label class="f wide res"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">ひとこと（任意）</span><textarea id="f-result" maxlength="500" rows="3" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
+      <div class="got-box wide" id="f-got"></div>
+      <label class="f wide res"><span>ひとこと（任意）</span><textarea id="f-result" maxlength="500" rows="3" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
       <div class="sec wide">メモ</div>
       <label class="f wide">Themisへの連絡事項など（任意）<textarea id="f-memo" maxlength="200" rows="2" placeholder="例：次の週末は、午後から入れます"></textarea></label>
     </div>
@@ -3766,8 +3629,8 @@ body.tei-on .shift-today.small.has-car .st-label { padding-right: 0; }
     <h3>今日の稼働実績</h3>
     <p class="hint r-sub" id="r-sub"></p>
     <p class="r-tp">提出すると <b>成果ポイント分のTP</b><small>（遅刻・早退無し・稼働8時間以上の日。残業調整の日も付きます）</small></p>
-    <div class="got-box tei-only" id="r-got"></div>
-    <label class="f"><span class="tei-hide">この日の成果・対応内容</span><span class="tei-only">メモ（任意）</span><textarea id="r-text" maxlength="500" rows="5" placeholder="例：来店対応 12件、新規契約 3件、デモ実施 5回"></textarea></label>
+    <div class="got-box" id="r-got"></div>
+    <label class="f"><span>メモ（任意）</span><textarea id="r-text" maxlength="200" rows="2" placeholder="例：次の週末は、午後から入れます"></textarea></label>
     <div class="early-row"><label class="check"><input type="checkbox" id="r-late"> 遅刻</label><label class="check"><input type="checkbox" id="r-early"> 早退</label><label class="check" title="残業調整（店舗の指示で遅刻・早退）"><input type="checkbox" id="r-adjust"> 残調</label></div>
     <label class="check" id="r-forgot-wrap" hidden><input type="checkbox" id="r-forgot"> 打刻を忘れた（時間どおりに出勤した）</label>
     <label class="f" id="r-late-wrap" hidden>遅刻理由<input type="text" id="r-late-reason" maxlength="100" placeholder="例：電車の遅れのため"></label>
@@ -4090,7 +3953,7 @@ window.addEventListener("error", function (e) {
   // Apps Script sometimes drops a call (the phone's connection, or Google answering with an error page instead of
   // the reply). Calls that only read are sent again, up to twice; calls that save are not, so nothing is done twice.
   const READ_ONLY = new Set(["api_taskList","api_me", "api_appUrl", "api_boot", "api_load", "api_getProof", "api_contractPdf", "api_myContractPdf",
-    "api_adminData", "api_adminPdf", "api_myInvPdf", "api_myInvList", "api_payStmt", "api_adminPayStmt", "api_adminInvPast",
+    "api_adminData", "api_adminPdf", "api_myInvPdf", "api_myInvList", "api_payStmt", "api_adminPayStmt",
     "api_adminBills", "api_adminLedger", "api_adminGetPay", "api_inbox", "api_tp", "api_tpLog", "api_tpAdmin", "api_tpRank", "api_myStats",
     "api_celebs", "api_trn", "api_adminAddr"]);
   const postCall = (fn, args, again) =>
@@ -4977,11 +4840,6 @@ window.addEventListener("error", function (e) {
   const FCM_VAPID = "BM_zOvN1f4TQu4cqxFfECM-E6lExdQO9a-1tTcbydGy_SEmJ8wWkhCO0CBk0PUuqwyO2vxpFVSyQsxjSoHE4IqA", FCM_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
   const pushKey = "tc_push";
   const pushHad = () => { try { return localStorage.getItem(pushKey) || ""; } catch (e) { return ""; } };
-  function paintPush() {
-    const on = typeof Notification !== "undefined" && Notification.permission === "granted" && !!pushHad();
-    $("m-push").querySelector("b").textContent = on ? "通知：オン" : "通知を受け取る";
-    $("m-push-s").textContent = on ? "この端末に通知が届きます" : "打刻忘れや研修の予約を、スマホに知らせる";
-  }
   const pushCan = () => "Notification" in window && "serviceWorker" in navigator && "PushManager" in window;
   // the permission is asked first, straight from the tap (an iPhone allows the question only then)
   async function pushEnable() {
@@ -4990,9 +4848,8 @@ window.addEventListener("error", function (e) {
       msg(ios && !app ? "iPhoneは、Safariの共有ボタンから「ホーム画面に追加」したアプリで開くと、通知を受け取れます。" : "この端末やブラウザでは、通知を受け取れません。");
       return;
     }
-    if (await Notification.requestPermission() !== "granted") { msg("通知はオフのままです。設定でオンにできます。"); paintPush(); return; }
+    if (await Notification.requestPermission() !== "granted") { msg("通知はオフのままです。設定でオンにできます。"); return; }
     if (await pushSync(false)) msg("通知をオンにしました。この端末に届きます。");
-    paintPush();
   }
   // the phone's FCM token handed to the server: after 許可, and (quiet) on each opening once a day or when it changed,
   // so the server always holds a token that works
@@ -5014,7 +4871,6 @@ window.addEventListener("error", function (e) {
       return true;
     } catch (e) { if (!quiet) msg("通知をオンにできませんでした。時間をおいて、もう一度押してください。"); return false; }
   }
-  $("m-push").onclick = () => pushEnable();
   // 通知 is a must: on every opening, until it is on, the one question comes back with no 「あとで」; when the phone
   // said no, how to turn it on is shown instead. Once on, the token is kept fresh without a word
   let pushAsked = false;
@@ -5022,7 +4878,7 @@ window.addEventListener("error", function (e) {
   const pushPc = () => !/iPhone|iPad|iPod|Android/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   function pushAsk(tries = 0) {
     if (pushAsked || !pushCan() || pushPc()) return;
-    if (Notification.permission === "granted") { pushAsked = true; pushSync(true).then(paintPush); return; }
+    if (Notification.permission === "granted") { pushAsked = true; pushSync(true); return; }
     // waits while any sheet is open (a question, a day's record, はじめに, …)
     if (document.querySelector(".modal-bg:not([hidden])") || mode !== "member") { if (tries < 40) setTimeout(() => pushAsk(tries + 1), 3000); return; }
     pushAsked = true;
@@ -5131,19 +4987,16 @@ window.addEventListener("error", function (e) {
   }
   function rankHTML() {
     if (!tpRank) return `<p class="rk-wait">ランキングを読み込んでいます…</p>`;
-    // th: the ありがとうランキング (how many ありがとう each person received this month)
-    const panel = (b, title, th) => `<div class="rk-panel${th ? " rk-thx" : ""}"><div class="rk-h"><b>${title}</b><span>${th ? "もらった数" : "獲得TPの合計"}</span></div>` +
+    const panel = (b, title) => `<div class="rk-panel"><div class="rk-h"><b>${title}</b><span>獲得TPの合計</span></div>` +
       `<ol class="rk-list">` + b.top.map((x) => `<li class="rk-${x.rank <= 3 ? x.rank : "n"}${x.name === window.TC_NAME ? " me" : ""}"><i>${x.rank}</i><span><span class="nm-pill${yrCls(x.name)}">${esc(x.name)}</span></span>` +
-        (th ? `<b>${x.n}<small>回</small></b>` : `<b>${tpN(x.tp)}<small>TP</small></b>`) + `</li>`).join("") +
+        `<b>${tpN(x.tp)}<small>TP</small></b></li>`).join("") +
         // the places nobody holds yet stay as blank rows, so the table keeps its shape
         Array.from({ length: Math.max(0, 5 - b.top.length) }, (_, i) => `<li class="rk-${b.top.length + i + 1 <= 3 ? b.top.length + i + 1 : "n"} rk-blank"><i>${b.top.length + i + 1}</i><span></span><b></b></li>`).join("") + `</ol>` +
-      (b.me && b.me.rank > 5 ? `<p class="rk-me">あなたは ${b.me.rank}位（${th ? `${b.me.n}回` : `${tpN(b.me.tp)}TP`}）</p>` : "") + `</div>`;
+      (b.me && b.me.rank > 5 ? `<p class="rk-me">あなたは ${b.me.rank}位（${tpN(b.me.tp)}TP）</p>` : "") + `</div>`;
     const [y, mo] = tpRank.ym.split("-").map(Number);
-    // the ランキング in turn: TP this month, TP this year, then ありがとう this month and this year
+    // the ランキング in turn: TP this month, TP this year
     const panels = [panel(tpRank.month, `${mo}月の月間獲得TP`), panel(tpRank.yearly, `${y}年の年間獲得TP`)];
-    if (tpRank.thanks) panels.push(panel(tpRank.thanks, `${mo}月のありがとうランキング`, true));
-    if (tpRank.thanksYear) panels.push(panel(tpRank.thanksYear, `${y}年の年間ありがとうランキング`, true));
-    const names = ["月間", "年間", "今月のありがとう", "今年のありがとう"];
+    const names = ["月間", "年間"];
     return `<div class="rk-track" id="rk-track">${panels.join("")}</div>` +
       `<div class="rk-dots">${panels.map((_, i) => `<button type="button" data-rk="${i}" aria-label="${names[i]}"${i ? "" : ` class="on"`}></button>`).join("")}</div>`;
   }
@@ -5232,52 +5085,6 @@ window.addEventListener("error", function (e) {
     }
     catch (e) { busyOff(); msg(errText(e)); }
   }
-  // ---- ありがとうチケット: a few a month; one sends a short message and TP (paid by Themis) to someone else ----
-  let thx = null;
-  try { const c = JSON.parse(localStorage.getItem("tc_thx") || "null"); if (c && CRED && c.tok === CRED.split(".")[0]) thx = c.v; } catch (e) {}
-  async function loadThanks() {
-    try { thx = JSON.parse(await call("api_thanks")); } catch (e) { return; }
-    try { localStorage.setItem("tc_thx", JSON.stringify({ tok: CRED.split(".")[0], v: thx })); } catch (e) {}
-    if (tab === "plaza") paintThanks();
-  }
-  // the card is built once; later calls only bring its parts up to date, so the pulldown and the message being written
-  // (and the phone's keyboard) are never replaced. A small pink ticket with a heart in the middle (grey once used)
-  const thxTicket = (on) => `<i class="thx-tk${on ? "" : " used"}" aria-hidden="true"><svg viewBox="0 0 36 22"><path d="M4 2h28a2 2 0 0 1 2 2v4a3 3 0 0 0 0 6v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a3 3 0 0 0 0-6V4a2 2 0 0 1 2-2z"/><path class="tk-cut" d="M25 4v14" /><path class="tk-heart" d="M15 16.5l-4.3-4.1a2.6 2.6 0 0 1 3.7-3.7l.6.6.6-.6a2.6 2.6 0 0 1 3.7 3.7z"/></svg></i>`;
-  function paintThanks() {
-    const box = $("tp-thx");
-    if (!box || !thx) return;
-    if (!$("thx-form")) {
-      box.innerHTML = `<div class="thx-card"><div class="thx-h"><b>ありがとうチケット</b><span class="thx-left" id="thx-left"></span></div><p class="thx-how" id="thx-how"></p>` +
-        `<form class="thx-form" id="thx-form"><select id="thx-to" aria-label="送る相手"></select>` +
-        `<div class="thx-row"><input type="text" id="thx-msg" maxlength="100" autocomplete="off" placeholder="ひと言（例：昨日はヘルプありがとう！）" aria-label="ひと言メッセージ"><button type="submit" class="btn primary">送る</button></div></form>` +
-        `<p class="thx-none" id="thx-none"></p><div id="thx-got"></div></div>`;
-      $("thx-form").onsubmit = sendThanks;
-      $("thx-to").onchange = () => $("thx-to").blur();
-    }
-    $("thx-left").innerHTML = Array.from({ length: thx.per }, (_, i) => thxTicket(i < thx.left)).join("") + `<span>残り <b class="num">${thx.left}</b>/${thx.per}枚</span>`;
-    $("thx-how").innerHTML = `仲間に「ありがとう」を送れます。1枚で相手に <b>${thx.tp}TP</b>（あなたのTPは減りません）<br>毎月1日に${thx.per}枚にリセットされます（使わなかった分は持ち越せません）`;
-    $("thx-form").hidden = !(thx.left > 0);
-    $("thx-none").hidden = thx.left > 0; $("thx-none").textContent = `今月のチケットは使い切りました。来月1日に${thx.per}枚にリセットされます。`;
-    const sel = $("thx-to"), opts = `<option value="">送る相手を選ぶ</option>` + thx.people.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
-    if (sel.dataset.o !== opts && document.activeElement !== sel) { const v = sel.value; sel.innerHTML = opts; sel.dataset.o = opts; sel.value = v; }
-    $("thx-got").innerHTML = thx.got.length ? `<div class="thx-got"><span class="thx-sub">今月もらったありがとう（${thx.got.length}）</span>` + thx.got.map((x) =>
-      `<div class="thx-msg"><span class="nm-pill${yrCls(x.name)}">${esc(x.name)}</span><p>${esc(x.msg)}</p></div>`).join("") + `</div>` : "";
-  }
-  async function sendThanks(e) {
-    e.preventDefault();
-    const to = $("thx-to").value, msgText = $("thx-msg").value.trim(), who = thx.people.find((p) => p.id === to);
-    if (!to) { msg("送る相手を選んでください。"); return; }
-    if (!msgText) { $("thx-msg").focus(); msg("ひと言メッセージを入れてください。"); return; }
-    document.activeElement?.blur();
-    busyOn("ありがとうを送っています");
-    try {
-      thx = JSON.parse(await call("api_thanksSend", to, msgText));
-      try { localStorage.setItem("tc_thx", JSON.stringify({ tok: CRED.split(".")[0], v: thx })); } catch (e2) {}
-      $("thx-msg").value = ""; $("thx-to").value = "";
-      busyOff(); paintThanks(); rankAt = 0; loadRank();
-      sendFx("thx", "ありがとうを送りました", `${who ? who.name + "さんに " : ""}${thx.tp}TP`);
-    } catch (err) { busyOff(); msg(errText(err)); }
-  }
   // 処理中: a screen over everything while something takes a while (TPを使う, 請求書の提出), then a short 完了
   function busyOn(title, sub) {
     let el = $("busy");
@@ -5306,13 +5113,11 @@ window.addEventListener("error", function (e) {
     party: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56l14-36 22 22z" fill="#c9b2ff"/><path d="M8 56l6-15 9 9z" fill="#9b6bff"/><path d="M15 38l11 11M18.5 29l16.5 16.5" stroke="#ff6fa5" stroke-width="3"/>` +
       `<path d="M30 18c4-6 10-4 12-10" stroke="#8ff0dc" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 32c6-2 9 4 15 1" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>` +
       `<circle cx="50" cy="17" r="3" fill="#ff6fa5"/><circle cx="40" cy="6" r="2.5" fill="#c9b2ff"/><circle cx="57" cy="25" r="2.5" fill="#8ff0dc"/></svg>`,
-    thx: `<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 4h52a3 3 0 0 1 3 3v7a6 6 0 0 0 0 12v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7a6 6 0 0 0 0-12V7a3 3 0 0 1 3-3z" fill="#ff9cc6" stroke="#ffd1e6" stroke-width="1.5"/>` +
-      `<path d="M46 8v24" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M26 31l-8-7.6a4.6 4.6 0 0 1 6.5-6.5l1.5 1.5 1.5-1.5a4.6 4.6 0 0 1 6.5 6.5z" fill="#fff"/></svg>`,
   };
   function sendFx(kind, title, sub) {
     const fx = document.createElement("div"), cols = ["#f6d27a", "#ff6fa5", "#7fe0cf", "#a78bfa", "#8fb1ee"];
     fx.className = `snd-fx ${kind}`; fx.setAttribute("role", "status");
-    const bits = Array.from({ length: 18 }, (_, i) => `<i style="--a:${-85 + i * 10}deg;--d:${(i % 6) * 45}ms;--c:${kind === "thx" ? (i % 2 ? "#ff6fa5" : "#ffd1e6") : cols[i % 5]}"></i>`).join("");
+    const bits = Array.from({ length: 18 }, (_, i) => `<i style="--a:${-85 + i * 10}deg;--d:${(i % 6) * 45}ms;--c:${cols[i % 5]}"></i>`).join("");
     fx.innerHTML = `<div class="snd-card"><div class="snd-art">${FX_ART[kind]}<span class="snd-bits">${bits}</span></div><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
     document.body.appendChild(fx);
     let gone = false;
@@ -5425,8 +5230,8 @@ window.addEventListener("error", function (e) {
       if (dayKept(r, k)) best = Math.max(best, ++run); else run = 0;
     }
     const diff = (a, b, unit) => (last.have ? `<span class="sx-diff${a - b < 0 ? " down" : ""}">先月より<i>${a - b >= 0 ? "+" : "−"}${Math.abs(a - b)}${unit}</i></span>` : "");
-    // this month's 今日の成果, added up (for now 代表 only)
-    const gotDays = gotOn() ? cur.rows.filter((x) => x.r.gotAt) : [], gotSum = {};
+    // this month's 今日の成果, added up
+    const gotDays = cur.rows.filter((x) => x.r.gotAt), gotSum = {};
     for (const x of gotDays) for (const [k, n] of Object.entries(x.r.got || {})) gotSum[k] = (gotSum[k] || 0) + n;
     $("st-body").innerHTML =
       `<div class="sx-hero"><span class="sx-cap">MY PAGE</span><h2>${cm}月のふりかえり</h2>` +
@@ -5527,23 +5332,21 @@ window.addEventListener("error", function (e) {
   $("tab-card").onclick = () => pickTab("card");
   $("tab-hope").onclick = () => pickTab("hope");
   $("m-hope").onclick = () => pickTab(tab === "hope" ? "card" : "hope");
-  $("m-train").onclick = () => pickTab(tab === "train" ? (window.TC_LEARN ? "learn" : "card") : "train");
-  // with the 研修 tab (代表 first), 研修予約 is opened from it and this button is the way back there;
-  // without it, 研修予約 stays a button on the シフト screen as before
+  $("m-train").onclick = () => pickTab("learn");
+  // 研修予約 is opened from the 研修 tab, and this button is the way back there
   function trainBtn(t) {
-    $("m-train").hidden = window.TC_LEARN ? t !== "train" : GROUP[t] !== "shift";
-    $("m-train").textContent = window.TC_LEARN ? "‹ 研修に戻る" : t === "train" ? "‹ シフト表に戻る" : "研修予約";
+    $("m-train").hidden = t !== "train";
+    $("m-train").textContent = "‹ 研修に戻る";
   }
   function applyLearn() {
-    GROUP.train = window.TC_LEARN ? "learn" : "shift";
-    document.querySelector('.bnav [data-g="learn"]').hidden = !window.TC_LEARN;
+    document.querySelector('.bnav [data-g="learn"]').hidden = false;
     trainBtn(tab);
     if (!tabOk(tab)) setTab("card");
   }
   // 常勤 staff hand in no shift wishes, so they never see that tab; 社員 send no invoice and hand in no wishes:
   // they get their 給与明細 instead
   // 代表 has no 勤務形態 and sees every tab
-  const tabOk = (t) => (t === "tei" && !!window.TC_TEI) || t === "card" || t === "train" || (t === "learn" && !!window.TC_LEARN) || t === "home" || t === "menu" || t === "notice" || t === "point" || t === "plaza" || t === "mypage" || (window.TC_REP ? t !== "inv" : false) || (window.TC_WORK === "社員" ? t === "pay" : t === "inv" || (t === "hope" && window.TC_WORK !== "常勤"));
+  const tabOk = (t) => t === "tei" || t === "card" || t === "train" || t === "learn" || t === "home" || t === "menu" || t === "notice" || t === "point" || t === "plaza" || t === "mypage" || (window.TC_REP ? t !== "inv" : false) || (window.TC_WORK === "社員" ? t === "pay" : t === "inv" || (t === "hope" && window.TC_WORK !== "常勤"));
   function applyWork() {
     $("tab-hope").hidden = !tabOk("hope"); $("tab-inv").hidden = !tabOk("inv"); $("tab-pay").hidden = !tabOk("pay");
     $("m-hope").hidden = !(GROUP[tab] === "shift" && tabOk("hope"));
@@ -5661,7 +5464,6 @@ window.addEventListener("error", function (e) {
   // who uses what, in words: "3人（〜5GB・〜30GB・もっと）"
   const teiUsers = (I) => `${I.users.length}人で使う（データ ${I.users.map((u) => TEI_USE[u]).join("・")}）`;
   // the plans of a view in short: "ドコモMAX 無制限 ×2人・ドコモmini 4GB ×1人"
-  const teiGroups = (v) => v.groups.map((g) => `${g.plan.name} ${g.plan.data}${v.plans.length > 1 ? ` ×${g.k}人` : ""}`).join("・");
   // the reasons the plan was picked, in words
   function teiWhy(r, I) {
     const w = [teiUsers(I)];
@@ -7151,7 +6953,7 @@ window.addEventListener("error", function (e) {
   const getCarrier = () => [...$("f-carrier").children].find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.v || "";
   for (const b of $("f-carrier").children) b.onclick = () => {
     setCarrier(b.dataset.v);
-    if (gotOn() && gotEd) { gotEd.carrier = b.dataset.v; gotPaint($("f-got"), $("f-resedit").getAttribute("aria-expanded") !== "true"); }
+    if (gotEd) { gotEd.carrier = b.dataset.v; gotPaint($("f-got"), $("f-resedit").getAttribute("aria-expanded") !== "true"); }
   };
   const getTransport = () => [...$("f-transport").children].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent).join("・");
   function setTransport(s) {
@@ -7180,7 +6982,7 @@ window.addEventListener("error", function (e) {
     $("f-result").value = r?.result || "";
     const ahead = key > dayKey(new Date());
     // with 今日の成果 the words go in メモ below (an older day's text still shows)
-    $("f-resedit").closest(".sec").style.display = ahead ? "none" : ""; $("f-result").closest(".res").style.display = ahead || (gotOn() && !r?.result) ? "none" : "";
+    $("f-resedit").closest(".sec").style.display = ahead ? "none" : ""; $("f-result").closest(".res").style.display = ahead || !r?.result ? "none" : "";
     $("f-got").style.display = ahead ? "none" : "";
     $("f-early").checked = !!r?.early;
     $("f-early-reason").value = r?.earlyReason || "";
@@ -7195,7 +6997,7 @@ window.addEventListener("error", function (e) {
     $("f-store").value = src.store || "";
     filledBy = src.store || null;
     setCarrier(r?.carrier || last.carrier || "");
-    if (gotOn()) gotStart(r, getCarrier());
+    gotStart(r, getCarrier());
     $("f-pin").value = actual.in ? hm(r.in) : src.planIn || "";
     $("f-pout").value = r?.out ? hm(r.out) : src.planOut || "";
     // the labels stay plain 出勤 / 退勤; only a past day missing its 退勤 punch gets a note
@@ -7362,7 +7164,7 @@ window.addEventListener("error", function (e) {
       got: prev?.got, roles: prev?.roles, role: prev?.role, gotAt: prev?.gotAt,
     };
     // 今日の成果: kept once handed in, or once anything is counted here (a day ahead has none)
-    if (gotOn() && gotEd && key <= dayKey(new Date()) && (prev?.gotAt || Object.values(gotEd.got).some((v) => v > 0))) gotSave(m.days[key]);
+    if (gotEd && key <= dayKey(new Date()) && (prev?.gotAt || Object.values(gotEd.got).some((v) => v > 0))) gotSave(m.days[key]);
     for (const f of ["got", "roles", "role", "gotAt"]) if (m.days[key][f] == null) delete m.days[key][f];
     if (absent) { m.days[key].absent = true; if (prev?.absentReason) m.days[key].absentReason = prev.absentReason; }
     if ((inMs == null || outMs) && state().openDate === key) state().openDate = null;
@@ -7371,22 +7173,11 @@ window.addEventListener("error", function (e) {
     msg(`${key.slice(5).replace("-", "/")} の記録を保存しました。`);
     if (await persist("m-" + ymOf(key), "state", "billing")) tpForResult(key);
   });
-  // ---- 今日の成果 (for now 代表 only, with 提案): the 稼働実績 as counts, item by item for the day's carrier, with − / ＋.
+  // ---- 今日の成果 (2.3.0): the 稼働実績 as counts, item by item for the day's carrier, with − / ＋.
   // The roles of the day are picked, one or more (kept for next time). Each counts the same items, kept apart by a
   // prefix: クローズ the plain item, キャッチ "キャッチ:<item>", 登録 "登録:<item>"; one list on screen, with a
-  // switch when more than one. Handed in, it gives the usual 50TP.
+  // switch when more than one. Handed in, it gives its 成果ポイント as TP.
   // A group is [heading, items, prefix]: a sub brand's group keeps its own keys ("UQ 新規") under the plain item names
-  // 2026-12-13: the 成果ポイント items and points are tried by 代表 and テスト用 first; everyone else keeps the old items
-  const GOT_ITEMS_OLD = {
-    docomo: [["回線", ["PI（乗り換え）", "新規", "機種変更"]], ["おうち", ["ドコモ光", "home 5G", "ドコモでんき"]],
-      ["カード", ["dカード", "dカード GOLD U", "dカード GOLD", "dカード PLATINUM"]]],
-    au: [["回線", ["MNP（乗り換え）", "新規", "機種変更", "UQ→au"]], ["UQ", ["MNP（乗り換え）", "新規", "機種変更", "au→UQ"], "UQ"],
-      ["おうち", ["ひかりプラス", "ホームルーター", "auでんき"]], ["カード", ["au PAY カード", "au PAY ゴールドカード"]]],
-    sb: [["回線", ["MNP（乗り換え）", "新規", "機種変更", "YM→SB"]], ["ワイモバイル", ["MNP（乗り換え）", "新規", "機種変更", "SB→YM"], "YM"],
-      ["おうち", ["ソフトバンク光", "ソフトバンクAir", "おうちでんき"]], ["カード", ["PayPayカード", "PayPayカード ゴールド"]]],
-  };
-  const ptOn = () => !!window.TC_PT;
-  const gotItems = () => (ptOn() ? GOT_ITEMS : GOT_ITEMS_OLD);
   const GOT_ITEMS = {
     docomo: [["回線", ["PI（SIM）", "PI（端末）", "新規（SIM）", "新規（端末）", "機種変更", "契約変更"]], ["おうち", ["ドコモ光 1G", "ドコモ光 10G", "home 5G", "ドコモでんき"]],
       ["カード", ["dカード", "dカード GOLD U", "dカード GOLD", "dカード PLATINUM"]]],
@@ -7433,9 +7224,8 @@ window.addEventListener("error", function (e) {
   }, 0);
   const GOT_PRE = { catch: "キャッチ:", close: "", reg: "登録:" }, GOT_TAB = { catch: "キャッチ", close: "クローズ", reg: "登録" };
   // every [key, label] of a carrier's items
-  const gotKeys = (c) => (gotItems()[c] || []).flatMap(([, ks, p]) => ks.map((k) => [p ? p + " " + k : k, k]));
+  const gotKeys = (c) => (GOT_ITEMS[c] || []).flatMap(([, ks, p]) => ks.map((k) => [p ? p + " " + k : k, k]));
   const GOT_CAR = { docomo: "docomo", au: "au", sb: "SoftBank" };
-  const gotOn = () => document.body.classList.contains("tei-on");
   const GOT_ROLES = [["catch", "キャッチ"], ["close", "クローズ"], ["reg", "登録"]];
   const gotRoles = (v) => (Array.isArray(v) ? v : String(v || "").split(",")).filter((x) => GOT_ROLES.some(([k]) => k === x));
   // 2026-12-16 (栗田さんの声): その他商材, free names for any carrier, GOT_PT_OTHER each, kept apart from the roles as "その他:<name>"
@@ -7447,13 +7237,13 @@ window.addEventListener("error", function (e) {
   function gotStart(r, carrier) {
     let roles = gotRoles(r?.roles || r?.role);
     if (!roles.length) try { roles = gotRoles(localStorage.getItem("tc_role")); } catch (e) {}
-    gotEd = { roles: roles.length ? roles : ["close"], carrier: r?.carrier || carrier || "", got: ptOn() ? gotNew(r?.got) : { ...(r?.got || {}) } };
+    gotEd = { roles: roles.length ? roles : ["close"], carrier: r?.carrier || carrier || "", got: gotNew(r?.got) };
     gotEd.side = gotEd.roles[0];
     gotEd.others = [...new Set([...Object.keys(r?.got || {}).filter(isOther).map((k) => k.slice(GOT_OTHER.length)), ...otherRecent()])];
   }
   function gotPaint(box, locked) {
-    const g = gotEd, items = gotItems()[g.carrier], has = (v) => g.roles.includes(v);
-    const step = (k, label) => `<div class="got-row"><span>${esc(label || k)}${ptOn() ? `<small class="got-pt num">${gotPts({ [k]: 1 }, g.carrier)}pt</small>` : ""}</span><div class="got-step"><button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(label || k)}を1つ減らす">−</button>` +
+    const g = gotEd, items = GOT_ITEMS[g.carrier], has = (v) => g.roles.includes(v);
+    const step = (k, label) => `<div class="got-row"><span>${esc(label || k)}<small class="got-pt num">${gotPts({ [k]: 1 }, g.carrier)}pt</small></span><div class="got-step"><button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(label || k)}を1つ減らす">−</button>` +
       `<b class="num">${g.got[k] || 0}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(label || k)}を1つ増やす">＋</button></div></div>`;
     const lists = g.roles, side = lists.includes(g.side) ? g.side : lists[0], pre = GOT_PRE[side];
     const sum = (v) => gotKeys(g.carrier).reduce((a, [k]) => a + (g.got[GOT_PRE[v] + k] || 0), 0);
@@ -7468,11 +7258,11 @@ window.addEventListener("error", function (e) {
             ks.map((k) => step(pre + (p ? p + " " + k : k), k)).join("") + `</div>`).join("") +
           `<div class="got-grp got-other"><b>その他商材</b>` + g.others.map((o) => {
             const k = GOT_OTHER + o, n = g.got[k] || 0;
-            return `<div class="got-row"><span>${esc(o)}${ptOn() ? `<small class="got-pt num">${GOT_PT_OTHER}pt</small>` : ""}${n ? "" : `<button type="button" class="got-x" data-gx="${esc(o)}" aria-label="${esc(o)}を一覧から消す">×</button>`}</span><div class="got-step">` +
+            return `<div class="got-row"><span>${esc(o)}<small class="got-pt num">${GOT_PT_OTHER}pt</small>${n ? "" : `<button type="button" class="got-x" data-gx="${esc(o)}" aria-label="${esc(o)}を一覧から消す">×</button>`}</span><div class="got-step">` +
               `<button type="button" data-gk="${esc(k)}" data-d="-1" aria-label="${esc(o)}を1つ減らす">−</button><b class="num">${n}</b><button type="button" data-gk="${esc(k)}" data-d="1" aria-label="${esc(o)}を1つ増やす">＋</button></div></div>`;
           }).join("") + `<div class="got-add"><input type="text" id="got-oname" maxlength="30" placeholder="商材の名前" aria-label="その他商材の名前"><button type="button" class="btn" id="got-oadd">追加</button></div></div>`
         : `<p class="hint">この日の会社を選んでください。</p><div class="chips">` + Object.entries(GOT_CAR).map(([v, t]) => `<button type="button" class="chip" data-gcar="${v}">${t}</button>`).join("") + `</div>`) +
-      `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items && ptOn() ? `　<span class="got-ptsum">ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b></span>` : ""}</p>`;
+      `<p class="got-sum">${items ? `<span class="got-car c-${g.carrier}">${GOT_CAR[g.carrier]}</span>` : ""}今日　${sums.join("　")}${items ? `　<span class="got-ptsum">ポイント <b class="num">${gotPts(gotSave({}), g.carrier)}</b></span>` : ""}</p>`;
     for (const b of box.querySelectorAll("[data-gk]")) b.onclick = () => { const k = b.dataset.gk; g.got[k] = Math.max(0, Math.min(99, (g.got[k] || 0) + Number(b.dataset.d))); gotPaint(box); };
     for (const b of box.querySelectorAll("[data-role]")) b.onclick = () => {
       const v = b.dataset.role, next = has(v) ? g.roles.filter((x) => x !== v) : GOT_ROLES.map(([k]) => k).filter((k) => k === v || has(k));
@@ -7525,18 +7315,14 @@ window.addEventListener("error", function (e) {
     resKey = key;
     const r = rec(key);
     $("r-sub").textContent = `${key.slice(5).replace("-", "/")}${r?.store ? "　" + r.store : ""}　稼働 ${dur(workMin(r, Date.now()))}`;
-    // with 今日の成果 the box is the day's メモ (as in the day sheet), not the 稼働実績 text
-    const asMemo = gotOn();
-    $("r-text").value = (asMemo ? r?.memo : r?.result) || "";
-    $("r-text").maxLength = asMemo ? 200 : 500; $("r-text").rows = asMemo ? 2 : 5;
-    $("r-text").placeholder = asMemo ? $("f-memo").placeholder : "例：来店対応 12件、新規契約 3件、デモ実施 5回";
+    $("r-text").value = r?.memo || "";   // the day's メモ, as in the day sheet
     setLate("r", key, r);
     $("r-late-wrap").hidden = !$("r-late").checked;
     $("r-early").checked = !!r?.early || leftEarly(key, r?.planIn, r?.planOut, r?.out);
     $("r-early-reason").value = r?.earlyReason || "";
     $("r-early-wrap").hidden = !$("r-early").checked;
     $("r-adjust").checked = !!r?.adjust;
-    if (gotOn()) { gotStart(r, doc("billing").lastShift?.carrier); gotPaint($("r-got")); }
+    gotStart(r, doc("billing").lastShift?.carrier); gotPaint($("r-got"));
     $("res-sheet").hidden = false; $("res-sheet").querySelector(".modal").scrollTop = 0;
     focusIfMouse($("r-text"));
   }
@@ -7553,7 +7339,7 @@ window.addEventListener("error", function (e) {
     e.preventDefault();
     const key = resKey, r = rec(key);
     if (!r) { $("res-sheet").hidden = true; return; }
-    if (gotOn()) { r.memo = $("r-text").value.trim(); gotSave(r); } else r.result = $("r-text").value.trim();
+    r.memo = $("r-text").value.trim(); gotSave(r);
     if ($("r-forgot").checked) r.in = atTime(key, r.planIn);
     r.late = $("r-late").checked && !$("r-late").disabled;
     r.lateReason = $("r-late").checked ? $("r-late-reason").value.trim() : "";
@@ -7573,16 +7359,12 @@ window.addEventListener("error", function (e) {
   // results open locked behind 修正 (a toggle); only the sheet opened right after clocking out starts unlocked
   function setResOpen(open) {
     lock($("edit-form").querySelector(".res"), !open);
-    if (gotOn() && gotEd) gotPaint($("f-got"), !open);
+    if (gotEd) gotPaint($("f-got"), !open);
     $("f-resedit").textContent = open ? "修正を終える" : "修正";
     $("f-resedit").setAttribute("aria-expanded", String(open));
     $("f-resedit").disabled = !actAllowed;
   }
-  $("f-resedit").onclick = () => {
-    const open = $("f-resedit").getAttribute("aria-expanded") !== "true";
-    setResOpen(open);
-    if (open && !gotOn()) $("f-result").focus();
-  };
+  $("f-resedit").onclick = () => setResOpen($("f-resedit").getAttribute("aria-expanded") !== "true");
   // mark a past or upcoming day absent (two presses), keeping the planned store and times
   let eAbsArmed = false;
   $("e-abs").onclick = async () => {
@@ -8008,7 +7790,7 @@ window.addEventListener("error", function (e) {
   fillForms(true);
   // the clock ticks every second, but not while a pulldown is open or a sheet is up: an iPhone closes an open
   // pulldown (and the picker of a sheet) when the page under it is drawn again
-  setInterval(() => { if (document.activeElement?.tagName === "SELECT" || document.activeElement?.id === "thx-msg" || document.querySelector(".modal-bg:not([hidden]), .tp-fx, .snd-fx, #busy")) return; render(); }, 1000);
+  setInterval(() => { if (document.activeElement?.tagName === "SELECT" || document.querySelector(".modal-bg:not([hidden]), .tp-fx, .snd-fx, #busy")) return; render(); }, 1000);
 
   // ---- sign-in ----
   // the session string is kept on this device; without one (or once it has expired) the login screen shows
@@ -8068,19 +7850,15 @@ window.addEventListener("error", function (e) {
   function showPerson(me) {
     window.TC_NAME = me.name; window.TC_WORK = me.workType || "";
     window.TC_ADMIN = !!me.admin; window.TC_OWNER = !!me.owner; window.TC_REP = !!me.rep; window.TC_TOP = !!(me.top ?? me.rep); window.TC_CONTRACT = me.contractAsk !== false; window.TC_TEST = !!me.test; window.TC_NEED_NAME = !!me.needName;
-    window.TC_PT = true;   // 成果ポイント: 代表 and テスト first (2026-12-13), everyone from 2.27.0 (the owner: 「全体的にデプロイ」)
-    window.TC_TEI = !!me.tei; $("m-tei").hidden = !me.tei;
-    window.TC_LEARN = !!me.learn; applyLearn();
+    applyLearn();
     // 2026-12-09 the owner: the screen picker, the bars at the foot and タスク for every admin (代表 and テスト用 first, v193)
     window.TC_PICK = !!me.admin; document.body.classList.toggle("pk", window.TC_PICK);
     $("ad-tabs").querySelector('[data-t="hope"]').textContent = window.TC_PICK ? "週末" : "シフト";
     $("m-admin").innerHTML = window.TC_PICK ? "<b>画面を選ぶ</b><small>通常アプリ・管理・タスク・運営</small>" : "<b>管理者画面</b><small>全員の勤怠・シフトを管理する</small>";
     adminLabel();
     // 通知 has no line in メニュー: it is asked for on every opening until it is on (pushAsk)
-    if (me.push) { paintPush(); setTimeout(pushAsk, 2500); }
+    setTimeout(pushAsk, 2500);
     window.TC_INVREADY = me.invReady || []; paintMenuDot();
-    // what is tried out by 代表 first (提案, the shop's carrier, the new 研修チケット, the upright-only note) hangs on this
-    document.body.classList.toggle("tei-on", !!me.tei);
     $("logout").hidden = !!window.TC_PICK; $("chpass").hidden = !!window.TC_PICK;
     // admins use the normal site too; the header button switches to the admin screen and back
     $("adminbtn").hidden = !me.admin || window.TC_PICK; $("m-admin").hidden = !me.admin;
@@ -8131,7 +7909,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.3", APP_DATE = "2026-12-27";
+  const APP_VER = "2.48.4", APP_DATE = "2026-12-27";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8656,7 +8434,7 @@ window.addEventListener("error", function (e) {
     return n > 5 && n < 720;
   };
   let adTab = "today", adData = null, adKey = "";
-  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), sales: m(0), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0), skill: m(0) }; })();
+  const adMonth = (() => { const d = new Date(), m = (n) => ymOf(dayKey(new Date(d.getFullYear(), d.getMonth() + n, 1))); return { work: m(0), inv: m(-1), hope: m(1), today: m(0), members: m(0), bills: m(-1), points: m(0), ask: m(0), notices: m(0), tei: m(0), got: m(0), skill: m(0) }; })();
   const adMsg = (t) => { $("ad-msg").textContent = t || ""; };
   const minOf = (hm) => { const m = /^(\d+):(\d{2})$/.exec(hm || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; };
   const ymLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return `${y}年${m}月`; };
@@ -8715,7 +8493,7 @@ window.addEventListener("error", function (e) {
     $("ad-next").disabled = (adTab === "inv" && adMonth.inv >= adLastBillable()) || (adTab === "bills" && adMonth.bills >= blLastYm());
     if (force) { blData = blPending = null; for (const k in gotCache) delete gotCache[k]; }
     // 他社請求 has its own read (not the month's members and records)
-    if (adTab === "bills" || adTab === "sales") {
+    if (adTab === "bills") {
       try { await adBills(); } catch (e) { adMsg(`画面を作れませんでした：${e.message}`); }
       saveView(); return;
     }
@@ -8881,7 +8659,7 @@ window.addEventListener("error", function (e) {
       const by = Object.fromEntries(v.people.map((p) => [p.name, p]));
       for (const c of $("ad-body").querySelectorAll("[data-person]")) {
         const m = adData.members.find((x) => x.id === c.dataset.person), p = m && by[m.name];
-        if (p) c.querySelector(".ad-mini").insertAdjacentHTML("beforeend", `<span class="got-n">実績 <b class="num">${gotTot(p.got)}</b>件${ptOn() ? `・<b class="num">${gotMonthPts(p)}</b>pt` : ""}</span>`);
+        if (p) c.querySelector(".ad-mini").insertAdjacentHTML("beforeend", `<span class="got-n">実績 <b class="num">${gotTot(p.got)}</b>件・<b class="num">${gotMonthPts(p)}</b>pt</span>`);
       }
     }).catch(() => {});
   }
@@ -8989,13 +8767,13 @@ window.addEventListener("error", function (e) {
         if (!x) return;
         for (const c of $("ad-body").querySelectorAll(".pcal-c[data-day]")) {
           const g = wkGot[c.dataset.day];
-          if (g) c.insertAdjacentHTML("beforeend", `<span class="pcal-g num">実績${gotTot(g.got)}</span>${ptOn() ? `<span class="pcal-g num">${gotPts(g.got, g.carrier)}pt</span>` : ""}`);
+          if (g) c.insertAdjacentHTML("beforeend", `<span class="pcal-g num">実績${gotTot(g.got)}</span><span class="pcal-g num">${gotPts(g.got, g.carrier)}pt</span>`);
         }
         const k = adPerson.day.startsWith(ym) ? adPerson.day : sel;
         if (wkGot[k]) { $("pcal-detail").innerHTML = dayDetail(k, rows[k]); bindPlan(m, rows); }
         const p = gotParts(x.got), [, mo] = ym.split("-").map(Number);
         $("wk-got").innerHTML = `<h3 class="ad-grp">${mo}月の総実績</h3><div class="got-ad got-day"><div class="got-ad-h"><b>${x.days}日</b><span>提出した日・キャッチ ${p.c}・クローズ ${p.cl}・登録 ${p.r}${p.o ? `・その他 ${p.o}` : ""}</span>` +
-          `<b class="num">${gotTot(x.got)}件${ptOn() ? `・${gotMonthPts(x)}pt` : ""}</b></div>${gotLines(x.got)}</div>`;
+          `<b class="num">${gotTot(x.got)}件・${gotMonthPts(x)}pt</b></div>${gotLines(x.got)}</div>`;
       }).catch(() => {});
       for (const b of $("ad-body").querySelectorAll(".pcal-c[data-day]")) b.onclick = () => {
         adPerson.day = b.dataset.day;
@@ -9078,46 +8856,6 @@ window.addEventListener("error", function (e) {
     ivDaysBusy = true;
     call("api_adminInvDays").then((s) => { ivDays = JSON.parse(s); paintIvDays(); }).catch(() => {}).finally(() => { ivDaysBusy = false; });
   }
-  // 2026-11-19 the owner: the invoices of June to September go in once, from a file made on the owner's PC. Names and
-  // amounts are only in that file, not in this public page. The card goes away when all of it has been read
-  let ivPast = null, ivPastBusy = false;
-  function paintIvPast() {
-    const box = $("iv-past");
-    if (!box) return;
-    box.innerHTML = ivPast === false ? `<div class="tp-card"><b>6〜9月の請求書を入れる</b><p class="hint">PCで、用意したファイル「アプリ取り込み_6-9月請求書.json」を選びます。アプリにいる人の分だけ入ります。すでにアプリにある月は変えません。本人に通知は届きません。</p><input type="file" id="iv-past-file" accept=".json,application/json" hidden><button type="button" class="btn primary" id="iv-past-go">ファイルを選ぶ</button></div>` : "";
-    if (ivPast !== false) return;
-    $("iv-past-go").onclick = () => $("iv-past-file").click();
-    $("iv-past-file").onchange = async (e) => {
-      const f = e.target.files[0];
-      e.target.value = "";
-      if (!f) return;
-      let list;
-      try { list = JSON.parse(await f.text()).invoices; if (!Array.isArray(list) || !list.length) throw 0; }
-      catch (err) { adMsg("このファイルは読めませんでした。「アプリ取り込み_6-9月請求書.json」を選んでください。"); return; }
-      if (!await ask(`${list.length}件の請求書を入れますか？`, "PDFと金額をアプリに入れます。すでにある月と、アプリにいない人の分は入れません。", "入れる")) return;
-      busyOn("請求書を入れています", "PDFを送っています。しばらくお待ちください");
-      const got = { done: 0, exists: 0 }, none = new Set();
-      let at = 0;
-      try {
-        for (const x of list) {
-          const r = await call("api_adminInvImport", x.name, x.ym, x.rec, x.pdf);
-          if (r === "nomember") none.add(x.name); else got[r]++;
-          at++;
-        }
-        await call("api_adminInvPast", true);
-        ivPast = true; paintIvPast();
-        await adLoad(true).catch(() => {});   // the month's list now shows them; it also clears the message line
-        busyOff();
-        adMsg(`${got.done}件を入れました。` + (got.exists ? `すでにあった${got.exists}件はそのままです。` : "") + (none.size ? `アプリにいない人：${[...none].join("、")}さん。` : ""));
-      } catch (err) { busyOff(); adMsg(`${at}件目まで進んで止まりました。もう一度ファイルを選ぶと続きから入ります。${errText(err)}`); }
-    };
-  }
-  function loadIvPast() {
-    if (ivPast !== null) { paintIvPast(); return; }
-    if (ivPastBusy || !adData.owner) return;
-    ivPastBusy = true;
-    call("api_adminInvPast").then((v) => { ivPast = !!v; paintIvPast(); }).catch(() => {}).finally(() => { ivPastBusy = false; });
-  }
   // 2026-12-01 the owner: those June–September invoices, made again in the app's layout, replace the ones brought in.
   // Same way: a file from the owner's PC. The card goes away when all of it has been read
   let ivFix = null, ivFixBusy = false;
@@ -9173,7 +8911,7 @@ window.addEventListener("error", function (e) {
     };
     const cnt = (k) => live.filter((m) => !m.test && stOf(m) === k).length;
     const label = { nobill: "請求なし", none: "未提出", sent: "提出済み", paid: "入金完了" };
-    $("ad-body").innerHTML = `<div id="iv-past"></div><div id="iv-fix"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
+    $("ad-body").innerHTML = `<div id="iv-fix"></div><div id="iv-days"></div>` + payCards(staff, pays) + (live.length ? `<h4 class="bl-h">業務委託の請求書</h4>` : "") +
       `<div class="ad-stats row3">` + [["未提出", "none"], ["提出済み", "sent"], ["入金完了", "paid"]]
         .map(([t, k]) => `<div class="ad-stat${k === "sent" && cnt(k) ? " warn todo" : ""}"><span>${t}</span><b class="num">${cnt(k)}</b></div>`).join("") + `</div>` +
       byWork(live).map(([t, g]) => `<h3 class="ad-grp">${esc(groupName(t))}（${g.length}人）</h3><div class="ad-cards">` + g.map((m, i) => {
@@ -9222,7 +8960,7 @@ window.addEventListener("error", function (e) {
         });
     };
     loadIvDays();
-    loadIvPast(); loadIvFix();
+    loadIvFix();
     for (const b of $("ad-body").querySelectorAll("[data-fix]")) b.onclick = () => {
       adAmtEdit.add(card(b).dataset.id); adInv();
       document.querySelector(`.ad-card[data-id="${CSS.escape(card(b).dataset.id)}"] .ad-amount input`)?.focus();
@@ -9727,56 +9465,6 @@ window.addEventListener("error", function (e) {
   }
   const billPdf = async (b) => b64Bytes(await buildPdf(null, null, billHTML(b, blData.company, blData.seal), "bill-doc"));
 
-  // 売上・利益 (its own tab, from the same read as 他社請求): 売上 = the 他社請求, 利益 = 売上 − what the members invoice
-  // Themis, matched by the month the work was done: this month's invoices (dated October) are for September, as are
-  // the members' September invoices. All 税抜 (交通費 included). The months before the app (past, from the work sheets in
-  // 「稼働」) show only those figures, so an invoice also made in the app for such a month is not counted twice
-  // 売上 and 報酬 (cost) by work month, this month's and the whole
-  // 経費 (exp) = the えらべるPay sent for ポイント that month; 利益 = 売上 − 人件費 − 経費
-  function salesMonths() {
-    const costs = blData.costs || {}, past = blData.past || {}, tpc = blData.tpCosts || {}, months = {};
-    const at = (ym) => (months[ym] ||= { sales: 0, cost: 0, exp: 0 });
-    for (const b of blData.bills) if (!past[workYm(b.date)]) at(workYm(b.date)).sales += b.total - (b.taxAmount ?? billTotals(b).tax);
-    for (const [ym, v] of Object.entries(costs)) if (!past[ym]) at(ym).cost += v;
-    for (const [ym, v] of Object.entries(past)) { at(ym).sales += v.sales || 0; at(ym).cost += v.cost || 0; }
-    for (const [ym, v] of Object.entries(tpc)) at(ym).exp += v;
-    const all = Object.values(months).reduce((s, m) => ({ sales: s.sales + m.sales, cost: s.cost + m.cost, exp: s.exp + m.exp }), { sales: 0, cost: 0, exp: 0 });
-    return { months, all, now: months[workYm(dayKey(new Date()))] || { sales: 0, cost: 0, exp: 0 } };
-  }
-  const signed = (v) => `${v < 0 ? "−" : ""}${yen(Math.abs(v))}`;
-  const profitOf = (m) => m.sales - m.cost - (m.exp || 0);
-  const profitRate = (m) => (m.sales ? `${(profitOf(m) / m.sales * 100).toFixed(1)}%` : "—");
-  const salesBox = (m) => `<div class="ad-stats bl-stats">` +
-    [["売上", yen(m.sales)], ["TP経費", yen(m.exp || 0)], ["利益", signed(profitOf(m)), profitOf(m) < 0], ["利益率", profitRate(m), profitOf(m) < 0]].map(([t, v, warn]) =>
-      `<div class="ad-stat${warn ? " warn" : ""}"><span>${t}</span><b class="num">${v}</b></div>`).join("") + `</div>`;
-  // this calendar month's figures, from what is in the app now (the work sheets of 「稼働」 are not used):
-  // 売上見込 = the 他社請求 made this month (for last month's work, 税抜), 人件費 = what the members invoice for that work
-  // (the confirmed amount plus their own lines such as 交通費, before 源泉徴収) and the 社員's 総支給 + 会社負担
-  function liveBox(ym) {
-    const sales = blData.bills.filter((b) => workYm(b.date) === ym).reduce((s, b) => s + b.total - (b.taxAmount ?? billTotals(b).tax), 0);
-    // 経費 here is what was sent this calendar month
-    const pay = (blData.costs || {})[ym] || 0, exp = (blData.tpCosts || {})[ymOf(dayKey(new Date()))] || 0;
-    const profit = sales - pay - exp, warn = profit < 0 ? " warn" : "";
-    return `<div class="ad-stats bl-stats">` +
-      [["売上見込", yen(sales), ""], ["人件費", yen(pay), ""], ["TP経費", yen(exp), ""], ["利益", signed(profit), warn], ["利益率", profitRate({ sales, cost: pay, exp }), warn]]
-        .map(([t, v, w]) => `<div class="ad-stat${w}"><span>${t}</span><b class="num">${v}</b></div>`).join("") + `</div>`;
-  }
-  function adSales() {
-    const { months, all } = salesMonths();
-    const wym = workYm(dayKey(new Date())), [wy, wm] = wym.split("-").map(Number);
-    // 月ごと: one card per month (newest first), read top to bottom with no sideways scrolling; the month still being
-    // invoiced is left out (it is the box at the top, 2026-11-08)
-    const rows = Object.keys(months).filter((ym) => ym !== wym).sort().reverse().map((ym) => {
-      const m = months[ym], [y, mo] = ym.split("-").map(Number), warn = profitOf(m) < 0 ? " warn" : "";
-      return `<div class="sm-card${warn}"><div class="sm-h"><b>${y}年${mo}月</b><span>利益 <b class="num">${signed(profitOf(m))}</b>（${profitRate(m)}）</span></div>` +
-        `<dl class="sm-g num"><div><dt>売上</dt><dd>${yen(m.sales)}</dd></div><div><dt>人件費</dt><dd>${yen(m.cost)}</dd></div><div><dt>TP経費</dt><dd>${yen(m.exp)}</dd></div></dl></div>`;
-    });
-    // 2026-11-08 headed by the month worked (as 月ごと is), not the calendar month the invoices go out in
-    $("ad-body").innerHTML =
-      `<h4 class="bl-h">${wy}年${wm}月の稼働<small class="bl-sub">（${new Date().getMonth() + 1}月に請求）</small></h4>` + liveBox(wym) +
-      `<h4 class="bl-h">全体</h4>` + salesBox(all) +
-      (rows.length ? `<h4 class="bl-h">月ごと</h4><div class="sm-list">${rows.join("")}</div>` : "");
-  }
   // ---- 管理画面 › スキル (2026-12-10 the owner): each person's スキルシート, made here by 管理者以上 and kept in the app
   // (once a Google sheet). The basics (自動車免許 too), 職歴, a 1-5 mark for キャッチ・クローズ・登録 at each carrier
   // with how long they worked it, and 自己PR; a PDF of it to hand to a client. 2026-12-11: no 総合の点数, no 総合評価;
@@ -10016,7 +9704,7 @@ window.addEventListener("error", function (e) {
     return s;
   };
   // one day's 成果 in a box (the 勤怠 day detail and the 成果 calendar)
-  const gotDayBox = (r) => `<div class="got-ad got-day"><div class="got-ad-h"><b>実績</b><span>${esc([GOT_CAR[r.carrier] || "", r.store].filter(Boolean).join("・"))}</span><b class="num">${gotTot(r.got)}件${ptOn() ? `・${gotPts(r.got, r.carrier)}pt` : ""}</b></div>${gotLines(r.got)}</div>`;
+  const gotDayBox = (r) => `<div class="got-ad got-day"><div class="got-ad-h"><b>実績</b><span>${esc([GOT_CAR[r.carrier] || "", r.store].filter(Boolean).join("・"))}</span><b class="num">${gotTot(r.got)}件・${gotPts(r.got, r.carrier)}pt</b></div>${gotLines(r.got)}</div>`;
   // a month's points: day by day, each with its own carrier
   const gotMonthPts = (p) => Object.values(p.byDay || {}).reduce((a, d) => a + gotPts(d.got, d.carrier), 0);
   function adNotices() {
@@ -10127,7 +9815,6 @@ window.addEventListener("error", function (e) {
       }
     }
     if (mode !== "admin") return;
-    if (adTab === "sales") { adSales(); return; }
     if (adTab !== "bills") return;
     // only the month picked with ‹ › (the month of the work, as in the file names); unpaid ones of other months are named below the numbers
     const ym = adMonth.bills;
