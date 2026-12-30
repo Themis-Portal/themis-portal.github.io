@@ -718,6 +718,9 @@ body:has(#member-ui:not([hidden])) .brand-btns { display: none; }
 .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
 .modal-actions div { display: flex; gap: 8px; }
 #pdf-host { position: fixed; left: -10000px; top: 0; }
+/* figures on a PDF: each digit in a cell of the same width, so the columns line up (see evenDigits) */
+.dgs { white-space: nowrap; }
+.dgs i { display: inline-block; width: .635em; text-align: center; font-style: normal; font-variant-numeric: proportional-nums; }
 
 /* Brand line: the Themis logo on the left, the person's name on the right */
 .brand { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
@@ -6276,6 +6279,21 @@ window.addEventListener("error", function (e) {
       loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"),
     ]).catch((e) => { pdfLibs = null; throw e; }));
   }
+  // html2canvas places text by the page's even-width digits but draws the font's own ones, where 1 is narrow: a figure
+  // with a 1 in it ended short of the right edge. Each digit gets its own even cell instead
+  function evenDigits(node) {
+    const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), found = [];
+    while (walk.nextNode()) if (/\d/.test(walk.currentNode.data) && getComputedStyle(walk.currentNode.parentElement).fontVariantNumeric.includes("tabular-nums")) found.push(walk.currentNode);
+    for (const t of found) {
+      const box = document.createElement("span");
+      box.className = "dgs";
+      for (const part of t.data.split(/(\d)/)) {
+        if (!part) continue;
+        if (/^\d$/.test(part)) { const i = document.createElement("i"); i.textContent = part; box.append(i); } else box.append(part);
+      }
+      t.replaceWith(box);
+    }
+  }
   // builds the one-page invoice and returns the PDF as base64 (html / cls: another template, such as billHTML)
   async function buildPdf(ym, v, html = invoiceHTML(v), cls = "invoice") {
     {
@@ -6285,7 +6303,10 @@ window.addEventListener("error", function (e) {
       // a picture in the template (the seal) must have arrived before it is drawn
       await Promise.all([...node.querySelectorAll("img")].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
       host.appendChild(node);
-      const canvas = await html2canvas(node, { scale: 2, backgroundColor: "#ffffff" }).finally(() => node.remove());
+      evenDigits(node);
+      // about 350 dots an inch on A4; a long sheet is drawn a little coarser, as an iPhone's canvas stops at 16.7 million dots
+      const scale = Math.min(4, Math.sqrt(16e6 / (node.offsetWidth * node.offsetHeight)));
+      const canvas = await html2canvas(node, { scale, backgroundColor: "#ffffff" }).finally(() => node.remove());
       const pdf = new jspdf.jsPDF({ unit: "mm", format: "a4" });
       let w = 210, h = canvas.height / canvas.width * 210;
       if (h > 297) { w = w * 297 / h; h = 297; }
@@ -7909,7 +7930,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.5", APP_DATE = "2026-12-27";
+  const APP_VER = "2.48.6", APP_DATE = "2026-12-31";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -9076,7 +9097,7 @@ window.addEventListener("error", function (e) {
       if ($("pdf-view").dataset.turn !== turn) return;
       pdfShown = { bytes: bytes.slice(), fname: fname || "document.pdf" }; $("pdf-save").disabled = false;
       const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
-      const width = Math.min($("pdf-pages").clientWidth || 600, 900), ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.min($("pdf-pages").clientWidth || 600, 900), ratio = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
       for (let p = 1; p <= pdf.numPages; p++) {
         const page = await pdf.getPage(p), base = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: (width / base.width) * ratio });
         const cv = document.createElement("canvas");
