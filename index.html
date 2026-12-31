@@ -1001,6 +1001,7 @@ body:has(#xnav:not([hidden])) #scroller { padding-bottom: calc(80px + env(safe-a
 .bl-items-h select { font: inherit; font-size: 13px; padding: 6px 8px; max-width: 100%; border: 1.5px solid color-mix(in srgb, var(--ink) 38%, transparent); border-radius: var(--r); background: var(--card); color: var(--ink); }
 .bl-items { display: grid; gap: 8px; }
 .bl-item { grid-template-columns: minmax(0, 1fr) 64px 120px 34px; gap: 6px; align-items: center; }
+.bl-item.one { grid-template-columns: minmax(0, 1fr) 64px 78px 120px 34px; }
 .bl-tr .sfx-in input { text-align: right; font-family: var(--f-num); max-width: 12em; }
 .co-sub { font-size: 13px; margin-top: 4px; }
 .co-seal { display: flex; gap: 14px; align-items: center; }
@@ -1055,6 +1056,7 @@ body:has(#xnav:not([hidden])) #scroller { padding-bottom: calc(80px + env(safe-a
 /* on a phone each line is two rows: the 内容 across, then 数量・単価 and the × */
 @media (max-width: 560px) {
   .bl-item { grid-template-columns: 64px minmax(0, 1fr) 34px; padding-bottom: 8px; border-bottom: 1px dashed var(--rule); }
+  .bl-item.one { grid-template-columns: 64px 78px minmax(0, 1fr) 34px; }
   .co-seal { flex-wrap: wrap; }
   .bl-item .bl-name { grid-column: 1 / -1; }
 }
@@ -7930,7 +7932,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.48.6", APP_DATE = "2026-12-31";
+  const APP_VER = "2.49.0", APP_DATE = "2026-12-31";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -9380,9 +9382,9 @@ window.addEventListener("error", function (e) {
   // then the lines across, then 振込先 beside 備考
   function billHTML(b, c, seal) {
     const t = billTotals(b), row = (k, v, cls = "") => `<tr class="${cls}"><th>${k}</th><td>${v}</td></tr>`;
-    // a quantity of 1 reads 「1式」, as on the members' invoices
-    const qtyText = (q) => (num(q) === 1 ? "1式" : String(q));
-    const items = b.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="r">${esc(qtyText(i.qty))}</td><td class="r">${n0(num(i.price))}</td><td class="r">${n0(lineAmount(i))}</td></tr>`);
+    // a quantity of 1 reads 「1式」, as on the members' invoices, unless the line was set to a bare 「1」 (plain)
+    const qtyText = (i) => (num(i.qty) === 1 && !i.plain ? "1式" : String(i.qty));
+    const items = b.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="r">${esc(qtyText(i))}</td><td class="r">${n0(num(i.price))}</td><td class="r">${n0(lineAmount(i))}</td></tr>`);
     while (items.length < 8) items.push(`<tr><td></td><td></td><td></td><td></td></tr>`);
     const sum = (k, v, cls = "") => `<tr class="${cls}"><th>${k}</th><td class="r">${v}</td></tr>`;
     const taxRows = b.tax === "ex" ? sum("小計", n0(t.subtotal)) + sum("消費税(10%)", n0(t.tax))
@@ -9873,10 +9875,16 @@ window.addEventListener("error", function (e) {
       const x = document.createElement("button"); x.type = "button"; x.className = "tool bl-x"; x.textContent = "×"; x.setAttribute("aria-label", "この行を消す");
       noAutofill(name);
       name.oninput = () => { it.name = name.value; };
-      qty.oninput = () => { it.qty = qty.value; blSum(); };
+      // 2026-12-31 the owner: a quantity of 1 can read 「1式」 or just 「1」; the choice shows only while the quantity is 1
+      const unit = document.createElement("select"); unit.className = "bl-unit"; unit.setAttribute("aria-label", "数量が1の時の単位");
+      unit.append(new Option("式", ""), new Option("なし", "plain")); unit.value = it.plain ? "plain" : "";
+      unit.onchange = () => { it.plain = unit.value === "plain"; };
+      const one = () => { unit.hidden = num(it.qty) !== 1; row.classList.toggle("one", !unit.hidden); };
+      one();
+      qty.oninput = () => { it.qty = qty.value; one(); blSum(); };
       price.oninput = () => { it.price = price.value; blSum(); };
       x.onclick = () => { blEdit.items.splice(i, 1); if (!blEdit.items.length) blEdit.items.push(blankLine()); blItems(); blSum(); };
-      row.append(name, qty, price, x);
+      row.append(name, qty, unit, price, x);
       return row;
     }));
   }
@@ -9913,7 +9921,7 @@ window.addEventListener("error", function (e) {
       for (const k of BILL_FIELDS) b[k] = $("bl-" + k).value.trim();
       b.transport = num(b.transport);
       b.items = blEdit.items.filter((i) => String(i.name).trim() || String(i.price).trim())
-        .map((i) => ({ name: String(i.name).trim(), qty: num(i.qty), price: num(i.price) }));
+        .map((i) => ({ name: String(i.name).trim(), qty: num(i.qty), price: num(i.price), ...(i.plain && num(i.qty) === 1 ? { plain: true } : {}) }));
       $("bl-err").textContent = "保存しています…";
       try {
         const saved = JSON.parse(await call("api_adminSaveBill", b));
