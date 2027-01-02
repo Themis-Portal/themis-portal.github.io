@@ -6326,7 +6326,7 @@ window.addEventListener("error", function (e) {
   // the person's own invoice as sent, from Drive, in the PDF viewer (its ダウンロード saves it)
   $("a-pdf").onclick = () => {
     const ym = viewYm(), [y, m] = ym.split("-").map(Number);
-    viewPdf(`${y}年${m}月分の請求書`, async () => b64Bytes(await call("api_myInvPdf", ym)), `請求書_${ym.replace("-", "")}.pdf`);
+    viewPdf(`${y}年${m}月分の請求書`, async () => b64Bytes(await call("api_myInvPdf", ym)), invFileName(m, window.TC_NAME || contractName()));
   };
   // これまでの請求書: every month the person has sent, newest first, each opening the PDF Themis received
   $("past-load").onclick = () => busyBtn($("past-load"), async () => {
@@ -6337,7 +6337,7 @@ window.addEventListener("error", function (e) {
     box.innerHTML = yms.map((ym) => { const [y, m] = ym.split("-").map(Number); return `<button type="button" class="btn" data-past="${ym}">${y}年${m}月分</button>`; }).join("");
     for (const b of box.querySelectorAll("[data-past]")) b.onclick = () => {
       const ym = b.dataset.past, [y, m] = ym.split("-").map(Number);
-      viewPdf(`${y}年${m}月分の請求書`, async () => b64Bytes(await call("api_myInvPdf", ym)), `請求書_${ym.replace("-", "")}.pdf`);
+      viewPdf(`${y}年${m}月分の請求書`, async () => b64Bytes(await call("api_myInvPdf", ym)), invFileName(m, window.TC_NAME || contractName()));
     };
   });
   // 支払調書: this year and last (from 2026, when Themis began paying); the sheet is drawn here and shown as a PDF
@@ -7932,7 +7932,7 @@ window.addEventListener("error", function (e) {
   })();
   // the app's version, shown at the foot of メニュー. Raised with every release: the last number for fixes, the middle
   // one for new features, the first for a big renewal; a big update (middle or first) also gets an お知らせ (SEED_NOTICES in Code.gs)
-  const APP_VER = "2.49.0", APP_DATE = "2026-12-31";
+  const APP_VER = "2.49.1", APP_DATE = "2027-01-02";
   $("app-ver").textContent = `Themis Portal　バージョン ${APP_VER}（${APP_DATE.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}）`;
   const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   // iPhone, opened from the home screen with the page under the status bar: the page comes out shorter than the
@@ -8886,7 +8886,7 @@ window.addEventListener("error", function (e) {
     const card = (b) => b.closest(".ad-card");
     payWire(ym, pays);
     for (const i of $("ad-body").querySelectorAll(".ad-amount input")) i.oninput = () => { adAmtTyped[ym + card(i).dataset.id] = i.value; };
-    const invFile = (name) => `請求書_${ym.replace("-", "")}_${name}.pdf`;
+    const invFile = (name) => invFileName(ym.slice(5), name);
     for (const b of $("ad-body").querySelectorAll("[data-pdf]")) b.onclick = () => showPdf(`${card(b).dataset.name}さんの請求書（${ymLabel(ym)}分）`, card(b).dataset.id, "inv", ym, invFile(card(b).dataset.name));
     for (const b of $("ad-body").querySelectorAll("[data-dl]")) b.onclick = () => busyBtn(b, () => downloadPdf(card(b).dataset.id, "inv", ym, invFile(card(b).dataset.name)));
     for (const b of $("ad-body").querySelectorAll("[data-paid],[data-unpaid]")) b.onclick = () => {
@@ -9065,6 +9065,8 @@ window.addEventListener("error", function (e) {
   // PDFs from the owner's Drive are drawn inside the app (pdf.js), so any admin's phone can show them
   const b64Bytes = (b64) => { const bin = atob(b64), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes; };
   const pdfBytes = async (id, what, ym) => b64Bytes(await call("api_adminPdf", id, what, ym || ""));
+  // the name a 請求書 is saved under, 「11月分請求書 株式会社〇〇 御中.pdf」: the month worked first, as the files are kept
+  const invFileName = (month, who) => `${Number(month)}月分請求書 ${who}.pdf`.replace(/[\\/:*?"<>|]/g, "");
   // saving a PDF: on a phone the share sheet (「ファイルに保存」 and the like), elsewhere an ordinary download.
   // A phone never falls back to the download link: iPhone opens it as a page, which then stays in the
   // history and slides back in on a sideways swipe
@@ -9374,8 +9376,7 @@ window.addEventListener("error", function (e) {
   const coReady = (c) => !!(c.name && c.address && c.bankName && c.acctNo);
   const billState = (b) => (b.paidOn ? "paid" : b.due && b.due < dayKey(new Date()) ? "late" : "open");
   const BILL_STATE = { open: ["未入金", "plan"], late: ["期限切れ", "late"], paid: ["入金済み", "done"] };
-  // 「9月 請求書 株式会社〇〇 御中.pdf」: the work month first, as the files are kept in order
-  const billFile = (b) => `${workMonth(b.date)}月 請求書 ${b.to} ${b.honor}.pdf`.replace(/[\\/:*?"<>|]/g, "");
+  const billFile = (b) => invFileName(workMonth(b.date), `${b.to} ${b.honor}`);
   const n0 = (v) => Math.round(v).toLocaleString("ja-JP");
   // laid out like an Excel sheet: every part in its own box (dark outline, pale lines inside), packed into two
   // columns so the page reads top to bottom without gaps — 請求先 and the amount on the left, 発行日・番号 and 請求元 (with the seal) on the right,
